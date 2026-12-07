@@ -64,18 +64,23 @@ window.MOA_SERVICES = {
       emblem: "book"
     },
     {
-      id: "next",
-      status: "soon",
-      category: "NEXT SLOT",
-      title: "다음 서비스",
-      en: "",
-      tagline: "준비 중",
-      summary: "AI 영상 편집기 같은 새로운 실험이 완성되면 이 자리에 카드가 하나 더 늘어납니다.",
-      features: [],
-      url: "",
-      urlLabel: "",
-      accent: "gold",
-      emblem: "plus"
+      id: "color",
+      status: "live",
+      category: "스타일 · 퍼스널컬러",
+      title: "컬러랩",
+      en: "COLOR LAB",
+      tagline: "퍼스널컬러 진단 & 옷 색 매칭",
+      summary: "얼굴 사진 한 장이나 8문항 질문으로 12가지 퍼스널컬러 톤을 찾고, 가상 드레이프와 옷 색 매칭, 결과 카드 저장까지. 사진은 기기 안에서만 분석합니다.",
+      features: [
+        "사진·카메라로 12톤 진단",
+        "가상 드레이프 12색 비교",
+        "옷 색 매칭 · 데일리 코디",
+        "결과 카드 저장·공유"
+      ],
+      url: "https://total-portal.github.io/color/",
+      urlLabel: "total-portal.github.io/color",
+      accent: "jade",
+      emblem: "spark"
     }
   ]
 };

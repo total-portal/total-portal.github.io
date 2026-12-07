@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단 | 모아랩</title>
+<meta name="description" content="얼굴 사진을 올리거나 카메라로 찍으면 피부·머리카락·눈동자 색을 기기 안에서만 분석해 12가지 퍼스널컬러 톤을 찾아 드립니다. 가상 드레이프와 결과 카드 저장까지 무료.">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="canonical" href="https://total-portal.github.io/color/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단">
+<meta property="og:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 가상 드레이프 · 결과 카드 저장.">
+<meta property="og:url" content="https://total-portal.github.io/color/">
+<meta property="og:image" content="https://total-portal.github.io/color/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="컬러랩 — 사진 한 장으로 퍼스널컬러 진단">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단">
+<meta name="twitter:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 가상 드레이프 · 결과 카드 저장.">
+<meta name="twitter:image" content="https://total-portal.github.io/color/assets/og-image.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#diagnose">본문으로 바로가기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="컬러랩 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30" role="img">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#22262b"/>
+          <circle cx="15" cy="15" r="7" fill="#efc75e"/>
+          <circle cx="25" cy="15" r="7" fill="#e07a5f" opacity=".92"/>
+          <circle cx="15" cy="25" r="7" fill="#7fa89b" opacity=".94"/>
+          <circle cx="25" cy="25" r="7" fill="#c9b6d9" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>컬러랩</strong><em>MOA LAB · COLOR LAB</em></span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#diagnose">진단</a>
+      <a href="#matcher">옷 매칭</a>
+      <a href="#drape">드레이프</a>
+      <a href="#guide" class="nav-guide">이용안내</a>
+      <a class="header-home" href="../" aria-label="모아랩으로 돌아가기">모아랩 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================ hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>MOA LAB · 03 COLOR LAB</p>
+        <h1 id="heroTitle">내 얼굴에<br><span>가장 빛나는 색</span>을 찾습니다</h1>
+        <p class="hero-lede">사진 한 장이면 충분합니다. 볼·머리카락·눈동자의 색을 읽어 <b>12가지 퍼스널컬러 톤</b>과 어울리는 색 팔레트를 찾아 드려요. 사진은 어디에도 올라가지 않고, 이 기기 안에서만 분석됩니다.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroCamera">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8.5h2.6l1.2-2h8.4l1.2 2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            카메라로 바로 찍기
+          </button>
+          <button type="button" class="btn btn-ghost" id="heroAlbum">사진 올리기</button>
+        </div>
+        <ul class="hero-facts">
+          <li><span aria-hidden="true">◍</span> 서버 전송 0</li>
+          <li><span aria-hidden="true">◍</span> 무료</li>
+          <li><span aria-hidden="true">◍</span> 1분 진단</li>
+        </ul>
+      </div>
+
+      <div class="hero-board" aria-hidden="true">
+        <div class="board-head"><span>COLOR SPECIMEN</span><span>12 TONES</span></div>
+        <div class="board-grid">
+          <span class="chip" style="--c:#f2c9ac"></span>
+          <span class="chip" style="--c:#efc75e"></span>
+          <span class="chip" style="--c:#e07a5f"></span>
+          <span class="chip" style="--c:#8fb7d6"></span>
+          <span class="chip" style="--c:#c9b6d9"></span>
+          <span class="chip" style="--c:#b6b2ab"></span>
+          <span class="chip" style="--c:#a97b52"></span>
+          <span class="chip" style="--c:#7c8a5d"></span>
+          <span class="chip" style="--c:#8a4b3c"></span>
+          <span class="chip" style="--c:#2b3a67"></span>
+          <span class="chip" style="--c:#8c1f3d"></span>
+          <span class="chip" style="--c:#1d1f23"></span>
+        </div>
+        <div class="board-foot">
+          <span class="board-ring"></span>
+          <p>피부 · 머리카락 · 눈동자의 색을<br>하나의 좌표로 읽습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== diagnose -->
+  <section class="section diagnose" id="diagnose" aria-labelledby="diagTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">01 · DIAGNOSE</p>
+        <h2 id="diagTitle">사진으로 진단하기</h2>
+        <p class="section-lede">정면 셀카 한 장을 올려 주세요. 볼·머리카락·눈동자에 점을 찍어 색을 읽고, 점은 직접 끌어서 옮길 수 있어요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="진단 방법">
+          <button type="button" class="tab is-active" id="tabPhoto" role="tab" aria-selected="true" aria-controls="panelPhoto">사진으로 진단 <span class="tab-badge">추천</span></button>
+          <button type="button" class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="panelQuiz" tabindex="-1">질문 8개로 진단</button>
+        </div>
+
+        <!-- ---------------------------------------------------- photo tab -->
+        <div class="tabpanel is-active" id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto">
+          <div class="privacy-note" role="note">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다.</b> 어떤 사진도 저장되거나 업로드되지 않아요.</span>
+          </div>
+
+          <div class="photo-layout">
+            <div class="photo-stage">
+              <div class="stage-empty" id="stageEmpty">
+                <div class="empty-art" aria-hidden="true">
+                  <svg viewBox="0 0 180 180" width="132" height="132">
+                    <circle cx="90" cy="90" r="86" fill="#f1ebdd"/>
+                    <circle cx="90" cy="72" r="30" fill="#e3d9c6"/>
+                    <path d="M34 158c6-28 28-46 56-46s50 18 56 46" fill="#e3d9c6"/>
+                    <circle cx="90" cy="90" r="86" fill="none" stroke="#d6cab2" stroke-width="1.5" stroke-dasharray="4 7"/>
+                  </svg>
+                </div>
+                <p class="empty-title">얼굴이 잘 보이는 사진이면 충분해요</p>
+                <p class="empty-sub">정면 · 자연광 · 화장은 가볍게<br>머리카락과 눈이 가리지 않은 사진</p>
+                <div class="empty-actions">
+                  <button type="button" class="btn btn-primary btn-lg" id="btnCamera">
+                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 8.5h2.6l1.2-2h8.4l1.2 2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    카메라로 찍기
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-lg" id="btnAlbum">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 16 4.6-4.6 3.4 3.4 2.6-2.4 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.4" r="1.3" fill="currentColor"/></svg>
+                    앨범에서 선택
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-photo" id="stagePhoto" hidden>
+                <div class="photo-frame" id="photoFrame">
+                  <img id="photoImg" alt="퍼스널컬러 분석에 사용할 사진 미리보기">
+                  <button type="button" class="marker marker-skin" data-kind="skin" aria-label="피부 샘플링 지점 — 끌어서 옮기기"><span class="marker-dot"></span><span class="marker-tag">피부</span></button>
+                  <button type="button" class="marker marker-hair" data-kind="hair" aria-label="머리카락 샘플링 지점 — 끌어서 옮기기"><span class="marker-dot"></span><span class="marker-tag">머리</span></button>
+                  <button type="button" class="marker marker-iris" data-kind="iris" aria-label="눈동자 샘플링 지점 — 끌어서 옮기기"><span class="marker-dot"></span><span class="marker-tag">눈동자</span></button>
+                  <canvas class="loupe" id="loupe" width="120" height="120" hidden aria-hidden="true"></canvas>
+                </div>
+                <p class="stage-tip">사진을 눌러 <b>선택한 점</b>을 옮기거나, 점을 직접 끌어 보세요.</p>
+              </div>
+            </div>
+
+            <aside class="photo-side" id="photoSide" hidden aria-label="샘플링 조정">
+              <div class="side-block">
+                <div class="side-head"><span>샘플링 값</span><span class="side-live"><i aria-hidden="true"></i> 실시간</span></div>
+                <ul class="sample-list">
+                  <li><span class="s-key"><i class="k-skin"></i>피부</span><span class="s-hex" id="valSkin">—</span><span class="s-lab" id="labSkin">—</span></li>
+                  <li><span class="s-key"><i class="k-hair"></i>머리카락</span><span class="s-hex" id="valHair">—</span><span class="s-lab" id="labHair">—</span></li>
+                  <li><span class="s-key"><i class="k-iris"></i>눈동자</span><span class="s-hex" id="valIris">—</span><span class="s-lab" id="labIris">—</span></li>
+                </ul>
+                <p class="sample-warn" id="sampleWarn" hidden>피부 점을 볼 중앙으로 옮겨 주세요.</p>
+              </div>
+
+              <div class="side-block">
+                <label class="range-lbl" for="brush">샘플 크기 <output id="brushOut">2.6%</output></label>
+                <input type="range" id="brush" min="1.4" max="6" step="0.2" value="2.6">
+              </div>
+
+              <div class="side-actions">
+                <button type="button" class="btn btn-quiet" id="btnAuto">점 자동 배치</button>
+                <button type="button" class="btn btn-quiet" id="btnChangePhoto">다른 사진</button>
+              </div>
+
+              <div class="side-note">
+                <p><b>더 정확하게</b> 피부 점은 볼 한가운데, 머리 점은 정수리 쪽, 눈 점은 눈동자 한가운데에 두세요. 점을 옮기면 결과도 바로 바뀝니다.</p>
+              </div>
+            </aside>
+          <aside class="photo-tips" id="photoTips" aria-label="촬영 팁">
+            <p class="tips-eyebrow">BETTER PHOTO</p>
+            <h3>이렇게 찍으면 더 정확해요</h3>
+            <ul class="tips-list">
+              <li><span>01</span><div><b>정면</b>을 바라보고 턱을 살짝 들어 주세요.</div></li>
+              <li><span>02</span><div><b>자연광</b>에서 그림자가 얼굴에 지지 않게.</div></li>
+              <li><span>03</span><div><b>화장은 가볍게</b>, 머리카락과 눈이 가리지 않게.</div></li>
+              <li><span>04</span><div>필터·보정이 강한 사진은 색이 왜곡될 수 있어요.</div></li>
+            </ul>
+            <div class="tips-swatches" aria-hidden="true">
+              <i style="--c:#f2c9ac"></i><i style="--c:#9fd3a6"></i><i style="--c:#bfd9f2"></i><i style="--c:#d3c2de"></i><i style="--c:#c08a55"></i><i style="--c:#2b3a78"></i>
+            </div>
+            <p class="tips-foot">사진은 기기 안에서만 분석되고, 어디에도 저장되지 않습니다.</p>
+          </aside>
+
+          </div>
+
+          <input type="file" id="fileAlbum" accept="image/*" hidden>
+          <input type="file" id="fileCapture" accept="image/*" capture="user" hidden>
+
+          <div class="photo-cta" id="photoCta" hidden>
+            <p>점을 조정하면 <b>결과가 실시간으로</b> 다시 계산됩니다.</p>
+            <button type="button" class="btn btn-primary" id="btnDiagnose">이 사진으로 진단</button>
+          </div>
+        </div>
+
+        <!-- ----------------------------------------------------- quiz tab -->
+        <div class="tabpanel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+          <div class="quiz" id="quiz">
+            <div class="quiz-top">
+              <div class="quiz-progress"><span id="quizBar"></span></div>
+              <p class="quiz-count"><b id="quizStep">1</b> / 8</p>
+            </div>
+            <h3 class="quiz-q" id="quizQ">질문</h3>
+            <div class="quiz-opts" id="quizOpts" role="group" aria-labelledby="quizQ"></div>
+            <div class="quiz-foot">
+              <button type="button" class="btn btn-quiet" id="quizBack">이전</button>
+              <button type="button" class="btn btn-quiet" id="quizReset">처음부터</button>
+            </div>
+            <p class="quiz-hint">사진 없이도 진단할 수 있어요. 사진을 함께 올리면 더 정밀해집니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== result -->
+  <section class="section result" id="result" aria-labelledby="resultTitle" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 · YOUR REPORT</p>
+        <h2 id="resultTitle">진단 결과</h2>
+      </div>
+
+      <div class="result-hero">
+        <div class="result-id">
+          <p class="result-kicker">당신의 퍼스널컬러는</p>
+          <h3 class="result-tone"><span id="rName">—</span></h3>
+          <p class="result-en" id="rEn">—</p>
+          <p class="result-tag" id="rTag">—</p>
+          <p class="result-meta"><span id="rSource">사진 분석</span><i aria-hidden="true">·</i><span id="rConf">신뢰도 —</span></p>
+          <div class="result-pick" id="rPick" hidden></div>
+        </div>
+        <div class="gauges" aria-label="웜·쿨, 명도, 채도 지수">
+          <div class="gauge">
+            <div class="gauge-head"><span>온도</span><span id="gTempVal">—</span></div>
+            <div class="gauge-track"><span class="gauge-fill"></span><i class="gauge-dot" id="gTemp"></i></div>
+            <div class="gauge-ends"><span>쿨 COOL</span><span>웜 WARM</span></div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-head"><span>명도</span><span id="gValVal">—</span></div>
+            <div class="gauge-track"><span class="gauge-fill"></span><i class="gauge-dot" id="gVal"></i></div>
+            <div class="gauge-ends"><span>깊음 DEEP</span><span>밝음 LIGHT</span></div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-head"><span>채도</span><span id="gChromaVal">—</span></div>
+            <div class="gauge-track"><span class="gauge-fill"></span><i class="gauge-dot" id="gChroma"></i></div>
+            <div class="gauge-ends"><span>뮤트 MUTED</span><span>선명 CLEAR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-panel">
+          <div class="panel-head"><h4>포지션 맵</h4><span>가로 온도 · 세로 명도</span></div>
+          <div class="map-wrap"><svg id="map" viewBox="0 0 420 330" role="img" aria-label="웜·쿨과 명도 축 위의 나의 퍼스널컬러 위치"></svg></div>
+        </div>
+        <div class="result-panel">
+          <div class="panel-head"><h4>이 톤의 특징</h4><span>KEY TRAITS</span></div>
+          <ul class="traits" id="rTraits"></ul>
+        </div>
+      </div>
+
+      <div class="daily-block">
+        <div class="panel-head daily-head">
+          <div><h4>오늘 뭐 입지? — 데일리 코디</h4><p>남녀 구분 없이 바로 입을 수 있는 조합이에요. 색만 바꿔도 인상이 달라집니다.</p></div>
+          <span>DAILY OUTFIT</span>
+        </div>
+        <div class="combo-grid" id="rCombos"></div>
+        <div class="panel-head item-head">
+          <div><h4>아이템별 추천</h4><p>티셔츠부터 안경테·헤어 컬러까지 실생활 기준으로 골랐어요.</p></div>
+          <span>SHOP BY ITEM</span>
+        </div>
+        <div class="style-grid" id="rStyle"></div>
+        <p class="makeup-note" id="rMakeup"></p>
+      </div>
+
+      <div class="result-panel palette-panel">
+        <div class="panel-head"><h4>베스트 팔레트</h4><span>눌러서 HEX 복사</span></div>
+        <div class="palette" id="rBest"></div>
+      </div>
+
+      <div class="result-panel palette-panel">
+        <div class="panel-head"><h4>피하면 좋은 색</h4><span>얼굴빛을 흐리게 하는 색</span></div>
+        <div class="palette palette-worst" id="rWorst"></div>
+      </div>
+
+      <!-- result card -->
+      <div class="card-studio">
+        <div class="card-preview">
+          <canvas id="cardCanvas" width="1080" height="1350" aria-label="퍼스널컬러 결과 카드 미리보기"></canvas>
+        </div>
+        <div class="card-controls">
+          <p class="eyebrow">SHARE CARD</p>
+          <h4>결과 카드로 저장하고 공유하세요</h4>
+          <p class="card-desc">톤과 베스트 팔레트 5색, 한 줄 특징이 담긴 1080×1350 이미지입니다. 사진은 카드에 들어가지 않습니다.</p>
+          <label class="field-lbl" for="cardAlias">별칭 <span>(선택 · 카드에만 표시)</span></label>
+          <input type="text" id="cardAlias" maxlength="14" placeholder="예: 하늘" autocomplete="off">
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" id="btnDownload">이미지 저장</button>
+            <button type="button" class="btn btn-ghost" id="btnShare">공유하기</button>
+          </div>
+          <p class="card-note">PNG · 1080×1350 · 개인정보 없음</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= matcher -->
+  <section class="section matcher" id="matcher" aria-labelledby="matcherTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">03 · COLOR MATCHER</p>
+        <h2 id="matcherTitle">이 옷, 나한테 어울릴까?</h2>
+        <p class="section-lede">사는 옷의 색이 고민될 때, 색을 고르거나 옷 사진에서 콕 찍어 보세요. 내 퍼스널컬러와의 조화를 점수로 알려 드려요.</p>
+      </div>
+
+      <div class="match-wrap">
+        <div class="match-panel">
+          <div class="match-color">
+            <label class="match-lbl" for="pickColor">색 고르기</label>
+            <input type="color" id="pickColor" value="#C08A55" aria-label="옷 색 선택">
+            <input type="text" id="pickHex" value="#C08A55" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX 코드 입력">
+            <button type="button" class="btn btn-quiet" id="pickApply">적용</button>
+          </div>
+
+          <div class="quick-row" id="quickPalette" hidden>
+            <span class="quick-lbl">내 팔레트에서</span>
+            <div class="quick-chips" id="quickChips"></div>
+          </div>
+
+          <div class="or-line"><span>또는 옷 사진에서 색 따기</span></div>
+
+          <div class="cloth-actions">
+            <button type="button" class="btn btn-ghost" id="clothUpload">옷 사진 올리기</button>
+            <button type="button" class="btn btn-ghost" id="clothCamera">카메라로 촬영</button>
+          </div>
+          <input type="file" id="clothFile" accept="image/*" hidden>
+          <input type="file" id="clothCapture" accept="image/*" capture="environment" hidden>
+
+          <div class="cloth-stage" id="clothStage" hidden>
+            <div class="cloth-canvas-wrap" id="clothCanvasWrap">
+              <canvas id="clothCanvas" aria-label="옷 사진에서 색을 고르는 화면"></canvas>
+              <span class="cloth-pin" id="clothPin" hidden aria-hidden="true"></span>
+            </div>
+            <p class="cloth-tip"><b>사진을 누르면</b> 그 지점의 색을 뽑아요. 옷의 중간 부분이 가장 정확합니다.</p>
+          </div>
+        </div>
+
+        <div class="match-result">
+          <div class="match-score" id="matchScore">
+            <div class="ms-left">
+              <span class="ms-num" id="msNum">—</span>
+              <span class="ms-tier" id="msTier">진단 후 점수가 나와요</span>
+            </div>
+            <div class="ms-colorbox" id="msColorBox" aria-hidden="true"></div>
+          </div>
+          <p class="ms-comment" id="msComment">먼저 위에서 퍼스널컬러를 진단하면, 고른 색이 얼마나 어울리는지 알려 드려요.</p>
+
+          <div class="ms-bars" id="msBars" hidden>
+            <div class="ms-bar"><span>온도</span><div class="ms-track"><i id="barTemp"></i></div><b id="barTempV">—</b></div>
+            <div class="ms-bar"><span>명도</span><div class="ms-track"><i id="barValue"></i></div><b id="barValueV">—</b></div>
+            <div class="ms-bar"><span>채도</span><div class="ms-track"><i id="barChroma"></i></div><b id="barChromaV">—</b></div>
+          </div>
+
+          <div class="match-preview">
+            <div class="match-face" id="matchFace">
+              <div class="match-face-inner" id="matchFaceInner"></div>
+            </div>
+            <div class="match-swatch-info">
+              <span class="ms-hex" id="msHex">#C08A55</span>
+              <span class="ms-hexname">얼굴 옆에 대 본 색</span>
+              <button type="button" class="btn btn-ghost ms-save" id="msSaveDrape">드레이프 스튜디오에서 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== drape -->
+  <section class="section drape" id="drape" aria-labelledby="drapeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 · DRAPE STUDIO</p>
+        <h2 id="drapeTitle">색 천을 대 보세요</h2>
+        <p class="section-lede">봄·여름·가을·겨울 대표 색 12가지를 얼굴 옆에 대 보세요. 어떤 색 앞에서 얼굴이 환해지는지 직접 비교할 수 있어요.</p>
+      </div>
+
+      <div class="drape-wrap">
+        <div class="drape-stage" id="drapeStage" style="--drape:#e9e3d6">
+          <span class="drape-fold" aria-hidden="true"></span>
+          <div class="drape-portrait" id="drapePortrait">
+            <div class="drape-photo" id="drapePhoto" hidden><img id="drapeImg" alt="드레이프 비교용 사진"></div>
+            <div class="drape-silhouette" id="drapeSilhouette" aria-hidden="true">
+              <svg viewBox="0 0 240 300">
+                <defs><linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7cdb6"/><stop offset="1" stop-color="#d9b99e"/></linearGradient></defs>
+                <path d="M40 300c0-52 34-84 80-84s80 32 80 84Z" fill="#3c4046"/>
+                <path d="M120 34c31 0 50 24 50 55 0 35-22 62-50 62s-50-27-50-62c0-31 19-55 50-55Z" fill="url(#skinGrad)"/>
+                <path d="M68 88c-4-42 20-64 52-64s56 22 52 64c-2-26-18-38-30-40-16-3-30 6-44 12-14 6-24 12-30 28Z" fill="#2a2622"/>
+                <ellipse cx="101" cy="96" rx="5" ry="3.4" fill="#3a2c22"/>
+                <ellipse cx="139" cy="96" rx="5" ry="3.4" fill="#3a2c22"/>
+                <path d="M112 120c4 3 12 3 16 0" fill="none" stroke="#b07f6d" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="drape-label"><span id="drapeName">오트밀</span><span id="drapeHex">#e9e3d6</span></div>
+        </div>
+
+        <div class="drape-side">
+          <div class="drape-compare" id="drapeCompare" hidden>
+            <p class="compare-title">방금 색과 비교</p>
+            <div class="compare-row">
+              <figure class="compare-item"><div class="compare-chip" id="cmpPrev"></div><figcaption id="cmpPrevName">이전</figcaption></figure>
+              <figure class="compare-item"><div class="compare-chip" id="cmpNow"></div><figcaption id="cmpNowName">지금</figcaption></figure>
+            </div>
+          </div>
+          <p class="drape-hint" id="drapeHint">색을 누르면 얼굴 둘레의 천 색이 바뀝니다. 사진을 올리면 내 얼굴로 비교할 수 있어요.</p>
+          <div class="drape-legend" id="drapeLegend" hidden>
+            <span><i class="dot-best"></i> 추천</span><span><i class="dot-worst"></i> 피하면 좋은 색</span>
+          </div>
+          <div class="swatch-groups" id="swatchGroups"></div>
+          <div class="drape-actions">
+            <button type="button" class="btn btn-ghost" id="btnAutoDrape">12색 자동 비교</button>
+            <button type="button" class="btn btn-quiet" id="btnResetDrape">처음 색으로</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== guide -->
+  <section class="section guide" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">05 · GUIDE</p>
+        <h2 id="guideTitle">알아 두면 좋은 것</h2>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-num">01</span>
+          <h3>어떻게 판정하나요?</h3>
+          <p>피부·머리카락·눈동자의 RGB를 Lab 색공간으로 바꿔 <b>온도(웜·쿨)</b>, <b>명도(밝음·깊음)</b>, <b>채도(선명·뮤트)</b> 세 축을 계산합니다. 세 축의 조합으로 12가지 세부 톤 중 하나를 고릅니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-num">02</span>
+          <h3>사진은 어디로 가나요?</h3>
+          <p>어디에도 가지 않습니다. 사진은 브라우저 메모리에서만 읽고 Canvas로 분석한 뒤, 페이지를 닫으면 사라집니다. 업로드·저장·전송 기능 자체가 없습니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-num">03</span>
+          <h3>결과가 정확한가요?</h3>
+          <p>조명·카메라·화장에 따라 달라질 수 있는 <b>참고용 진단</b>입니다. 자연광에서 화장을 최소화해 찍을수록 정확해지고, 질문 진단을 함께 하면 보정됩니다. 전문 진단을 대신하지는 않습니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-num">04</span>
+          <h3>어떤 사진이 좋나요?</h3>
+          <p>정면, 그림자 없는 자연광, 머리카락과 눈이 가려지지 않은 사진이 좋습니다. 필터·보정이 강한 사진은 색이 왜곡될 수 있어요.</p>
+        </article>
+      </div>
+      <p class="guide-privacy"><b>개인정보 안내</b> 컬러랩은 회원가입도, 입력값 저장도 없습니다. 사진과 응답은 진단을 위해 이 기기 안에서만 쓰이고, 결과 카드에 들어가는 것은 직접 입력한 별칭(선택)뿐입니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-text"><strong>컬러랩</strong><em>MOA LAB · COLOR LAB</em></span>
+      <p>사진 한 장으로 찾는 나의 색.</p>
+    </div>
+    <nav class="footer-nav" aria-label="바닥글 메뉴">
+      <a href="#diagnose">진단</a>
+      <a href="#drape">드레이프</a>
+      <a href="#guide">이용안내</a>
+      <a href="../">모아랩</a>
+    </nav>
+    <p class="footer-copy">© <span id="year">2026</span> MOA LAB · 사진과 응답은 기기 안에서만 처리됩니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 카메라 촬영 (getUserMedia) -->
+<div class="camera-modal" id="cameraModal" hidden>
+  <div class="camera-box" role="dialog" aria-modal="true" aria-labelledby="camTitle">
+    <div class="camera-head">
+      <h2 id="camTitle">카메라로 촬영</h2>
+      <button type="button" class="camera-x" id="camClose" aria-label="카메라 닫기">✕</button>
+    </div>
+    <div class="camera-view">
+      <video id="camVideo" playsinline autoplay muted></video>
+      <p class="camera-msg" id="camMsg" hidden></p>
+    </div>
+    <div class="camera-foot">
+      <button type="button" class="btn btn-quiet" id="camFlip">카메라 전환</button>
+      <button type="button" class="btn btn-primary btn-shutter" id="camShoot" disabled>
+        <span class="shutter-ring" aria-hidden="true"></span> 촬영
+      </button>
+      <button type="button" class="btn btn-quiet" id="camFile">앨범에서 선택</button>
+    </div>
+    <p class="camera-note">촬영한 사진도 기기 밖으로 나가지 않습니다.</p>
+  </div>
+</div>
+
+<noscript><p style="padding:24px;text-align:center">퍼스널컬러 진단을 하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+<script src="./assets/counter.js" defer></script>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

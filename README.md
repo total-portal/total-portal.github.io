@@ -1,8 +1,8 @@
 # 모아랩 (MOA LAB) — 통합 포털
 
-직접 만든 서비스들을 한곳에 모아 보여 주는 정적 포털입니다. 지금은 **운세연구소**와 **열린서재** 두 곳이 연결되어 있고, 새 서비스는 데이터 파일에 한 항목만 더하면 카드와 목차에 자동으로 번호가 붙습니다. 운영자용으로 **관리자 전용 방문자 카운터**(오늘·누적·최근 7일·날짜 조회)가 붙어 있습니다.
+직접 만든 서비스들을 한곳에 모아 보여 주는 정적 포털입니다. 지금은 **운세연구소**(01), **열린서재**(02), **컬러랩**(03) 세 곳이 연결되어 있고, 새 서비스는 데이터 파일에 한 항목만 더하면 카드와 목차에 자동으로 번호가 붙습니다. 운영자용으로 **관리자 전용 방문자 카운터**(오늘·누적·최근 7일·날짜 조회)가 붙어 있습니다.
 
-**라이브: https://total-portal.github.io/** — 2026-12-07 배포 완료 (commit `87f39ae`, GitHub Pages main/root).
+**라이브: https://total-portal.github.io/** — 2026-12-07 컬러랩(03) 연결 배포 (GitHub Pages main/root). 컬러랩은 `https://total-portal.github.io/color/` 에서 열립니다.
 
 - 화면 미리보기: `shots/live-pc.png` (1280px 전체), `shots/live-mobile.png` (390px 전체)
 - 첫 화면: `shots/live-pc-top.png`, `shots/live-mobile-top.png`
@@ -17,15 +17,19 @@ assets/app.js              data/services.js를 읽어 카드와 목차를 그림
 assets/counter.js          관리자 전용 방문자 카운터 (?admin=키)
 assets/og-image.png        카톡·SNS 미리보기 이미지 (1200×630)
 data/services.js           ★ 서비스 목록 — 여기만 고치면 됩니다
+color/                     컬러랩(03) — index.html + assets (퍼스널컬러 진단)
 .nojekyll                  GitHub Pages에서 그대로 올리기
 tools/verify.py            PC·모바일 로컬 검증 + 스크린샷 스크립트
 tools/verify_counter.py    방문자 카운터 로컬 검증 (가짜 집계 서버)
+tools/verify_counter_live.py  방문자 카운터 라이브 검증
+tools/verify_admin_mobile_live.py  관리자 모바일 화면 라이브 확인
 tools/verify_live.py       라이브 검증 + 스크린샷 스크립트
 tools/deploy.py            Git Data API 첫 배포 스크립트 (임시 토큰 필요)
 tools/deploy_update.py     바뀐 파일만 올리는 증분 배포 스크립트 (임시 토큰 필요)
 tools/make_og.py           OG 이미지 재생성 스크립트
 verification.json          마지막 로컬 검증 결과 (레이아웃)
 counter-verification.json  마지막 로컬 검증 결과 (방문자 카운터)
+counter-live-verification.json  마지막 라이브 검증 결과 (방문자 카운터)
 live-verification.json     마지막 라이브 검증 결과
 deploy-result.json         마지막 배포 결과 (commit·Pages 상태)
 ```
@@ -42,7 +46,7 @@ python3 -m http.server 8791
 
 ## 서비스 추가하기
 
-`data/services.js`의 `services` 배열에서 `id: "next"`(준비 중 카드) **앞에** 객체 하나를 복사해 넣습니다.
+`data/services.js`의 `services` 배열 끝에 객체 하나를 복사해 넣습니다. 준비 중(`status: "soon"`) 카드를 두고 싶다면 배열의 마지막에 `id: "next"` 객체를 다시 추가하면 됩니다(지금은 03번까지 모두 운영 중이라 없습니다).
 
 ```js
 {
@@ -64,7 +68,7 @@ python3 -m http.server 8791
 - 번호(01, 02, 03…)는 **배열 순서대로 자동**으로 붙습니다. 따로 적지 않습니다.
 - 첫 화면 목차, 서비스 카드, 상단의 서비스 개수가 모두 함께 갱신됩니다.
 - 새 아이콘이 필요하면 `assets/app.js`의 `emblems`에 `이름: '<svg …>'`를 하나 더합니다.
-- 준비 중 카드는 배열의 마지막(`id: "next"`)에 그대로 두면 됩니다.
+- 준비 중 카드를 다시 두려면 배열 마지막에 `id: "next"`, `status: "soon"` 객체를 추가합니다.
 
 ## 이름·색 바꾸기
 
@@ -87,7 +91,7 @@ python3 -m http.server 8791
 
 `https://total-portal.github.io/` 에서 운영 중입니다. 저장소는 `total-portal/total-portal.github.io`(공개)이며 GitHub Pages가 `main` / root에서 빌드합니다. 배포용 임시 토큰은 커밋 직후 삭제하고 401을 확인했습니다.
 
-2026-12-07 관리자 방문자 카운터를 같은 `main`에 커밋했습니다(증분 배포: `tools/deploy_update.py`). 커밋 해시와 라이브 파일 해시는 `deploy-result.json`에 있습니다.
+2026-12-07 관리자 방문자 카운터를 `main` 커밋 `201c8944`로 올렸습니다(증분 배포: `tools/deploy_update.py`). `index.html`·`assets/style.css`·`assets/counter.js`·`README.md` 라이브 바이트 일치를 확인했습니다.
 
 나중에 내용을 고칠 때는 이 폴더의 파일을 같은 저장소 `main`에 커밋하면 Pages가 자동으로 다시 빌드합니다. (`shots/`, `tools/`는 저장소에 올리지 않아도 됩니다.)
 
@@ -103,6 +107,16 @@ OG 이미지와 canonical은 이미 `https://total-portal.github.io/` 절대 주
 - 관리자: 오늘·누적 값 일치, 최근 7일 7행(0명 포함), 날짜 조회(어제·0명·기록 없는 날 0명), 새로고침은 조회만, 접기/펼치기
 - 관리자 접속은 집계 0건, 콘솔·페이지 오류 0, 가로 스크롤 0(1280·390·320)
 - 소스에 관리자 키 평문 없음
+
+### 라이브 (2026-12-07, commit `201c8944`)
+
+- `?admin=키` 대시보드 표시 — 오늘·누적 값이 집계 API 값과 일치, 최근 7일 7행, 어제 날짜 조회 일치
+- 일반 방문 1회 → 누적·오늘 각 +1, 같은 세션 새로고침은 무증가, 관리자 접속은 집계 요청 0건
+- 일반 1280·390: `#mstat` 없음, `방문자·누적·최근 7일` 문구 0건, 가로 스크롤 0, 콘솔 스크립트 오류 0
+- 관리자 PC 1280 / 모바일 390 / 320: 패널이 화면 안, 가로 스크롤 0, 페이지 오류 0
+- 비고: 아직 방문이 없는 날짜는 집계 API가 404를 돌려주므로 관리자 화면의 콘솔에 네트워크 404가 남습니다(화면 값은 0). 스크립트 오류는 아닙니다.
+- 비고: 집계 API는 IP당 10초 30회 제한이라, 검증 중 짧은 시간에 관리자 화면을 여러 번 열면 일부 값이 “—”로 나올 수 있습니다. 일반 방문(2회)은 영향이 없습니다.
+- 스크린샷: `shots/live-admin-pc.png`, `live-admin-pc-panel.png`, `live-admin-mobile.png`, `live-admin-mobile-panel.png`, `live-normal-pc.png`
 
 ## 검증 결과 (로컬, 2026-12-07)
 
