@@ -461,3 +461,128 @@ main section[id]{scroll-margin-top:86px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero-copy{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-stage{animation:rise .9s .12s cubic-bezier(.2,.7,.2,1) both}
+
+/* ================================================= 관리자 방문자 대시보드 (?admin)
+   일반 주소에서는 DOM에 만들지 않으므로 이 스타일도 쓰이지 않습니다.
+   ================================================= */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.mstat{
+  position:fixed;right:20px;bottom:20px;z-index:70;
+  width:306px;max-width:calc(100vw - 32px);
+  color:var(--ink);font-family:var(--sans);font-size:12px;line-height:1.5;
+  letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fffdf8 0%,#f8f1e2 100%);
+  border:1px solid var(--line-strong);border-radius:16px;
+  box-shadow:0 30px 64px -30px rgba(11,30,25,.62),0 1px 0 rgba(255,255,255,.7) inset;
+  overflow:hidden;
+}
+.mstat-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 10px 10px 12px;
+  background:linear-gradient(160deg,#173a2f,#0e2620);
+  color:var(--cream);
+  border-bottom:1px solid rgba(217,187,125,.32);
+}
+.mstat-seal{flex:none;line-height:0;color:var(--gold-bright);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mstat-title{display:flex;flex-direction:column;line-height:1;min-width:0;margin-right:auto}
+.mstat-title strong{font-family:var(--serif);font-size:14.5px;font-weight:600;color:#faf3e4;letter-spacing:.01em}
+.mstat-title em{font-style:normal;font-size:8px;font-weight:600;letter-spacing:.2em;color:rgba(217,187,125,.72);margin-top:5px}
+.mstat-head button{
+  flex:none;display:grid;place-items:center;
+  width:26px;height:26px;padding:0;border-radius:8px;cursor:pointer;
+  border:1px solid rgba(247,239,223,.2);background:rgba(247,239,223,.06);
+  color:rgba(247,239,223,.82);font-size:12px;line-height:1;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.mstat-head button:hover{background:rgba(247,239,223,.14);border-color:rgba(247,239,223,.38);color:#fff}
+.mstat-body{padding:13px 13px 11px}
+.mstat.is-fold .mstat-body{display:none}
+
+.mstat-cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mstat-cell{
+  display:flex;flex-direction:column;gap:6px;
+  padding:9px 10px 10px;
+  background:#fffdf9;border:1px solid var(--line);border-radius:12px;
+}
+.mstat-cell.is-today{background:#fdf7ea;border-color:#e6d6b6}
+.mstat-cell .k{display:flex;align-items:baseline;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.mstat-cell .k b{font-weight:600;color:#a08a5f;font-variant-numeric:tabular-nums}
+.mstat-cell .v{display:flex;align-items:baseline;gap:2px}
+.mstat-cell .v b{
+  font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05;
+  color:var(--forest);font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.mstat-cell.is-today .v b{color:var(--gold-deep)}
+.mstat-cell .v i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
+
+.mstat-bar{display:flex;align-items:center;gap:8px;margin-top:9px}
+.mstat-note{flex:1;min-width:0;font-size:10px;line-height:1.45;color:var(--muted-2)}
+.mstat-re{
+  flex:none;display:grid;place-items:center;width:26px;height:26px;padding:0;
+  border:1px solid var(--line-strong);border-radius:8px;background:#fffdf8;
+  color:var(--gold-deep);cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.mstat-re:hover{background:var(--gold-soft);border-color:var(--gold)}
+.mstat-re.on svg{animation:mstatSpin .9s linear infinite}
+@keyframes mstatSpin{to{transform:rotate(360deg)}}
+
+.mstat-week-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-strong);
+  font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--gold-deep);
+  text-transform:uppercase;
+}
+.mstat-week-head span:last-child{font-weight:500;letter-spacing:.04em;color:#a39b86;text-transform:none}
+.mstat-week{width:100%;margin-top:3px;border-collapse:collapse;table-layout:fixed}
+.mstat-week th,.mstat-week td{padding:3px 0;vertical-align:middle}
+.mstat-week thead th{
+  text-align:left;font-size:9px;font-weight:600;letter-spacing:.1em;color:#a39b86;
+  border-bottom:1px solid var(--line);padding-bottom:4px;
+}
+.mstat-week thead th:last-child{text-align:right}
+.mstat-week tbody th{
+  width:64%;text-align:left;font-size:11px;font-weight:500;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.mstat-week tbody td{text-align:right;white-space:nowrap;font-size:11px}
+.mstat-track{
+  display:inline-block;width:64px;height:5px;margin-right:7px;
+  border-radius:999px;background:#ebe1cd;overflow:hidden;vertical-align:middle;
+}
+.mstat-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#dcc08a,#b1873f);transition:width .35s}
+.mstat-week .n{font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums}
+.mstat-week tr.now th{color:var(--gold-deep);font-weight:700}
+.mstat-week tr.now .n{color:var(--gold-deep)}
+.mstat-week tr.nil{opacity:.6}
+.mstat-todaytag{
+  display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;
+  background:var(--gold-soft);color:var(--gold-deep);
+  font-size:8px;font-weight:700;letter-spacing:.02em;vertical-align:1px;
+}
+
+.mstat-pick{
+  display:flex;align-items:center;gap:6px;
+  margin-top:9px;padding-top:10px;border-top:1px dashed var(--line-strong);
+}
+.mstat-picklbl{flex:none;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.mstat-date{
+  flex:1;min-width:0;height:29px;padding:0 5px;
+  border:1px solid var(--line-strong);border-radius:8px;background:#fffdf9;
+  color:var(--ink);font-family:var(--sans);font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+.mstat-date:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.mstat-pickres{flex:none;display:inline-flex;align-items:baseline;gap:1px;min-width:42px;justify-content:flex-end;font-size:11px;color:var(--muted)}
+.mstat-pickres b{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold-deep);font-variant-numeric:tabular-nums}
+.mstat-pickres i{font-style:normal;font-size:9.5px;color:var(--muted)}
+
+.mstat-foot{margin-top:8px;font-size:9px;letter-spacing:.02em;color:#98927f}
+
+@media (max-width:560px){
+  .mstat{left:10px;right:10px;bottom:10px;width:auto;max-width:none;border-radius:14px}
+  .mstat-body{max-height:min(64vh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mstat-head{padding:9px 9px 9px 11px}
+  .mstat-head button{width:26px;height:26px}
+}
