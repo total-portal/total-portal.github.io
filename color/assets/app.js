@@ -2387,7 +2387,8 @@
 
   function tryonCrop(W, H, fb) {
     var targetFaceW = W * 0.32;
-    var s = targetFaceW / Math.max(8, fb.faceW);
+    // 사진이 캔버스보다 좁으면 빈 여백이 생기므로, 사진 폭을 채우는 배율을 하한으로 둡니다.
+    var s = Math.max(targetFaceW / Math.max(8, fb.faceW), W / Math.max(8, fb.w));
     var cw = W / s, ch = H / s;
     var sx = fb.chinX - cw / 2;
     var sy = fb.chinY - ch * 0.46;
@@ -2461,18 +2462,28 @@
     var fb = state.faceBox;
     var photo = (state.photoLoaded && tryon.img && tryon.img.complete && tryon.img.naturalWidth) ? tryon.img : null;
     var chinX, chinY, faceWc, faceHc;
+    // 배경까지 고른 색일 때는 사진을 살짝 안쪽에 두어 테두리가 드레이프처럼 보이게 합니다.
+    var pad = tryon.drapeBg ? Math.round(Math.min(W, H) * 0.05) : 0;
+    var ox = pad, oy = pad, vw = W - pad * 2, vh = H - pad * 2;
+    if (pad) {
+      ctx.save();
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(ox, oy, vw, vh, Math.round(W * 0.02));
+      else ctx.rect(ox, oy, vw, vh);
+      ctx.clip();
+    }
     if (photo && fb) {
-      var c = tryonCrop(W, H, fb);
-      ctx.drawImage(photo, c.sx, c.sy, c.cw, c.ch, 0, 0, W, H);
-      chinX = (fb.chinX - c.sx) * c.s;
-      chinY = (fb.chinY - c.sy) * c.s;
+      var c = tryonCrop(vw, vh, fb);
+      ctx.drawImage(photo, c.sx, c.sy, c.cw, c.ch, ox, oy, vw, vh);
+      chinX = ox + (fb.chinX - c.sx) * c.s;
+      chinY = oy + (fb.chinY - c.sy) * c.s;
       faceWc = fb.faceW * c.s;
       faceHc = fb.faceH * c.s;
     } else if (photo) {
       var pf = { w: photo.naturalWidth, h: photo.naturalHeight, chinX: photo.naturalWidth * 0.5, chinY: photo.naturalHeight * 0.62, faceW: photo.naturalWidth * 0.34 };
-      var c2 = tryonCrop(W, H, pf);
-      ctx.drawImage(photo, c2.sx, c2.sy, c2.cw, c2.ch, 0, 0, W, H);
-      chinX = W * 0.5; chinY = H * 0.56; faceWc = pf.faceW * c2.s; faceHc = faceWc * 1.45;
+      var c2 = tryonCrop(vw, vh, pf);
+      ctx.drawImage(photo, c2.sx, c2.sy, c2.cw, c2.ch, ox, oy, vw, vh);
+      chinX = ox + vw * 0.5; chinY = oy + vh * 0.56; faceWc = pf.faceW * c2.s; faceHc = faceWc * 1.45;
     } else {
       var sil = drawSilhouette(ctx, W, H);
       chinX = sil.chinX; chinY = sil.chinY; faceWc = sil.faceW; faceHc = sil.faceH;
@@ -2502,6 +2513,7 @@
     vg.addColorStop(1, "rgba(20,16,12,.18)");
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, W, H);
+    if (pad) ctx.restore();
   }
 
   function syncTryonPhoto() {
