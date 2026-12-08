@@ -651,6 +651,9 @@
     result: null,
     vector: null,
     alias: "",
+    faceBox: null,
+    lmToken: 0,
+    animToken: 0,
     drape: DRAPES[0],
     prevDrape: null,
     autoTimer: null,
@@ -667,6 +670,7 @@
     valSkin: $("#valSkin"), valHair: $("#valHair"), valIris: $("#valIris"),
     labSkin: $("#labSkin"), labHair: $("#labHair"), labIris: $("#labIris"),
     sampleWarn: $("#sampleWarn"), brush: $("#brush"), brushOut: $("#brushOut"),
+    autoNote: $("#autoNote"),
     fileAlbum: $("#fileAlbum"), fileCapture: $("#fileCapture"),
     result: $("#result"),
     rName: $("#rName"), rEn: $("#rEn"), rTag: $("#rTag"), rSource: $("#rSource"), rConf: $("#rConf"), rPick: $("#rPick"),
@@ -774,6 +778,7 @@
       el.drapeImg.src = state.photoURL;
       el.drapePhoto.hidden = false;
       el.drapeSilhouette.hidden = true;
+      state.faceBox = null;
       renderMatchFace();
 
       el.stageEmpty.hidden = true;
@@ -905,6 +910,7 @@
     var kind = m.dataset.kind;
     m.addEventListener("pointerdown", function (e) {
       e.preventDefault();
+      state.animToken++;
       selectMarker(kind);
       var dragging = true;
       var move = function (ev) {
@@ -977,18 +983,33 @@
     }, 40);
   }
 
-  /* auto placement of the three points */
+  /* auto placement of the three points ---------------------------------------
+     사진을 올리면 휴리스틱 배치를 먼저 보여 주고, MediaPipe 얼굴 랜드마크(478점)가
+     준비되면 눈동자·볼·머리카락 지점을 정확한 좌표로 부드럽게 옮깁니다. */
   function autoPlace() {
+    heuristicPlace();
+    refineWithLandmarks();
+  }
+
+  function setAutoNote(text, ready) {
+    var n = el.autoNote;
+    if (!n) return;
+    n.hidden = false;
+    n.textContent = text;
+    n.classList.toggle("is-ready", !!ready);
+  }
+
+  function heuristicPlace() {
     var w = state.sampleW, h = state.sampleH, data = state.pixels;
     if (!data) return;
     var step = Math.max(2, Math.round(Math.min(w, h) / 220));
-    var skinX = 0, skinY = 0, skinN = 0;
+    var skinX = 0, skinY = 0, skinN = 0, skinWsum = 0;
     var xs = [], ys = [];
     var minX = w, maxX = 0, minY = h, maxY = 0;
     var x, y, i;
-    // 피부: 중앙 영역의 살색 픽셀 무게중심 + 얼굴 영역 경계
+    // 피부: 중앙 가중치를 준 살색 픽셀 무게중심 + 얼굴 영역 경계
     for (y = Math.round(h * 0.10); y < h * 0.92; y += step) {
-      for (x = Math.round(w * 0.16); x < w * 0.84; x += step) {
+      for (x = Math.round(w * 0.14); x < w * 0.86; x += step) {
         i = (y * w + x) * 4;
         var r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
         if (a < 200) continue;
@@ -997,7 +1018,8 @@
         var cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
         var cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
         if (r > 60 && g > 30 && r > b && cb > 76 && cb < 133 && cr > 130 && cr < 186) {
-          skinX += x; skinY += y; skinN++;
+          var wt = 1 / (1 + 1.8 * Math.pow((x - w * 0.5) / w * 2, 2) + 1.4 * Math.pow((y - h * 0.42) / h * 2, 2));
+          skinX += x * wt; skinY += y * wt; skinWsum += wt; skinN++;
           xs.push(x); ys.push(y);
           if (x < minX) minX = x; if (x > maxX) maxX = x;
           if (y < minY) minY = y; if (y > maxY) maxY = y;
@@ -1005,8 +1027,8 @@
       }
     }
     var cx, faceTop, faceW, faceH;
-    if (skinN > 40) {
-      cx = skinX / skinN;
+    if (skinN > 40 && skinWsum > 0) {
+      cx = skinX / skinWsum;
       // 머리카락 경계의 흐린 픽셀을 피하려고 백분위 경계를 씁니다.
       xs.sort(function (a2, b2) { return a2 - b2; });
       ys.sort(function (a2, b2) { return a2 - b2; });
@@ -1034,21 +1056,250 @@
     if (hairN > 30) setPoint("hair", hairX / hairN / w * 100, hairY / hairN / h * 100, true);
     else setPoint("hair", cx / w * 100, clamp((faceTop - faceH * 0.08) / h * 100, 3, 40), true);
 
-    // 눈동자: 얼굴 상단에서 36~48% 높이의 가장 어두운 지점
-    var bandTop = faceTop + faceH * 0.36, bandBot = faceTop + faceH * 0.48;
-    var bestX = cx, bestY = faceTop + faceH * 0.42, bestL = 255;
-    var rx = Math.round(faceW * 0.22);
-    for (y = Math.max(0, Math.round(bandTop)); y < Math.min(h - 1, bandBot); y += Math.max(1, Math.round(step / 2))) {
-      for (x = Math.round(cx - rx); x < cx + rx; x += Math.max(1, Math.round(step / 2))) {
-        if (x < 0 || x >= w) continue;
-        i = (y * w + x) * 4;
-        var lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        if (lum < bestL && lum > 4) { bestL = lum; bestX = x; bestY = y; }
+    // 눈동자: 얼굴 상단 띠에서 좌·우 눈 후보 중 주변이 가장 어두운 쪽
+    var bandTop = faceTop + faceH * 0.34, bandBot = faceTop + faceH * 0.48;
+    var cands = [cx - faceW * 0.19, cx + faceW * 0.19];
+    var best = null;
+    for (var k = 0; k < cands.length; k++) {
+      var lx = Math.round(clamp(cands[k], 2, w - 3));
+      var ly = Math.round(clamp((bandTop + bandBot) / 2, 2, h - 3));
+      var rad = Math.max(2, Math.round(faceW * 0.10));
+      var rstep = Math.max(1, Math.round(rad / 3));
+      var bestL = 255, bx = lx, by = ly;
+      for (var oy = -rad; oy <= rad; oy += rstep) {
+        for (var ox = -rad; ox <= rad; ox += rstep) {
+          var sx2 = Math.round(clamp(lx + ox, 1, w - 2)), sy2 = Math.round(clamp(ly + oy, 1, h - 2));
+          var sum = 0;
+          for (var dy2 = -1; dy2 <= 1; dy2++) {
+            for (var dx2 = -1; dx2 <= 1; dx2++) {
+              var ii = ((sy2 + dy2) * w + (sx2 + dx2)) * 4;
+              sum += 0.299 * data[ii] + 0.587 * data[ii + 1] + 0.114 * data[ii + 2];
+            }
+          }
+          var mean = sum / 9;
+          if (mean < bestL) { bestL = mean; bx = sx2; by = sy2; }
+        }
       }
+      if (!best || bestL < best.L) best = { L: bestL, x: bx, y: by };
     }
-    setPoint("iris", bestX / w * 100, bestY / h * 100, true);
+    setPoint("iris", best.x / w * 100, best.y / h * 100, true);
+
+    state.faceBox = {
+      kind: "heuristic", w: w, h: h, cx: cx,
+      chinX: cx, chinY: Math.min(h - 1, faceTop + faceH),
+      faceW: faceW, faceH: faceH, topX: cx, topY: faceTop
+    };
     state.autoDebug = { w: w, h: h, skinN: skinN, minX: minX, maxX: maxX, minY: minY, maxY: maxY,
       faceTop: faceTop, faceW: faceW, faceH: faceH, hairN: hairN, hairCX: hairN ? hairX / hairN : null, hairCY: hairN ? hairY / hairN : null };
+    renderMatchFace();
+  }
+
+  /* ------------------------------------------------- face landmarks (MediaPipe) */
+  var MP_LM = {
+    module: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+    wasm: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+    model: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    promise: null,
+    inst: null,
+    status: "idle",
+    note: "",
+    error: ""
+  };
+
+  // MediaPipe 내부 라이브러리 로그(INFO/W 티어)만 잠시 걸러 냅니다. 앱 오류는 그대로 보입니다.
+  function mpQuiet(fn) {
+    var orig = console.error;
+    var quiet = /^([IWE]\d{4}\s|INFO:|WARNING:|ERROR:|Graph |Created TensorFlow)/;
+    console.error = function () {
+      if (quiet.test(String(arguments[0] || ""))) return;
+      return orig.apply(console, arguments);
+    };
+    var out;
+    try { out = fn(); } catch (e) { console.error = orig; throw e; }
+    return Promise.resolve(out).then(function (v) { console.error = orig; return v; },
+      function (e) { console.error = orig; throw e; });
+  }
+
+  function loadFaceLandmarker() {
+    if (MP_LM.promise) return MP_LM.promise;
+    MP_LM.status = "loading";
+    MP_LM.promise = import(MP_LM.module).then(function (vision) {
+      if (!vision || !vision.FilesetResolver || !vision.FaceLandmarker) throw new Error("vision bundle unavailable");
+      return vision.FilesetResolver.forVisionTasks(MP_LM.wasm).then(function (fileset) {
+        var opts = function (delegate) {
+          return {
+            baseOptions: { modelAssetPath: MP_LM.model, delegate: delegate },
+            runningMode: "IMAGE",
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.4,
+            minFacePresenceConfidence: 0.4
+          };
+        };
+        return mpQuiet(function () { return vision.FaceLandmarker.createFromOptions(fileset, opts("GPU")); })
+          .catch(function () {
+            return mpQuiet(function () { return vision.FaceLandmarker.createFromOptions(fileset, opts("CPU")); });
+          });
+      });
+    }).then(function (lm) {
+      MP_LM.inst = lm;
+      MP_LM.status = "ready";
+      return lm;
+    }).catch(function (err) {
+      MP_LM.status = "failed";
+      MP_LM.error = String((err && err.message) || err);
+      if (window.console && console.warn) console.warn("컬러랩: 얼굴 인식 도우미를 불러오지 못해 기본 배치로 동작합니다.");
+      return null;
+    });
+    return MP_LM.promise;
+  }
+
+  function refineWithLandmarks() {
+    if (!state.photoLoaded || !sampleCanvas.width) return;
+    var token = ++state.lmToken;
+    MP_LM.note = "working";
+    setAutoNote("얼굴을 찾아 점을 맞추는 중이에요…", false);
+    loadFaceLandmarker().then(function (lm) {
+      if (token !== state.lmToken) return null;
+      if (!lm) {
+        MP_LM.note = "unavailable";
+        setAutoNote("얼굴 인식 도우미를 못 불러와 기본 위치로 맞췄어요. 점을 직접 옮겨 주세요.", false);
+        return null;
+      }
+      return mpQuiet(function () { return lm.detect(sampleCanvas); });
+    }).then(function (res) {
+      if (!res || token !== state.lmToken) return;
+      var faces = res.faceLandmarks || [];
+      if (!faces.length) {
+        MP_LM.note = "noface";
+        setAutoNote("얼굴을 찾지 못해 기본 위치로 맞췄어요. 점을 직접 옮겨 주세요.", false);
+        return;
+      }
+      applyLandmarks(faces[0]);
+    }).catch(function (err) {
+      MP_LM.note = "error";
+      MP_LM.error = String((err && err.message) || err);
+      setAutoNote("얼굴 인식이 지연돼 기본 위치로 맞췄어요. 점을 직접 옮겨 주세요.", false);
+    });
+  }
+
+  function localLum(cx, cy, rad) {
+    var w = state.sampleW, h = state.sampleH, d = state.pixels;
+    if (!d) return 128;
+    var vals = [], step = Math.max(1, Math.round(rad / 3));
+    for (var y = Math.round(cy - rad); y <= cy + rad; y += step) {
+      for (var x = Math.round(cx - rad); x <= cx + rad; x += step) {
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        var i = (y * w + x) * 4;
+        vals.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+      }
+    }
+    return vals.length ? median(vals) : 128;
+  }
+
+  // 이마(10)에서 턱(152)의 반대 방향으로 얼굴 높이의 0.16~0.28배 올라간 뒤,
+  // 그 주변에서 머리카락처럼 어두운 픽셀의 무게중심을 찾습니다.
+  function hairAboveForehead(top, chin, faceW, faceH) {
+    var w = state.sampleW, h = state.sampleH, d = state.pixels;
+    var ux = top.x - chin.x, uy = top.y - chin.y;
+    var len = Math.max(1, Math.hypot(ux, uy));
+    ux /= len; uy /= len;
+    var base = { x: top.x + ux * faceH * 0.21, y: top.y + uy * faceH * 0.21 };
+    if (!d) return base;
+    var skinL = localLum(top.x + ux * faceH * 0.07, top.y + uy * faceH * 0.07, Math.max(3, faceW * 0.11));
+    var limit = skinL * 0.68;
+    var rx = Math.max(6, faceW * 0.44), ry = Math.max(5, faceH * 0.22);
+    var step = Math.max(1, Math.round(Math.min(faceW, faceH) / 90));
+    var sx = 0, sy = 0, sw = 0, n = 0;
+    for (var y = Math.round(base.y - ry); y <= base.y + ry; y += step) {
+      for (var x = Math.round(base.x - rx); x <= base.x + rx; x += step) {
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        var nx = (x - base.x) / rx, ny = (y - base.y) / ry;
+        var dist = nx * nx + ny * ny;
+        if (dist > 1) continue;
+        var i = (y * w + x) * 4;
+        if (d[i + 3] < 200) continue;
+        var L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        var wgt = clamp((limit - L) / Math.max(14, limit), 0, 1);
+        wgt = wgt * wgt * (1 - dist * 0.65);
+        if (wgt <= 0.02) continue;
+        sx += x * wgt; sy += y * wgt; sw += wgt; n++;
+      }
+    }
+    if (sw > 0.8 && n > 8) {
+      var px = sx / sw, py = sy / sw;
+      var proj = (px - top.x) * ux + (py - top.y) * uy;
+      if (proj > faceH * 0.06 && proj < faceH * 0.46) return { x: px, y: py };
+    }
+    return base;
+  }
+
+  function applyLandmarks(f) {
+    var w = state.sampleW, h = state.sampleH;
+    var pt = function (i) { return { x: f[i].x * w, y: f[i].y * h }; };
+    var top = pt(10), chin = pt(152), lEdge = pt(234), rEdge = pt(454);
+    var faceW = Math.max(16, Math.hypot(rEdge.x - lEdge.x, rEdge.y - lEdge.y));
+    var faceH = Math.max(24, Math.hypot(top.x - chin.x, top.y - chin.y));
+
+    // 눈동자: 좌·우 홍채(468·473) 중 빛이 더 잘 드는 쪽
+    var eyes = [pt(468), pt(473)];
+    var eyeLum = [localLum(eyes[0].x, eyes[0].y, Math.max(2, faceW * 0.035)),
+      localLum(eyes[1].x, eyes[1].y, Math.max(2, faceW * 0.035))];
+    var iris = eyeLum[0] >= eyeLum[1] ? eyes[0] : eyes[1];
+
+    // 피부: 볼(118·347) 중 그늘지지 않은 쪽
+    var cheeks = [pt(118), pt(347)];
+    var cheekLum = [localLum(cheeks[0].x, cheeks[0].y, Math.max(3, faceW * 0.055)),
+      localLum(cheeks[1].x, cheeks[1].y, Math.max(3, faceW * 0.055))];
+    var skin = cheekLum[0] >= cheekLum[1] ? cheeks[0] : cheeks[1];
+
+    var hair = hairAboveForehead(top, chin, faceW, faceH);
+
+    state.faceBox = {
+      kind: "landmark", w: w, h: h,
+      cx: (lEdge.x + rEdge.x) / 2, chinX: chin.x, chinY: chin.y,
+      faceW: faceW, faceH: faceH, topX: top.x, topY: top.y
+    };
+    MP_LM.note = "ok";
+    MP_LM.geo = { faceW: Math.round(faceW), faceH: Math.round(faceH), eyesLit: eyeLum.map(Math.round) };
+
+    animatePoints({
+      skin: { x: skin.x / w * 100, y: skin.y / h * 100 },
+      hair: { x: hair.x / w * 100, y: hair.y / h * 100 },
+      iris: { x: iris.x / w * 100, y: iris.y / h * 100 }
+    });
+
+    setAutoNote("얼굴을 찾아 눈동자·볼·머리카락 위치를 자동으로 맞췄어요. 필요하면 점을 끌어 보세요.", true);
+    showTryonBadge();
+    renderMatchFace();
+  }
+
+  function animatePoints(target) {
+    var token = ++state.animToken;
+    var keys = ["skin", "hair", "iris"];
+    var from = {};
+    keys.forEach(function (k) { from[k] = { x: state.points[k].x, y: state.points[k].y }; });
+    var t0 = performance.now(), dur = 430;
+    if (el.photoFrame) el.photoFrame.classList.add("is-settling");
+    function step(now) {
+      if (token !== state.animToken) {
+        if (el.photoFrame) el.photoFrame.classList.remove("is-settling");
+        return;
+      }
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      keys.forEach(function (k) {
+        setPoint(k, from[k].x + (target[k].x - from[k].x) * e, from[k].y + (target[k].y - from[k].y) * e, true);
+      });
+      scheduleSample();
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        if (el.photoFrame) el.photoFrame.classList.remove("is-settling");
+        sampleAll();
+        updateResult("photo");
+        renderMatchFace();
+      }
+    }
+    requestAnimationFrame(step);
   }
 
   /* --------------------------------------------------------------- sampling */
@@ -1732,6 +1983,10 @@
     msNum: $("#msNum"), msTier: $("#msTier"), msComment: $("#msComment"), msBars: $("#msBars"),
     msColorBox: $("#msColorBox"), msHex: $("#msHex"),
     matchFace: $("#matchFace"), matchFaceInner: $("#matchFaceInner"),
+    tryonCanvas: $("#tryonCanvas"), tryonStyles: $("#tryonStyles"), tryonDrape: $("#tryonDrape"),
+    tryonUpload: $("#tryonUpload"), tryonBadge: $("#tryonBadge"), tryonEmpty: $("#tryonEmpty"),
+    fitY: $("#fitY"), fitScale: $("#fitScale"), fitYOut: $("#fitYOut"), fitScaleOut: $("#fitScaleOut"),
+    fitReset: $("#fitReset"),
     barTemp: $("#barTemp"), barValue: $("#barValue"), barChroma: $("#barChroma"),
     barTempV: $("#barTempV"), barValueV: $("#barValueV"), barChromaV: $("#barChromaV")
   };
@@ -1853,6 +2108,7 @@
     var p = matchState.profile = colorProfile(hex);
     mEl.msColorBox.style.setProperty("--pick", hex);
     mEl.matchFace.style.setProperty("--pick", hex);
+    drawTryon();
     mEl.msHex.textContent = hex;
     if (syncInputs) {
       mEl.pickColor.value = hex.toLowerCase();
@@ -1896,13 +2152,442 @@
     });
   }
 
-  function renderMatchFace() {
-    if (state.photoLoaded) {
-      mEl.matchFaceInner.innerHTML = '<img src="' + state.photoURL + '" alt="">';
-    } else {
-      mEl.matchFaceInner.innerHTML = el.drapeSilhouette.innerHTML.replace(/skinGrad/g, "skinGradMatch");
+  /* --------------------------------------------------------- try-on (착장) ---- */
+  var tryon = {
+    style: "tee", fitY: 0, fitScale: 100, drapeBg: false,
+    img: null, imgSrc: ""
+  };
+
+  var GARMENTS = {
+    tee: {
+      label: "라운드 티셔츠",
+      body: "M -0.132 0.014 C -0.27 0.006 -0.41 0.020 -0.555 0.052 C -0.605 0.075 -0.630 0.185 -0.638 0.30 L -0.448 0.385 L -0.462 1.36 L 0.462 1.36 L 0.448 0.385 L 0.638 0.30 C 0.630 0.185 0.605 0.075 0.555 0.052 C 0.41 0.020 0.27 0.006 0.132 0.014 C 0.082 0.046 0.042 0.072 0 0.08 C -0.042 0.072 -0.082 0.046 -0.132 0.014 Z",
+      neck: "M -0.132 0.014 C -0.082 0.046 -0.042 0.072 0 0.08 C 0.042 0.072 0.082 0.046 0.132 0.014"
+    },
+    vneck: {
+      label: "브이넥 니트",
+      body: "M -0.145 0.014 C -0.28 0.006 -0.42 0.020 -0.560 0.054 C -0.612 0.078 -0.636 0.19 -0.644 0.31 L -0.458 0.65 L -0.462 1.36 L 0.462 1.36 L 0.458 0.65 L 0.644 0.31 C 0.636 0.19 0.612 0.078 0.560 0.054 C 0.42 0.020 0.28 0.006 0.145 0.014 L 0 0.275 L -0.145 0.014 Z",
+      neck: "M -0.145 0.014 L 0 0.275 L 0.145 0.014"
+    },
+    shirt: {
+      label: "카라 셔츠",
+      body: "M -0.14 0.014 C -0.28 0.006 -0.43 0.020 -0.568 0.054 C -0.620 0.080 -0.648 0.20 -0.656 0.34 L -0.590 1.36 L 0.590 1.36 L 0.656 0.34 C 0.648 0.20 0.620 0.080 0.568 0.054 C 0.43 0.020 0.28 0.006 0.14 0.014 C 0.09 0.042 0.045 0.06 0 0.062 C -0.045 0.06 -0.09 0.042 -0.14 0.014 Z",
+      neck: "M -0.14 0.014 C -0.09 0.042 -0.045 0.06 0 0.062 C 0.045 0.06 0.09 0.042 0.14 0.014"
+    },
+    blazer: {
+      label: "블레이저",
+      body: "M -0.155 0.014 C -0.30 0.006 -0.45 0.020 -0.585 0.056 C -0.638 0.084 -0.668 0.22 -0.678 0.35 L -0.610 1.36 L 0.610 1.36 L 0.678 0.35 C 0.668 0.22 0.638 0.084 0.585 0.056 C 0.45 0.020 0.30 0.006 0.155 0.014 C 0.095 0.045 0.048 0.06 0 0.062 C -0.048 0.06 -0.095 0.045 -0.155 0.014 Z",
+      neck: "M -0.155 0.014 C -0.095 0.045 -0.048 0.06 0 0.062 C 0.048 0.06 0.095 0.045 0.155 0.014"
     }
-    mEl.matchFace.style.setProperty("--pick", matchState.hex);
+  };
+
+  function shadeHex(hex, amt) {
+    var c = hexToRgb(hex), t = Math.min(1, Math.abs(amt));
+    var f = function (v) { return Math.round(amt < 0 ? v * (1 - t) : v + (255 - v) * t); };
+    return "rgb(" + f(c.r) + "," + f(c.g) + "," + f(c.b) + ")";
+  }
+
+  function pathOf(d) { return new Path2D(d); }
+  function fillD(ctx, d, style) { ctx.fillStyle = style; ctx.fill(pathOf(d)); }
+  function strokeD(ctx, d, style, wdt, dash) {
+    ctx.strokeStyle = style;
+    ctx.lineWidth = wdt;
+    if (dash) ctx.setLineDash(dash);
+    ctx.stroke(pathOf(d));
+    if (dash) ctx.setLineDash([]);
+  }
+
+  function paintCloth(ctx, d, hex) {
+    var g = ctx.createLinearGradient(-0.6, 0, 0.6, 0);
+    g.addColorStop(0, shadeHex(hex, -0.26));
+    g.addColorStop(0.16, shadeHex(hex, -0.05));
+    g.addColorStop(0.40, shadeHex(hex, 0.13));
+    g.addColorStop(0.58, shadeHex(hex, 0.02));
+    g.addColorStop(0.84, shadeHex(hex, -0.11));
+    g.addColorStop(1, shadeHex(hex, -0.30));
+    ctx.fillStyle = g;
+    ctx.fill(pathOf(d));
+    var v = ctx.createLinearGradient(0, -0.02, 0, 1.30);
+    v.addColorStop(0, "rgba(255,255,255,0.15)");
+    v.addColorStop(0.22, "rgba(255,255,255,0)");
+    v.addColorStop(0.62, "rgba(0,0,0,0.02)");
+    v.addColorStop(1, "rgba(0,0,0,0.24)");
+    ctx.fillStyle = v;
+    ctx.fill(pathOf(d));
+  }
+
+  function foldLine(ctx, d, alpha, width, shift) {
+    var a = alpha == null ? 0.07 : alpha, w = width || 0.02;
+    ctx.save();
+    ctx.lineCap = "round";
+    strokeD(ctx, d, "rgba(0,0,0," + a + ")", w);
+    ctx.translate(shift == null ? 0.008 : shift, 0.006);
+    strokeD(ctx, d, "rgba(255,255,255," + (a * 1.5) + ")", w * 0.42);
+    ctx.restore();
+  }
+
+  function drawTee(ctx, hex) {
+    var g = GARMENTS.tee;
+    paintCloth(ctx, g.body, hex);
+    ctx.save(); ctx.clip(pathOf(g.body));
+    strokeD(ctx, g.neck, shadeHex(hex, -0.17), 0.026);
+    strokeD(ctx, g.neck, shadeHex(hex, 0.22), 0.007);
+    strokeD(ctx, "M -0.632 0.295 L -0.450 0.383", shadeHex(hex, -0.14), 0.026);
+    strokeD(ctx, "M 0.632 0.295 L 0.450 0.383", shadeHex(hex, -0.14), 0.026);
+    strokeD(ctx, "M -0.440 0.360 C -0.452 0.62 -0.460 0.98 -0.462 1.34", "rgba(0,0,0,.17)", 0.016);
+    strokeD(ctx, "M -0.426 0.372 C -0.436 0.62 -0.444 0.98 -0.446 1.34", "rgba(255,255,255,.10)", 0.006);
+    strokeD(ctx, "M 0.440 0.360 C 0.452 0.62 0.460 0.98 0.462 1.34", "rgba(0,0,0,.17)", 0.016);
+    strokeD(ctx, "M 0.426 0.372 C 0.436 0.62 0.444 0.98 0.446 1.34", "rgba(255,255,255,.10)", 0.006);
+    strokeD(ctx, "M -0.44 0.40 C -0.30 0.44 -0.12 0.46 0 0.46", "rgba(255,255,255,.10)", 0.012);
+    strokeD(ctx, "M 0.44 0.40 C 0.30 0.44 0.12 0.46 0 0.46", "rgba(255,255,255,.10)", 0.012);
+    foldLine(ctx, "M -0.30 0.38 C -0.35 0.62 -0.33 0.92 -0.37 1.30", 0.05, 0.022);
+    foldLine(ctx, "M 0.16 0.42 C 0.21 0.60 0.18 0.82 0.23 1.06", 0.042, 0.018);
+    foldLine(ctx, "M 0.34 0.62 C 0.38 0.80 0.36 1.00 0.40 1.22", 0.045, 0.02);
+    foldLine(ctx, "M -0.08 0.72 C -0.02 0.86 -0.05 1.02 0.00 1.20", 0.032, 0.016);
+    ctx.restore();
+    strokeD(ctx, g.body, "rgba(28,20,14,.18)", 0.006);
+  }
+
+  function drawVneck(ctx, hex) {
+    var g = GARMENTS.vneck;
+    paintCloth(ctx, g.body, hex);
+    ctx.save(); ctx.clip(pathOf(g.body));
+    strokeD(ctx, g.neck, shadeHex(hex, -0.16), 0.028);
+    strokeD(ctx, g.neck, shadeHex(hex, 0.18), 0.007);
+    for (var x = -0.44; x <= 0.441; x += 0.024) {
+      var top = 0.09 + Math.abs(x) * 0.52;
+      strokeD(ctx, "M " + x.toFixed(3) + " " + top.toFixed(3) + " L " + (x * 0.94).toFixed(3) + " 1.36", "rgba(0,0,0,.05)", 0.005);
+      strokeD(ctx, "M " + (x + 0.012).toFixed(3) + " " + top.toFixed(3) + " L " + ((x + 0.012) * 0.94).toFixed(3) + " 1.36", "rgba(255,255,255,.045)", 0.004);
+    }
+    strokeD(ctx, "M -0.604 0.585 L -0.437 0.598", shadeHex(hex, -0.15), 0.030);
+    strokeD(ctx, "M 0.604 0.585 L 0.437 0.598", shadeHex(hex, -0.15), 0.030);
+    strokeD(ctx, "M -0.437 0.612 C -0.446 0.84 -0.456 1.10 -0.46 1.34", "rgba(0,0,0,.10)", 0.010);
+    strokeD(ctx, "M 0.437 0.612 C 0.446 0.84 0.456 1.10 0.46 1.34", "rgba(0,0,0,.10)", 0.010);
+    foldLine(ctx, "M -0.26 0.40 C -0.32 0.66 -0.30 0.98 -0.35 1.30", 0.045, 0.02);
+    foldLine(ctx, "M 0.18 0.46 C 0.24 0.70 0.21 0.96 0.27 1.22", 0.04, 0.018);
+    foldLine(ctx, "M 0.36 0.34 C 0.42 0.44 0.40 0.56 0.45 0.66", 0.035, 0.016);
+    ctx.restore();
+    strokeD(ctx, g.body, "rgba(28,20,14,.18)", 0.006);
+  }
+
+  function drawShirt(ctx, hex) {
+    var g = GARMENTS.shirt;
+    paintCloth(ctx, g.body, hex);
+    ctx.save(); ctx.clip(pathOf(g.body));
+    fillD(ctx, "M -0.14 0.014 C -0.09 0.042 -0.045 0.06 0 0.062 C 0.045 0.06 0.09 0.042 0.14 0.014 L 0.045 0.10 L -0.045 0.10 Z", "rgba(20,14,8,.26)");
+    fillD(ctx, "M -0.032 0.07 L 0.032 0.07 L 0.032 1.30 L -0.032 1.30 Z", shadeHex(hex, 0.07));
+    strokeD(ctx, "M -0.032 0.08 L -0.032 1.30", "rgba(0,0,0,.14)", 0.006);
+    strokeD(ctx, "M 0.032 0.08 L 0.032 1.30", "rgba(0,0,0,.14)", 0.006);
+    strokeD(ctx, "M -0.025 0.08 L -0.025 1.30", "rgba(255,255,255,.24)", 0.004);
+    strokeD(ctx, "M -0.011 0.11 L -0.011 1.29", "rgba(255,255,255,.18)", 0.003, [0.016, 0.014]);
+    strokeD(ctx, "M 0.011 0.11 L 0.011 1.29", "rgba(255,255,255,.18)", 0.003, [0.016, 0.014]);
+    [0.22, 0.40, 0.58, 0.76, 0.94].forEach(function (y) {
+      var bg = ctx.createRadialGradient(-0.006, y - 0.007, 0.001, 0, y, 0.017);
+      bg.addColorStop(0, shadeHex(hex, 0.45));
+      bg.addColorStop(1, shadeHex(hex, -0.48));
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.arc(0, y, 0.015, 0, Math.PI * 2); ctx.fill();
+      strokeD(ctx, "M -0.007 " + (y - 0.003) + " L 0.007 " + (y + 0.003), "rgba(0,0,0,.3)", 0.0025);
+    });
+    // 카라 밴드 + 깃
+    strokeD(ctx, g.neck, shadeHex(hex, -0.12), 0.034);
+    strokeD(ctx, g.neck, shadeHex(hex, 0.12), 0.008);
+    var colG = ctx.createLinearGradient(0, 0.0, 0, 0.18);
+    colG.addColorStop(0, shadeHex(hex, 0.14));
+    colG.addColorStop(1, shadeHex(hex, -0.02));
+    ctx.fillStyle = colG;
+    ctx.fill(pathOf("M -0.132 0.012 L -0.212 0.062 L -0.048 0.182 L -0.020 0.104 Z"));
+    ctx.fill(pathOf("M 0.132 0.012 L 0.212 0.062 L 0.048 0.182 L 0.020 0.104 Z"));
+    strokeD(ctx, "M -0.132 0.012 L -0.212 0.062 L -0.048 0.182", "rgba(255,255,255,.34)", 0.005);
+    strokeD(ctx, "M 0.132 0.012 L 0.212 0.062 L 0.048 0.182", "rgba(255,255,255,.34)", 0.005);
+    strokeD(ctx, "M -0.212 0.062 L -0.048 0.182", "rgba(0,0,0,.20)", 0.006);
+    strokeD(ctx, "M 0.212 0.062 L 0.048 0.182", "rgba(0,0,0,.20)", 0.006);
+    strokeD(ctx, "M -0.020 0.104 L -0.048 0.182", "rgba(0,0,0,.16)", 0.006);
+    strokeD(ctx, "M 0.020 0.104 L 0.048 0.182", "rgba(0,0,0,.16)", 0.006);
+    strokeD(ctx, "M -0.132 0.012 L -0.020 0.104", "rgba(0,0,0,.10)", 0.004);
+    strokeD(ctx, "M 0.132 0.012 L 0.020 0.104", "rgba(0,0,0,.10)", 0.004);
+    // 가슴 포켓
+    strokeD(ctx, "M -0.275 0.44 L -0.16 0.428 L -0.158 0.512 L -0.273 0.524 Z", "rgba(0,0,0,.13)", 0.005);
+    strokeD(ctx, "M -0.275 0.448 L -0.16 0.436", "rgba(255,255,255,.22)", 0.0035);
+    // 진동선·옆선
+    strokeD(ctx, "M -0.455 0.345 C -0.43 0.60 -0.43 0.95 -0.44 1.30", "rgba(0,0,0,.12)", 0.007);
+    strokeD(ctx, "M 0.455 0.345 C 0.43 0.60 0.43 0.95 0.44 1.30", "rgba(0,0,0,.12)", 0.007);
+    strokeD(ctx, "M -0.575 0.34 C -0.56 0.70 -0.57 1.05 -0.578 1.34", "rgba(0,0,0,.10)", 0.009);
+    strokeD(ctx, "M 0.575 0.34 C 0.56 0.70 0.57 1.05 0.578 1.34", "rgba(0,0,0,.10)", 0.009);
+    foldLine(ctx, "M -0.34 0.46 C -0.39 0.72 -0.37 1.00 -0.41 1.30", 0.045, 0.02);
+    foldLine(ctx, "M 0.19 0.50 C 0.25 0.74 0.22 1.00 0.27 1.28", 0.04, 0.018);
+    foldLine(ctx, "M 0.42 0.56 C 0.48 0.78 0.46 1.02 0.51 1.28", 0.035, 0.016);
+    ctx.restore();
+    strokeD(ctx, g.body, "rgba(28,20,14,.20)", 0.006);
+  }
+
+  function drawBlazer(ctx, hex) {
+    var g = GARMENTS.blazer;
+    paintCloth(ctx, g.body, hex);
+    ctx.save(); ctx.clip(pathOf(g.body));
+    var inner = ctx.createLinearGradient(-0.12, 0, 0.12, 1.3);
+    inner.addColorStop(0, "#efe7d8");
+    inner.addColorStop(0.5, "#faf5ea");
+    inner.addColorStop(1, "#ded4c2");
+    fillD(ctx, "M -0.18 0.015 C -0.10 0.05 -0.05 0.064 0 0.064 C 0.05 0.064 0.10 0.05 0.18 0.015 L 0.108 0.42 L 0.122 1.36 L -0.122 1.36 L -0.108 0.42 Z", inner);
+    strokeD(ctx, "M -0.108 0.42 L -0.122 1.36", "rgba(90,70,45,.18)", 0.005);
+    strokeD(ctx, "M 0.108 0.42 L 0.122 1.36", "rgba(90,70,45,.18)", 0.005);
+    // 라펠
+    var lapG = ctx.createLinearGradient(0, 0.0, 0, 0.58);
+    lapG.addColorStop(0, shadeHex(hex, 0.14));
+    lapG.addColorStop(0.55, shadeHex(hex, 0.04));
+    lapG.addColorStop(1, shadeHex(hex, 0.0));
+    ctx.fillStyle = lapG;
+    ctx.fill(pathOf("M -0.155 0.014 L -0.300 0.056 L -0.218 0.158 L -0.200 0.33 L -0.134 0.47 L -0.100 0.39 L -0.116 0.22 Z"));
+    ctx.fill(pathOf("M 0.155 0.014 L 0.300 0.056 L 0.218 0.158 L 0.200 0.33 L 0.134 0.47 L 0.100 0.39 L 0.116 0.22 Z"));
+    strokeD(ctx, "M -0.155 0.014 L -0.300 0.056 L -0.218 0.158 L -0.200 0.33 L -0.134 0.47", "rgba(255,255,255,.26)", 0.006);
+    strokeD(ctx, "M 0.155 0.014 L 0.300 0.056 L 0.218 0.158 L 0.200 0.33 L 0.134 0.47", "rgba(255,255,255,.26)", 0.006);
+    strokeD(ctx, "M -0.106 0.40 L -0.122 0.22", "rgba(0,0,0,.18)", 0.009);
+    strokeD(ctx, "M 0.106 0.40 L 0.122 0.22", "rgba(0,0,0,.18)", 0.009);
+    strokeD(ctx, "M -0.134 0.47 L -0.142 1.36", "rgba(0,0,0,.20)", 0.010);
+    strokeD(ctx, "M 0.134 0.47 L 0.142 1.36", "rgba(0,0,0,.20)", 0.010);
+
+    
+    
+    strokeD(ctx, g.neck, shadeHex(hex, -0.13), 0.032);
+    strokeD(ctx, g.neck, shadeHex(hex, 0.14), 0.008);
+    var bg = ctx.createRadialGradient(0.022, 0.628, 0.002, 0.03, 0.636, 0.021);
+    bg.addColorStop(0, shadeHex(hex, 0.5));
+    bg.addColorStop(1, shadeHex(hex, -0.5));
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0.03, 0.636, 0.018, 0, Math.PI * 2); ctx.fill();
+    // 포켓 플랩
+    fillD(ctx, "M -0.44 0.70 L -0.255 0.688 L -0.250 0.742 L -0.435 0.756 Z", shadeHex(hex, -0.08));
+    fillD(ctx, "M 0.44 0.70 L 0.255 0.688 L 0.250 0.742 L 0.435 0.756 Z", shadeHex(hex, -0.08));
+    strokeD(ctx, "M -0.44 0.70 L -0.255 0.688", "rgba(255,255,255,.22)", 0.005);
+    strokeD(ctx, "M 0.44 0.70 L 0.255 0.688", "rgba(255,255,255,.22)", 0.005);
+    // 어깨 패드 선
+    strokeD(ctx, "M -0.50 0.055 C -0.47 0.14 -0.455 0.24 -0.452 0.36", "rgba(0,0,0,.12)", 0.007);
+    strokeD(ctx, "M 0.50 0.055 C 0.47 0.14 0.455 0.24 0.452 0.36", "rgba(0,0,0,.12)", 0.007);
+    strokeD(ctx, "M -0.44 0.40 C -0.30 0.44 -0.12 0.46 0 0.46", "rgba(255,255,255,.10)", 0.010);
+    strokeD(ctx, "M 0.44 0.40 C 0.30 0.44 0.12 0.46 0 0.46", "rgba(255,255,255,.10)", 0.010);
+    foldLine(ctx, "M -0.45 0.44 C -0.49 0.72 -0.47 1.00 -0.51 1.30", 0.042, 0.02);
+    foldLine(ctx, "M 0.24 0.78 C 0.30 0.96 0.28 1.14 0.33 1.32", 0.042, 0.018);
+    foldLine(ctx, "M -0.20 0.80 C -0.24 1.00 -0.22 1.16 -0.25 1.32", 0.032, 0.016);
+    ctx.restore();
+    strokeD(ctx, g.body, "rgba(24,18,12,.24)", 0.007);
+  }
+
+  var GARMENT_PAINT = { tee: drawTee, vneck: drawVneck, shirt: drawShirt, blazer: drawBlazer };
+
+  function drawGarment(ctx, style, hex, cx, neckY, shoulder) {
+    ctx.save();
+    ctx.translate(cx, neckY);
+    ctx.scale(shoulder, shoulder);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    (GARMENT_PAINT[style] || drawTee)(ctx, hex);
+    ctx.restore();
+  }
+
+  function tryonCrop(W, H, fb) {
+    var targetFaceW = W * 0.32;
+    var s = targetFaceW / Math.max(8, fb.faceW);
+    var cw = W / s, ch = H / s;
+    var sx = fb.chinX - cw / 2;
+    var sy = fb.chinY - ch * 0.46;
+    if (cw >= fb.w) sx = (fb.w - cw) / 2; else sx = clamp(sx, 0, fb.w - cw);
+    if (ch >= fb.h) sy = (fb.h - ch) / 2; else sy = clamp(sy, 0, fb.h - ch);
+    return { s: s, sx: sx, sy: sy, cw: cw, ch: ch };
+  }
+
+  function drawSilhouette(ctx, W, H) {
+    var cx = W * 0.5, ry = W * 0.205, rx = W * 0.152, headY = H * 0.275;
+    var chinY = headY + ry;
+    // 뒤통수 머리 — 턱 아래로 내려오지 않게 위쪽만
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, headY + ry * 0.28);
+    ctx.clip();
+    ctx.fillStyle = "#3a2f26";
+    ctx.beginPath(); ctx.ellipse(cx, headY - ry * 0.05, rx * 1.16, ry * 1.06, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // 목
+    var gn = ctx.createLinearGradient(cx - rx * 0.5, headY, cx + rx * 0.7, headY + ry * 1.7);
+    gn.addColorStop(0, "#e2c4aa");
+    gn.addColorStop(1, "#c9a689");
+    ctx.fillStyle = gn;
+    var nw = rx * 0.42;
+    ctx.beginPath();
+    ctx.moveTo(cx - nw, chinY - ry * 0.10);
+    ctx.lineTo(cx + nw, chinY - ry * 0.10);
+    ctx.lineTo(cx + nw * 1.20, chinY + ry * 0.80);
+    ctx.lineTo(cx - nw * 1.20, chinY + ry * 0.80);
+    ctx.closePath(); ctx.fill();
+    // 얼굴
+    var gf = ctx.createLinearGradient(cx - rx, headY - ry, cx + rx, chinY);
+    gf.addColorStop(0, "#f1d8c0");
+    gf.addColorStop(0.6, "#e4c5a8");
+    gf.addColorStop(1, "#cea88c");
+    ctx.fillStyle = gf;
+    ctx.beginPath(); ctx.ellipse(cx, headY, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    // 앞머리 — 이마 위를 덮는 캡
+    ctx.fillStyle = "#3a2f26";
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 1.05, headY - ry * 0.02);
+    ctx.bezierCurveTo(cx - rx * 1.05, headY - ry * 1.62, cx + rx * 1.05, headY - ry * 1.62, cx + rx * 1.05, headY - ry * 0.02);
+    ctx.bezierCurveTo(cx + rx * 0.94, headY - ry * 0.50, cx + rx * 0.58, headY - ry * 0.60, cx, headY - ry * 0.56);
+    ctx.bezierCurveTo(cx - rx * 0.58, headY - ry * 0.60, cx - rx * 0.94, headY - ry * 0.50, cx - rx * 1.05, headY - ry * 0.02);
+    ctx.closePath(); ctx.fill();
+    // 눈·코·입은 그리지 않고 실루엣으로 둡니다.
+    return { chinX: cx, chinY: chinY, faceW: rx * 2.02, faceH: ry * 1.52 };
+  }
+
+  function drawTryon() {
+    var cv = mEl.tryonCanvas;
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+    if (tryon.drapeBg) {
+      bg.addColorStop(0, shadeHex(matchState.hex, 0.30));
+      bg.addColorStop(0.55, shadeHex(matchState.hex, 0.04));
+      bg.addColorStop(1, shadeHex(matchState.hex, -0.22));
+    } else {
+      bg.addColorStop(0, "#f5f0e6");
+      bg.addColorStop(0.55, "#eae3d4");
+      bg.addColorStop(1, "#dcd3c1");
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var fb = state.faceBox;
+    var photo = (state.photoLoaded && tryon.img && tryon.img.complete && tryon.img.naturalWidth) ? tryon.img : null;
+    var chinX, chinY, faceWc, faceHc;
+    if (photo && fb) {
+      var c = tryonCrop(W, H, fb);
+      ctx.drawImage(photo, c.sx, c.sy, c.cw, c.ch, 0, 0, W, H);
+      chinX = (fb.chinX - c.sx) * c.s;
+      chinY = (fb.chinY - c.sy) * c.s;
+      faceWc = fb.faceW * c.s;
+      faceHc = fb.faceH * c.s;
+    } else if (photo) {
+      var pf = { w: photo.naturalWidth, h: photo.naturalHeight, chinX: photo.naturalWidth * 0.5, chinY: photo.naturalHeight * 0.62, faceW: photo.naturalWidth * 0.34 };
+      var c2 = tryonCrop(W, H, pf);
+      ctx.drawImage(photo, c2.sx, c2.sy, c2.cw, c2.ch, 0, 0, W, H);
+      chinX = W * 0.5; chinY = H * 0.56; faceWc = pf.faceW * c2.s; faceHc = faceWc * 1.45;
+    } else {
+      var sil = drawSilhouette(ctx, W, H);
+      chinX = sil.chinX; chinY = sil.chinY; faceWc = sil.faceW; faceHc = sil.faceH;
+    }
+
+    var scale = clamp(tryon.fitScale, 60, 160) / 100;
+    var shoulder = faceWc * 2.05 * scale;
+    var neckY = chinY + faceHc * 0.17 + (tryon.fitY / 40) * H * 0.10;
+    drawGarment(ctx, tryon.style, matchState.hex, chinX, neckY, shoulder);
+
+    // 턱 밑 그림자 — 옷이 얼굴에 자연스럽게 얹히도록
+    var sy = neckY + faceHc * 0.07;
+    var jg = ctx.createRadialGradient(chinX, sy, faceWc * 0.06, chinX, sy, faceWc * 0.78);
+    jg.addColorStop(0, "rgba(30,20,14,.24)");
+    jg.addColorStop(0.55, "rgba(30,20,14,.09)");
+    jg.addColorStop(1, "rgba(30,20,14,0)");
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(chinX, sy, faceWc * 0.52, faceHc * 0.17, 0, 0, Math.PI * 2);
+    ctx.fillStyle = jg;
+    ctx.fill();
+    ctx.restore();
+
+    // 비네트
+    var vg = ctx.createRadialGradient(W * 0.5, H * 0.45, W * 0.25, W * 0.5, H * 0.45, W * 0.85);
+    vg.addColorStop(0, "rgba(20,16,12,0)");
+    vg.addColorStop(1, "rgba(20,16,12,.18)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function syncTryonPhoto() {
+    if (!state.photoLoaded || !state.photoURL) {
+      tryon.img = null;
+      tryon.imgSrc = "";
+      return;
+    }
+    if (tryon.imgSrc === state.photoURL) return;
+    tryon.imgSrc = state.photoURL;
+    var im = new Image();
+    im.onload = function () { tryon.img = im; drawTryon(); };
+    im.src = state.photoURL;
+  }
+
+  function showTryonBadge() {
+    var b = mEl.tryonBadge;
+    if (!b) return;
+    b.hidden = false;
+    b.classList.add("is-on");
+    clearTimeout(showTryonBadge._t);
+    showTryonBadge._t = setTimeout(function () { b.classList.remove("is-on"); }, 4600);
+  }
+
+  function renderMatchFace() {
+    syncTryonPhoto();
+    if (mEl.matchFace) mEl.matchFace.style.setProperty("--pick", matchState.hex);
+    if (mEl.tryonEmpty) mEl.tryonEmpty.hidden = !!state.photoLoaded;
+    drawTryon();
+  }
+
+  function setTryonStyle(style, silent) {
+    if (!GARMENTS[style]) return;
+    tryon.style = style;
+    $$(".tryon-style", mEl.tryonStyles).forEach(function (b) {
+      var on = b.dataset.style === style;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    drawTryon();
+    if (!silent) {
+      var dug = { tee: "라운드 티셔츠", vneck: "브이넥 니트", shirt: "카라 셔츠", blazer: "블레이저" }[style];
+      toast(dug + "로 입혀 봤어요.", 1600);
+    }
+  }
+
+  function resetTryonFit() {
+    tryon.fitY = 0;
+    tryon.fitScale = 100;
+    if (mEl.fitY) mEl.fitY.value = "0";
+    if (mEl.fitScale) mEl.fitScale.value = "100";
+    if (mEl.fitYOut) mEl.fitYOut.textContent = "0";
+    if (mEl.fitScaleOut) mEl.fitScaleOut.textContent = "100%";
+    drawTryon();
+  }
+
+  if (mEl.tryonStyles) {
+    mEl.tryonStyles.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-style]");
+      if (b) setTryonStyle(b.dataset.style);
+    });
+  }
+  if (mEl.fitY) {
+    mEl.fitY.addEventListener("input", function () {
+      tryon.fitY = +this.value;
+      if (mEl.fitYOut) mEl.fitYOut.textContent = this.value;
+      drawTryon();
+    });
+  }
+  if (mEl.fitScale) {
+    mEl.fitScale.addEventListener("input", function () {
+      tryon.fitScale = +this.value;
+      if (mEl.fitScaleOut) mEl.fitScaleOut.textContent = this.value + "%";
+      drawTryon();
+    });
+  }
+  if (mEl.fitReset) mEl.fitReset.addEventListener("click", function () { resetTryonFit(); });
+  if (mEl.tryonDrape) {
+    mEl.tryonDrape.addEventListener("click", function () {
+      tryon.drapeBg = !tryon.drapeBg;
+      this.setAttribute("aria-pressed", tryon.drapeBg ? "true" : "false");
+      drawTryon();
+    });
+  }
+  if (mEl.tryonUpload) {
+    mEl.tryonUpload.addEventListener("click", function () { el.fileAlbum.click(); });
   }
 
   function normalizeHex(v) {
@@ -2015,6 +2700,13 @@
         result: state.result ? { key: state.result.key, name: state.result.tone.name, conf: state.result.conf } : null,
         drape: state.drape ? state.drape.hex : null,
         autoDebug: state.autoDebug || null,
+        faceBox: state.faceBox ? {
+          kind: state.faceBox.kind, chinX: Math.round(state.faceBox.chinX), chinY: Math.round(state.faceBox.chinY),
+          faceW: Math.round(state.faceBox.faceW), faceH: Math.round(state.faceBox.faceH)
+        } : null,
+        landmark: { status: MP_LM.status, note: MP_LM.note, geo: MP_LM.geo || null },
+        tryon: { style: tryon.style, fitY: tryon.fitY, fitScale: tryon.fitScale, drapeBg: tryon.drapeBg,
+          hasPhoto: !!(tryon.img && tryon.img.naturalWidth), canvas: mEl.tryonCanvas ? [mEl.tryonCanvas.width, mEl.tryonCanvas.height] : null },
         match: {
           hex: matchState.hex,
           hasResult: !!state.result,
@@ -2023,6 +2715,8 @@
         }
       };
     },
-    matchAgainst: matchAgainstTone
+    matchAgainst: matchAgainstTone,
+    setStyle: setTryonStyle,
+    draw: drawTryon
   };
 })();

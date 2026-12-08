@@ -116,7 +116,7 @@
         <div class="tabpanel is-active" id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto">
           <div class="privacy-note" role="note">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span><b>사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다.</b> 어떤 사진도 저장되거나 업로드되지 않아요.</span>
+            <span><b>사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다.</b> 어떤 사진도 저장되거나 업로드되지 않아요. 얼굴 인식 보조 라이브러리만 처음 한 번 내려받습니다.</span>
           </div>
 
           <div class="photo-layout">
@@ -176,6 +176,7 @@
                 <button type="button" class="btn btn-quiet" id="btnAuto">점 자동 배치</button>
                 <button type="button" class="btn btn-quiet" id="btnChangePhoto">다른 사진</button>
               </div>
+              <p class="auto-note" id="autoNote" hidden></p>
 
               <div class="side-note">
                 <p><b>더 정확하게</b> 피부 점은 볼 한가운데, 머리 점은 정수리 쪽, 눈 점은 눈동자 한가운데에 두세요. 점을 옮기면 결과도 바로 바뀝니다.</p>
@@ -325,7 +326,7 @@
       <div class="section-head">
         <p class="eyebrow">03 · COLOR MATCHER</p>
         <h2 id="matcherTitle">이 옷, 나한테 어울릴까?</h2>
-        <p class="section-lede">사는 옷의 색이 고민될 때, 색을 고르거나 옷 사진에서 콕 찍어 보세요. 내 퍼스널컬러와의 조화를 점수로 알려 드려요.</p>
+        <p class="section-lede">사는 옷의 색이 고민될 때, 색을 고르거나 옷 사진에서 콕 찍어 보세요. 내 퍼스널컬러와의 조화를 점수로 알려 드리고, 고른 색·디자인의 옷을 <b>내 사진에 입혀</b> 보여 드려요.</p>
       </div>
 
       <div class="match-wrap">
@@ -376,13 +377,45 @@
             <div class="ms-bar"><span>채도</span><div class="ms-track"><i id="barChroma"></i></div><b id="barChromaV">—</b></div>
           </div>
 
-          <div class="match-preview">
-            <div class="match-face" id="matchFace">
-              <div class="match-face-inner" id="matchFaceInner"></div>
+          <div class="tryon" id="tryon">
+            <div class="tryon-top">
+              <div>
+                <p class="tryon-title">내 사진에 입혀 보기</p>
+                <p class="tryon-sub" id="tryonSub">고른 색 그대로, 옷 디자인까지 얹어 봐요.</p>
+              </div>
+              <span class="tryon-badge" id="tryonBadge" hidden>얼굴에 자동으로 맞췄어요</span>
             </div>
-            <div class="match-swatch-info">
-              <span class="ms-hex" id="msHex">#C08A55</span>
-              <span class="ms-hexname">얼굴 옆에 대 본 색</span>
+
+            <div class="match-face tryon-stage" id="matchFace">
+              <div class="match-face-inner" id="matchFaceInner">
+                <canvas id="tryonCanvas" width="800" height="1000" aria-label="고른 옷을 내 사진에 입혀 본 미리보기"></canvas>
+              </div>
+              <p class="tryon-empty" id="tryonEmpty">사진을 올리면 <b>내 얼굴에 맞춰</b> 옷을 입혀 드려요</p>
+            </div>
+
+            <div class="tryon-styles" id="tryonStyles" role="group" aria-label="옷 스타일 선택">
+              <button type="button" class="tryon-style is-on" data-style="tee" aria-pressed="true">라운드 티셔츠</button>
+              <button type="button" class="tryon-style" data-style="vneck" aria-pressed="false">브이넥 니트</button>
+              <button type="button" class="tryon-style" data-style="shirt" aria-pressed="false">카라 셔츠</button>
+              <button type="button" class="tryon-style" data-style="blazer" aria-pressed="false">블레이저</button>
+            </div>
+
+            <div class="tryon-fits">
+              <label class="tryon-range" for="fitY"><span>위치</span><input type="range" id="fitY" min="-40" max="40" step="1" value="0"><output id="fitYOut">0</output></label>
+              <label class="tryon-range" for="fitScale"><span>크기</span><input type="range" id="fitScale" min="70" max="140" step="1" value="100"><output id="fitScaleOut">100%</output></label>
+            </div>
+
+            <div class="tryon-opts">
+              <button type="button" class="tryon-opt" id="fitReset">맞춤 초기화</button>
+              <button type="button" class="tryon-opt" id="tryonDrape" aria-pressed="false"><i aria-hidden="true"></i>배경까지 고른 색</button>
+              <button type="button" class="tryon-opt tryon-opt-upload" id="tryonUpload">내 사진 올리기</button>
+            </div>
+
+            <div class="tryon-foot">
+              <div class="match-swatch-info">
+                <span class="ms-hex" id="msHex">#C08A55</span>
+                <span class="ms-hexname">옷에 입힌 색</span>
+              </div>
               <button type="button" class="btn btn-ghost ms-save" id="msSaveDrape">드레이프 스튜디오에서 보기</button>
             </div>
           </div>
