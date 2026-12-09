@@ -394,8 +394,18 @@
               <div class="layer-tabs" id="layerTabs" role="group" aria-label="조절할 층 선택">
                 <button type="button" class="layer-tab is-on" data-layer="top" aria-pressed="true">상의</button>
                 <button type="button" class="layer-tab" data-layer="bottom" aria-pressed="false">하의</button>
-                <button type="button" class="tryon-view" id="tryonView">보기: 자동</button>
               </div>
+            </div>
+
+            <div class="looks" id="looksWrap">
+              <div class="looks-head">
+                <div>
+                  <p class="looks-title">내 얼굴로 보는 추천 코디</p>
+                  <p class="looks-sub" id="looksTip">진단한 퍼스널컬러로 상의·하의를 자동 배색했어요. 눌러서 골라 보세요.</p>
+                </div>
+                <button type="button" class="looks-motion is-on" id="looksMotion" aria-pressed="true">모션 정지</button>
+              </div>
+              <div class="looks-row" id="looksRow"></div>
             </div>
 
             <div class="tryon-pickers">
@@ -586,13 +596,10 @@
       <p class="camera-msg" id="camMsg" hidden></p>
     </div>
     <div class="cam-guide-bar">
-      <div class="cam-modes" id="camModes" role="group" aria-label="촬영 구도">
-        <button type="button" class="cam-mode is-on" data-guide="upper" aria-pressed="true">상반신</button>
-        <button type="button" class="cam-mode" data-guide="full" aria-pressed="false">전신(바지 포함)</button>
-      </div>
+      <span class="cam-hint">얼굴만 맞추면 돼요</span>
       <button type="button" class="cam-guide-toggle is-on" id="camGuideToggle" aria-pressed="true">가이드 보기</button>
     </div>
-    <p class="cam-tip" id="camTip">얼굴을 타원에, 어깨를 선에 맞추면 진단과 옷 착장이 정확해져요.</p>
+    <p class="cam-tip" id="camTip">얼굴을 타원 안에 담아 주세요. 촬영하면 진단과 함께 추천 코디 3가지도 만들어 드려요.</p>
     <div class="camera-foot">
       <button type="button" class="btn btn-quiet" id="camFlip">카메라 전환</button>
       <button type="button" class="btn btn-primary btn-shutter" id="camShoot" disabled>
