@@ -586,3 +586,6 @@ main section[id]{scroll-margin-top:86px}
   .mstat-head{padding:9px 9px 9px 11px}
   .mstat-head button{width:26px;height:26px}
 }
+
+/* MADE BY JDG */
+.made-by{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid rgba(246,241,229,.22);border-radius:99px;font-family:var(--mono,monospace);font-size:9px;font-weight:600;letter-spacing:.14em;color:rgba(246,241,229,.5);white-space:nowrap;vertical-align:1px}

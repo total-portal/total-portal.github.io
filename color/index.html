@@ -380,41 +380,87 @@
           <div class="tryon" id="tryon">
             <div class="tryon-top">
               <div>
-                <p class="tryon-title">내 사진에 입혀 보기</p>
-                <p class="tryon-sub" id="tryonSub">고른 색 그대로, 옷 디자인까지 얹어 봐요.</p>
+                <p class="tryon-title">내 사진에 실사 옷을 입혀 보기</p>
+                <p class="tryon-sub" id="tryonSub">실제 옷 사진에 고른 색만 입혀요. 상의·하의를 따로 골라 보세요.</p>
               </div>
-              <span class="tryon-badge" id="tryonBadge" hidden>얼굴에 자동으로 맞췄어요</span>
+              <span class="tryon-badge" id="tryonBadge" hidden>몸에 맞춰 자동 배치했어요</span>
             </div>
 
             <div class="match-face tryon-stage" id="matchFace">
               <div class="match-face-inner" id="matchFaceInner">
                 <canvas id="tryonCanvas" width="800" height="1000" aria-label="고른 옷을 내 사진에 입혀 본 미리보기"></canvas>
               </div>
-              <p class="tryon-empty" id="tryonEmpty">사진을 올리면 <b>내 얼굴에 맞춰</b> 옷을 입혀 드려요</p>
+              <p class="tryon-empty" id="tryonEmpty">사진을 올리면 <b>내 몸에 맞춰</b> 옷을 입혀 드려요</p>
+              <div class="layer-tabs" id="layerTabs" role="group" aria-label="조절할 층 선택">
+                <button type="button" class="layer-tab is-on" data-layer="top" aria-pressed="true">상의</button>
+                <button type="button" class="layer-tab" data-layer="bottom" aria-pressed="false">하의</button>
+                <button type="button" class="tryon-view" id="tryonView">보기: 자동</button>
+              </div>
             </div>
 
-            <div class="tryon-styles" id="tryonStyles" role="group" aria-label="옷 스타일 선택">
-              <button type="button" class="tryon-style is-on" data-style="tee" aria-pressed="true">라운드 티셔츠</button>
-              <button type="button" class="tryon-style" data-style="vneck" aria-pressed="false">브이넥 니트</button>
-              <button type="button" class="tryon-style" data-style="shirt" aria-pressed="false">카라 셔츠</button>
-              <button type="button" class="tryon-style" data-style="blazer" aria-pressed="false">블레이저</button>
+            <div class="tryon-pickers">
+              <div class="tp is-active" data-part="top">
+                <div class="tp-head">
+                  <span class="tp-label">상의 색</span>
+                  <span class="tp-chip" id="topChip" aria-hidden="true"></span>
+                  <code class="tp-hex" id="topHex">#2B3A78</code>
+                  <label class="tp-color" title="직접 고르기"><input type="color" id="topColor" value="#2b3a78" aria-label="상의 색 직접 선택"></label>
+                </div>
+                <div class="tp-palette" id="topPalette"></div>
+              </div>
+              <div class="tp tp-bottom" data-part="bottom" id="botBottomRow">
+                <div class="tp-head">
+                  <span class="tp-label">하의 색</span>
+                  <span class="tp-chip" id="botChip" aria-hidden="true"></span>
+                  <code class="tp-hex" id="botHex">#2F3F63</code>
+                  <label class="tp-color" title="직접 고르기"><input type="color" id="botColor" value="#2f3f63" aria-label="하의 색 직접 선택"></label>
+                  <button type="button" class="tp-toggle is-on" id="botToggle" aria-pressed="true">입히기</button>
+                </div>
+                <div class="tp-palette" id="botPalette"></div>
+                <p class="bot-score" id="botScore"></p>
+              </div>
+            </div>
+
+            <div class="tryon-style-group">
+              <p class="ts-label">상의 <span>4종</span></p>
+              <div class="tryon-styles" id="stylesTop" role="group" aria-label="상의 옷 선택">
+                <button type="button" class="tryon-style is-on" data-style="tee" aria-pressed="true">크루넥 티셔츠</button>
+                <button type="button" class="tryon-style" data-style="vneck" aria-pressed="false">브이넥 니트</button>
+                <button type="button" class="tryon-style" data-style="shirt" aria-pressed="false">카라 셔츠</button>
+                <button type="button" class="tryon-style" data-style="blazer" aria-pressed="false">테일러드 블레이저</button>
+              </div>
+            </div>
+            <div class="tryon-style-group">
+              <p class="ts-label">하의 <span>3종</span></p>
+              <div class="tryon-styles" id="stylesBottom" role="group" aria-label="하의 옷 선택">
+                <button type="button" class="tryon-style is-on" data-style="slacks" aria-pressed="true">스트레이트 슬랙스</button>
+                <button type="button" class="tryon-style" data-style="denim" aria-pressed="false">데님 팬츠</button>
+                <button type="button" class="tryon-style" data-style="wide" aria-pressed="false">와이드 팬츠</button>
+              </div>
             </div>
 
             <div class="tryon-fits">
-              <label class="tryon-range" for="fitY"><span>위치</span><input type="range" id="fitY" min="-40" max="40" step="1" value="0"><output id="fitYOut">0</output></label>
-              <label class="tryon-range" for="fitScale"><span>크기</span><input type="range" id="fitScale" min="70" max="140" step="1" value="100"><output id="fitScaleOut">100%</output></label>
+              <label class="tryon-range" for="fitX"><span>좌우</span><input type="range" id="fitX" min="-60" max="60" step="1" value="0"><output id="fitXOut">0</output></label>
+              <label class="tryon-range" for="fitY"><span>위치</span><input type="range" id="fitY" min="-60" max="60" step="1" value="0"><output id="fitYOut">0</output></label>
+              <label class="tryon-range" for="fitScale"><span>크기</span><input type="range" id="fitScale" min="60" max="160" step="1" value="100"><output id="fitScaleOut">100%</output></label>
             </div>
 
             <div class="tryon-opts">
-              <button type="button" class="tryon-opt" id="fitReset">맞춤 초기화</button>
+              <button type="button" class="tryon-opt" id="fitReset">선택 층 초기화</button>
+              <button type="button" class="tryon-opt" id="fitResetAll">전체 초기화</button>
               <button type="button" class="tryon-opt" id="tryonDrape" aria-pressed="false"><i aria-hidden="true"></i>배경까지 고른 색</button>
               <button type="button" class="tryon-opt tryon-opt-upload" id="tryonUpload">내 사진 올리기</button>
+            </div>
+
+            <div class="tryon-combos-wrap">
+              <p class="tryon-combos-title">추천 배색 한 번에 입히기</p>
+              <div class="tryon-combos" id="tryonCombos"></div>
             </div>
 
             <div class="tryon-foot">
               <div class="match-swatch-info">
                 <span class="ms-hex" id="msHex">#C08A55</span>
-                <span class="ms-hexname">옷에 입힌 색</span>
+                <span class="ms-hexname">상의에 입힌 색</span>
               </div>
               <button type="button" class="btn btn-ghost ms-save" id="msSaveDrape">드레이프 스튜디오에서 보기</button>
             </div>
@@ -521,7 +567,7 @@
       <a href="#guide">이용안내</a>
       <a href="../">모아랩</a>
     </nav>
-    <p class="footer-copy">© <span id="year">2026</span> MOA LAB · 사진과 응답은 기기 안에서만 처리됩니다.</p>
+    <p class="footer-copy">© <span id="year">2026</span> MOA LAB · 사진과 응답은 기기 안에서만 처리됩니다.<span class="made-by">MADE BY JDG</span></p>
   </div>
 </footer>
 
@@ -534,10 +580,19 @@
       <h2 id="camTitle">카메라로 촬영</h2>
       <button type="button" class="camera-x" id="camClose" aria-label="카메라 닫기">✕</button>
     </div>
-    <div class="camera-view">
+    <div class="camera-view" id="camView">
       <video id="camVideo" playsinline autoplay muted></video>
+      <div class="cam-guide" id="camGuide" aria-hidden="true"></div>
       <p class="camera-msg" id="camMsg" hidden></p>
     </div>
+    <div class="cam-guide-bar">
+      <div class="cam-modes" id="camModes" role="group" aria-label="촬영 구도">
+        <button type="button" class="cam-mode is-on" data-guide="upper" aria-pressed="true">상반신</button>
+        <button type="button" class="cam-mode" data-guide="full" aria-pressed="false">전신(바지 포함)</button>
+      </div>
+      <button type="button" class="cam-guide-toggle is-on" id="camGuideToggle" aria-pressed="true">가이드 보기</button>
+    </div>
+    <p class="cam-tip" id="camTip">얼굴을 타원에, 어깨를 선에 맞추면 진단과 옷 착장이 정확해져요.</p>
     <div class="camera-foot">
       <button type="button" class="btn btn-quiet" id="camFlip">카메라 전환</button>
       <button type="button" class="btn btn-primary btn-shutter" id="camShoot" disabled>
@@ -551,7 +606,7 @@
 
 <noscript><p style="padding:24px;text-align:center">퍼스널컬러 진단을 하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
 
-<script src="./assets/counter.js" defer></script>
-<script src="./assets/app.js" defer></script>
+<script src="./assets/counter.min.js" defer></script>
+<script src="./assets/app.min.js" defer></script>
 </body>
 </html>
