@@ -18,7 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://total-portal.github.io/apps/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310241d'/%3E%3Crect x='6' y='6' width='8.5' height='8.5' rx='2.4' fill='%23f6f1e5'/%3E%3Crect x='17.5' y='6' width='8.5' height='8.5' rx='2.4' fill='%23d9bb7d'/%3E%3Crect x='6' y='17.5' width='8.5' height='8.5' rx='2.4' fill='%238fb8a8'/%3E%3Crect x='17.5' y='17.5' width='8.5' height='8.5' rx='2.4' fill='%23f6f1e5' opacity='.5'/%3E%3C/svg%3E">
-<script>try{if(sessionStorage.getItem("ab.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
+<script>try{if(sessionStorage.getItem("ab.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
+try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.className+=" view-tools";}}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -56,10 +57,21 @@
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="#presets">프리셋</a>
       <a href="#bundle">앱 300선 <span class="nav-count" id="navCount">300</span></a>
-      <a href="#tools">폰 유틸</a>
+      <a href="#tools">폰 유틸 <span class="nav-count">10</span></a>
       <a href="#how">설치 안내</a>
       <a class="top-moa" href="https://total-portal.github.io/">모아랩 <span aria-hidden="true">↗</span></a>
     </nav>
+  </div>
+  <div class="wrap vbar" id="viewbar">
+    <div class="vtabs" role="tablist" aria-label="앱꾸러미·폰 유틸 전환">
+      <button class="vtab is-on" type="button" role="tab" id="tabApps" aria-selected="true" aria-controls="panelApps" data-view="apps">
+        <span aria-hidden="true">📱</span> 앱꾸러미 <b id="tabAppsN">300</b>
+      </button>
+      <button class="vtab" type="button" role="tab" id="tabTools" aria-selected="false" aria-controls="panelTools" data-view="tools">
+        <span aria-hidden="true">🛠️</span> 폰 유틸 <b>10</b>
+      </button>
+    </div>
+    <p class="vbar-hint" id="viewbarHint">앱 300개 · 프리셋 9종 · 설치 런처</p>
   </div>
 </header>
 
@@ -76,6 +88,7 @@
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <button class="btn btn-ghost" type="button" id="heroRandom">🎲 랜덤으로 10개</button>
+          <a class="btn btn-ghost" href="#tools" data-view-link="tools">🛠️ 폰 유틸 10</a>
         </div>
         <ul class="hero-facts">
           <li><b>300</b>개 앱</li>
@@ -113,6 +126,7 @@
     </div>
   </section>
 
+  <div class="view" id="panelApps" role="tabpanel" aria-labelledby="tabApps">
   <section class="presets-sec" id="presets">
     <div class="wrap">
       <header class="sec-head">
@@ -153,7 +167,7 @@
       <div class="controls" id="controls">
         <div class="ctl-row ctl-search-row">
           <div class="search">
-            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.6 12.6L17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.6 12.6 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <input type="search" id="q" placeholder="앱 이름·기능으로 찾기 (예: 뉴스, 쉬인, 보조금, AI)" autocomplete="off" aria-label="앱 검색">
             <button type="button" class="search-x" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
           </div>
@@ -211,181 +225,6 @@
     </div>
   </section>
 
-  <section class="tools-sec" id="tools">
-    <div class="wrap">
-      <header class="sec-head">
-        <div>
-          <p class="sec-eyebrow">PHONE TOOLS · NO INSTALL</p>
-          <h2>🛠️ 폰 유틸 도구</h2>
-        </div>
-        <p class="sec-side">앱 설치 없이 이 페이지에서 바로. 만든 파일은 기기의 <b>다운로드</b> 폴더에 저장됩니다.</p>
-      </header>
-
-      <div class="tool-grid">
-        <article class="tool">
-          <h3>📇 연락처 생성기 <em>.vcf</em></h3>
-          <p class="tool-desc">가상 한국어 이름과 <b>010-XXXX-XXXX</b> 번호로 연락처 파일을 만듭니다. 다운로드한 .vcf 를 탭하면 주소록으로 한 번에 들어갑니다.</p>
-          <div class="tool-nums" id="vcfNums">
-            <button type="button" data-n="10">10개</button>
-            <button type="button" data-n="50">50개</button>
-            <button type="button" data-n="100">100개</button>
-          </div>
-          <div class="tool-fields">
-            <label class="tool-field">직접 <input type="number" id="vcfN" min="1" max="500" value="10"> 개</label>
-            <label class="tool-field">이름 접두사 <input type="text" id="vcfPrefix" maxlength="8" placeholder="예: 테스트"></label>
-          </div>
-          <button class="btn btn-primary tool-run" type="button" id="vcfGo">.vcf 만들기</button>
-          <p class="tool-note" id="vcfOut">만들면 contacts_N.vcf 로 저장됩니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>💽 저장소 채우기 <em>실제 파일</em></h3>
-          <p class="tool-desc">지정한 용량만큼 <b>진짜 파일</b>을 만들어 저장 공간을 채웁니다. 고화질 사진(<code>IMG_…jpg</code>)·PDF 자료(<code>자료_…pdf</code>)·녹음 파일(<code>REC_…wav</code>)이라 갤러리·PDF 뷰어·음악 앱에서 그대로 열립니다. 끝나면 <b>파일 앱에서 지우면</b> 바로 정리됩니다.</p>
-          <div class="tool-nums" id="fillNums">
-            <button type="button" data-mb="50">50MB</button>
-            <button type="button" data-mb="100" class="is-on">100MB</button>
-            <button type="button" data-mb="300">300MB</button>
-            <button type="button" data-mb="500">500MB</button>
-            <button type="button" data-mb="1024">1GB</button>
-          </div>
-          <p class="tool-mid">구성</p>
-          <div class="tool-nums" id="fillPresets">
-            <button type="button" data-p="mix" class="is-on">골고루 섞기</button>
-            <button type="button" data-p="photo">사진 위주</button>
-            <button type="button" data-p="doc">문서·음원 위주</button>
-          </div>
-          <p class="tool-mid" id="fillInfo">→ 사진 5장 · PDF 4개 · 녹음 1개 내외 · 약 100MB</p>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="fillGo">실제 파일 만들기</button>
-            <button class="btn btn-line" type="button" id="fillStop" disabled>중지</button>
-          </div>
-          <div class="tool-bar"><i id="fillBar"></i></div>
-          <p class="tool-mid" id="fillProg">0개 · 0MB / 100MB</p>
-          <ul class="tool-files" id="fillList"></ul>
-          <p class="tool-note" id="fillOut">파일은 한 개씩 만들어 바로 저장합니다(메모리 보호). 여러 파일 저장 창이 뜨면 ‘허용’을 눌러 주세요. 500MB·1GB 는 몇 분 걸립니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>🔥 CPU 부하 테스트</h3>
-          <p class="tool-desc">이 기기의 코어 수만큼 Web Worker 를 띄워 연산을 돌립니다. 초당 연산량과 누적 연산을 실시간으로 보여줍니다.</p>
-          <div class="tool-metrics">
-            <span>가용 코어 <b id="cpuCoresAvail">—</b></span>
-            <span>가동 워커 <b id="cpuCores">0</b></span>
-            <span>현재 <b id="cpuRate">0 ops/s</b></span>
-            <span>누적 <b id="cpuTotal">0</b></span>
-            <span>경과 <b id="cpuSec">0초</b></span>
-          </div>
-          <div class="tool-bar"><i id="cpuBar"></i></div>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="cpuGo">시작</button>
-            <button class="btn btn-line" type="button" id="cpuStop" disabled>정지</button>
-          </div>
-          <p class="tool-note" id="cpuOut">정지를 누르면 워커를 즉시 종료합니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>🧠 RAM 점유 테스트</h3>
-          <p class="tool-desc">ArrayBuffer 를 단계적으로 잡아 실제 메모리를 채웁니다. 남은 메모리가 적으면 <b>탭이 강제 종료될 수 있으니</b> 테스트 후 바로 비워주세요.</p>
-          <div class="tool-metrics">
-            <span>점유 <b id="ramUsed">0 MB</b></span>
-            <span>블록 <b id="ramCount">0</b></span>
-            <span>JS 힙 <b id="ramHeap">—</b></span>
-          </div>
-          <div class="tool-bar"><i id="ramBar"></i></div>
-          <div class="tool-nums" id="ramNums">
-            <button type="button" data-ram="50">+50MB</button>
-            <button type="button" data-ram="100">+100MB</button>
-            <button type="button" data-ram="200">+200MB</button>
-          </div>
-          <div class="tool-acts">
-            <button class="btn btn-line" type="button" id="ramClear">메모리 비우기</button>
-          </div>
-          <p class="tool-note" id="ramOut">브라우저가 허용하는 만큼만 잡힙니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>🖼️ 갤러리 채우기 <em>.jpg</em></h3>
-          <p class="tool-desc">서로 다른 일상·풍경·실내 사진을 만들어 실제 카메라 파일명(<code>IMG_20261210_111501.jpg</code>)으로 저장합니다. 사진마다 찍은 시각이 조금씩 다르고, 개별 다운로드가 갤러리 인식에 가장 확실합니다.</p>
-          <div class="tool-nums" id="galNums">
-            <button type="button" data-n="5">5장</button>
-            <button type="button" data-n="10" class="is-on">10장</button>
-            <button type="button" data-n="20">20장</button>
-            <button type="button" data-n="30">30장</button>
-          </div>
-          <p class="tool-mid" id="galInfo">→ 10장 · 1080×1440 JPEG · 파일마다 다른 장면</p>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="galGo">사진 만들기</button>
-            <button class="btn btn-line" type="button" id="galZip">ZIP 한 번에</button>
-          </div>
-          <div class="tool-thumb" id="galPreview"></div>
-          <p class="tool-note" id="galOut">만든 사진은 다운로드 폴더에 저장되고, 갤러리 앱에서 바로 보입니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>📅 캘린더 일정 채우기 <em>.ics</em></h3>
-          <p class="tool-desc">병원·치과·헬스·친구 약속·마트 장보기 같은 <b>한국인 일상 일정</b>을 최근 3주~앞으로 3주 날짜에 고르게 만들어 표준 <b>iCalendar</b> 파일로 저장합니다. 파일을 탭하면 기본 캘린더 앱으로 한 번에 가져옵니다.</p>
-          <div class="tool-nums" id="calNums">
-            <button type="button" data-n="10" class="is-on">10개</button>
-            <button type="button" data-n="20">20개</button>
-            <button type="button" data-n="30">30개</button>
-          </div>
-          <p class="tool-mid" id="calInfo">→ 10개 · 오늘 기준 3주 전 ~ 3주 후</p>
-          <button class="btn btn-primary tool-run" type="button" id="calGo">일정 파일 만들기</button>
-          <p class="tool-note" id="calOut">기존 일정은 건드리지 않고 새 일정만 추가됩니다.</p>
-        </article>
-
-        <article class="tool">
-          <h3>🌐 일상 방문 기록 쌓기</h3>
-          <p class="tool-desc">한국에서 매일 쓰는 사이트를 골라 <b>새 탭으로 순차 오픈</b>해 방문 기록과 쿠키를 자연스럽게 쌓습니다. 브라우저가 팝업을 막으면 주소창 오른쪽 <b>팝업 허용</b>을 눌러 주세요. 사이트를 누르면 그 사이트만 바로 열 수도 있습니다.</p>
-          <div class="tool-sites" id="visitSites" aria-label="사이트 선택"></div>
-          <p class="tool-mid" id="visitInfo">15곳 선택</p>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="visitGo">선택 사이트 순차 열기</button>
-            <button class="btn btn-line" type="button" id="visitAll">전체 선택 / 해제</button>
-          </div>
-          <p class="tool-mid" id="visitQuickCap">원탭 열기</p>
-          <div class="tool-quick" id="visitQuick"></div>
-          <p class="tool-note" id="visitOut">순차 열기는 0.9초 간격으로 진행됩니다. 팝업 차단 시 열린 사이트 수를 알려 드려요.</p>
-        </article>
-
-        <article class="tool">
-          <h3>🔆 화면 켜짐 유지 <em>Wake Lock</em></h3>
-          <p class="tool-desc">선택한 시간 동안 폰 화면이 꺼지지 않게 유지합니다. 남은 시간이 카운트다운으로 보이고 <b>정지</b>를 누르면 즉시 해제됩니다.</p>
-          <div class="tool-nums" id="wlNums">
-            <button type="button" data-min="10">10분</button>
-            <button type="button" data-min="30" class="is-on">30분</button>
-            <button type="button" data-min="60">1시간</button>
-            <button type="button" data-min="0">계속 켜두기</button>
-          </div>
-          <div class="tool-timer" id="wlLeft">--:--</div>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="wlGo">시작</button>
-            <button class="btn btn-line" type="button" id="wlStop" disabled>정지</button>
-          </div>
-          <p class="tool-note" id="wlOut">화면을 끄거나 탭을 백그라운드로 보내면 해제될 수 있어요.</p>
-        </article>
-
-        <article class="tool tool-wide">
-          <h3>📶 데이터 속도 체크 <em>&amp; 트래픽</em></h3>
-          <p class="tool-desc">우리 서버가 아니라 <b>Cloudflare 공개 속도 측정 서버</b>에서 10MB 를 반복 수신해 실제 다운로드 속도를 재고, 누적 트래픽을 보여줍니다. <b>정지</b>를 누르면 즉시 끊습니다.</p>
-          <div class="tool-metrics">
-            <span>속도 <b id="netSpeed">0.0 Mbps</b></span>
-            <span>환산 <b id="netMBps">0.00 MB/s</b></span>
-            <span>누적 <b id="netData">0 MB</b></span>
-            <span>경과 <b id="netSec">0초</b></span>
-            <span>서버 <b id="netColo">—</b></span>
-          </div>
-          <div class="tool-bar"><i id="netBar"></i></div>
-          <div class="tool-acts">
-            <button class="btn btn-primary" type="button" id="netGo">측정 시작</button>
-            <button class="btn btn-line" type="button" id="netStop" disabled>정지</button>
-          </div>
-          <p class="tool-note" id="netOut">Wi-Fi·LTE 요금제에 따라 데이터가 소모됩니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="how" id="how">
     <div class="wrap how-grid">
       <div class="how-lead">
@@ -412,6 +251,234 @@
       </ol>
     </div>
   </section>
+  </div>
+
+  <div class="view" id="panelTools" role="tabpanel" aria-labelledby="tabTools" hidden>
+  <section class="tools-sec" id="tools">
+    <div class="wrap">
+      <header class="sec-head sec-head-tools">
+        <div>
+          <p class="sec-eyebrow">PHONE TOOLS · NO INSTALL</p>
+          <h2>🛠️ 폰 유틸 도구 <b class="sec-count">10</b></h2>
+        </div>
+        <p class="sec-side">앱 설치 없이 이 페이지에서 바로. 만든 파일은 기기의 <b>다운로드</b> 폴더에 저장됩니다.</p>
+      </header>
+
+      <div class="tool-grid">
+        <article class="tool">
+          <div class="tool-head"><h3>📇 연락처 생성기</h3><span class="tool-tag">.vcf</span></div>
+          <p class="tool-desc">가상 한국어 이름과 <b>010-XXXX-XXXX</b> 번호로 주소록 파일을 만듭니다. 받은 파일을 탭하면 주소록에 한 번에 들어갑니다.</p>
+          <div class="tool-body">
+            <div class="tool-nums" id="vcfNums">
+              <button type="button" data-n="10">10개</button>
+              <button type="button" data-n="50">50개</button>
+              <button type="button" data-n="100">100개</button>
+            </div>
+            <div class="tool-fields">
+              <label class="tool-field">직접 <input type="number" id="vcfN" min="1" max="500" value="10"> 개</label>
+              <label class="tool-field">이름 접두사 <input type="text" id="vcfPrefix" maxlength="8" placeholder="예: 테스트"></label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="vcfOut">만들면 contacts_N.vcf 로 저장됩니다.</p>
+            <div class="tool-acts"><button class="btn btn-primary" type="button" id="vcfGo">.vcf 만들기</button></div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>💽 저장소 채우기</h3><span class="tool-tag">실제 파일</span></div>
+          <p class="tool-desc">지정한 용량만큼 <b>진짜 파일</b>을 만들어 저장 공간을 채웁니다. 고화질 사진·PDF 자료·녹음 파일이라 갤러리·PDF 뷰어·음악 앱에서 그대로 열립니다.</p>
+          <div class="tool-body">
+            <div class="tool-nums" id="fillNums">
+              <button type="button" data-mb="50">50MB</button>
+              <button type="button" data-mb="100" class="is-on">100MB</button>
+              <button type="button" data-mb="300">300MB</button>
+              <button type="button" data-mb="500">500MB</button>
+              <button type="button" data-mb="1024">1GB</button>
+            </div>
+            <p class="tool-mid">구성</p>
+            <div class="tool-nums" id="fillPresets">
+              <button type="button" data-p="mix" class="is-on">골고루 섞기</button>
+              <button type="button" data-p="photo">사진 위주</button>
+              <button type="button" data-p="doc">문서·음원 위주</button>
+            </div>
+            <p class="tool-mid" id="fillInfo">→ 사진 5장 · PDF 4개 · 녹음 1개 내외 · 약 100MB</p>
+          </div>
+          <div class="tool-foot">
+            <div class="tool-bar"><i id="fillBar"></i></div>
+            <p class="tool-mid" id="fillProg">0개 · 0MB / 100MB</p>
+            <ul class="tool-files" id="fillList"></ul>
+            <p class="tool-note" id="fillOut">한 개씩 만들어 바로 저장합니다. 저장 창이 뜨면 ‘허용’을 눌러 주세요. 500MB·1GB 는 몇 분 걸립니다.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="fillGo">실제 파일 만들기</button>
+              <button class="btn btn-line" type="button" id="fillStop" disabled>중지</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>🖼️ 갤러리 채우기</h3><span class="tool-tag">.jpg</span></div>
+          <p class="tool-desc">서로 다른 일상·풍경·실내 사진을 실제 카메라 파일명(<code>IMG_20261211_111501.jpg</code>)으로 만듭니다. 개별 다운로드가 갤러리 인식에 가장 확실합니다.</p>
+          <div class="tool-body">
+            <div class="tool-nums" id="galNums">
+              <button type="button" data-n="5">5장</button>
+              <button type="button" data-n="10" class="is-on">10장</button>
+              <button type="button" data-n="20">20장</button>
+              <button type="button" data-n="30">30장</button>
+            </div>
+            <p class="tool-mid" id="galInfo">→ 10장 · 1080×1440 JPEG · 파일마다 다른 장면</p>
+            <div class="tool-thumb" id="galPreview"></div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="galOut">만든 사진은 다운로드 폴더에 저장되고, 갤러리 앱에서 바로 보입니다.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="galGo">사진 만들기</button>
+              <button class="btn btn-line" type="button" id="galZip">ZIP 한 번에</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>📅 캘린더 일정 채우기</h3><span class="tool-tag">.ics</span></div>
+          <p class="tool-desc">병원·치과·헬스·약속·장보기 같은 <b>한국인 일상 일정</b>을 최근 3주~앞 3주에 만들어 저장합니다. 파일을 탭하면 기본 캘린더로 한 번에 들어갑니다.</p>
+          <div class="tool-body">
+            <div class="tool-nums" id="calNums">
+              <button type="button" data-n="10" class="is-on">10개</button>
+              <button type="button" data-n="20">20개</button>
+              <button type="button" data-n="30">30개</button>
+            </div>
+            <p class="tool-mid" id="calInfo">→ 10개 · 오늘 기준 3주 전 ~ 3주 후</p>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="calOut">기존 일정은 건드리지 않고 새 일정만 추가됩니다.</p>
+            <div class="tool-acts"><button class="btn btn-primary" type="button" id="calGo">일정 파일 만들기</button></div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>🌐 일상 방문 기록 쌓기</h3><span class="tool-tag">15곳</span></div>
+          <p class="tool-desc">매일 쓰는 사이트를 골라 <b>새 탭으로 순차 오픈</b>해 방문 기록과 쿠키를 쌓습니다. 팝업을 막으면 주소창 오른쪽 <b>팝업 허용</b>을 눌러 주세요.</p>
+          <div class="tool-body">
+            <div class="tool-sites" id="visitSites" aria-label="사이트 선택"></div>
+            <p class="tool-mid" id="visitInfo">15곳 선택</p>
+            <p class="tool-mid" id="visitQuickCap">원탭 열기</p>
+            <div class="tool-quick" id="visitQuick"></div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="visitOut">순차 열기는 0.9초 간격으로 진행됩니다. 팝업 차단 시 열린 사이트 수를 알려 드려요.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="visitGo">선택 사이트 순차 열기</button>
+              <button class="btn btn-line" type="button" id="visitAll">전체 선택 / 해제</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>🔆 화면 켜짐 유지</h3><span class="tool-tag">Wake Lock</span></div>
+          <p class="tool-desc">선택한 시간 동안 폰 화면이 꺼지지 않게 유지합니다. 남은 시간이 카운트다운으로 보이고 <b>정지</b>를 누르면 즉시 풀립니다.</p>
+          <div class="tool-body">
+            <div class="tool-nums" id="wlNums">
+              <button type="button" data-min="10">10분</button>
+              <button type="button" data-min="30" class="is-on">30분</button>
+              <button type="button" data-min="60">1시간</button>
+              <button type="button" data-min="0">계속 켜두기</button>
+            </div>
+            <div class="tool-timer" id="wlLeft">--:--</div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="wlOut">화면을 끄거나 탭을 백그라운드로 보내면 해제될 수 있어요.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="wlGo">시작</button>
+              <button class="btn btn-line" type="button" id="wlStop" disabled>정지</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>🔥 CPU 부하 테스트</h3><span class="tool-tag">Web Worker</span></div>
+          <p class="tool-desc">이 기기의 코어 수만큼 Web Worker 를 띄워 연산을 돌립니다. 초당 연산량과 누적 연산을 실시간으로 보여줍니다.</p>
+          <div class="tool-body">
+            <div class="tool-metrics">
+              <span>가용 코어 <b id="cpuCoresAvail">—</b></span>
+              <span>가동 워커 <b id="cpuCores">0</b></span>
+              <span>현재 <b id="cpuRate">0 ops/s</b></span>
+              <span>누적 <b id="cpuTotal">0</b></span>
+              <span>경과 <b id="cpuSec">0초</b></span>
+            </div>
+            <div class="tool-bar"><i id="cpuBar"></i></div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="cpuOut">정지를 누르면 워커를 즉시 종료합니다.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="cpuGo">시작</button>
+              <button class="btn btn-line" type="button" id="cpuStop" disabled>정지</button>
+            </div>
+          </div>
+        </article>
+
+
+        <article class="tool">
+          <div class="tool-head"><h3>📶 데이터 속도 체크</h3><span class="tool-tag">&amp; 트래픽</span></div>
+          <p class="tool-desc">우리 서버가 아니라 <b>Cloudflare 공개 측정 서버</b>에서 10MB 를 반복 수신해 실제 다운로드 속도를 재고 누적 트래픽을 보여줍니다.</p>
+          <div class="tool-body">
+            <div class="tool-metrics">
+              <span>속도 <b id="netSpeed">0.0 Mbps</b></span>
+              <span>환산 <b id="netMBps">0.00 MB/s</b></span>
+              <span>누적 <b id="netData">0 MB</b></span>
+              <span>경과 <b id="netSec">0초</b></span>
+              <span>서버 <b id="netColo">—</b></span>
+            </div>
+            <div class="tool-bar"><i id="netBar"></i></div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="netOut">Wi-Fi·LTE 요금제에 따라 데이터가 소모됩니다.</p>
+            <div class="tool-acts">
+              <button class="btn btn-primary" type="button" id="netGo">측정 시작</button>
+              <button class="btn btn-line" type="button" id="netStop" disabled>정지</button>
+            </div>
+          </div>
+        </article>
+        <article class="tool">
+          <div class="tool-head"><h3>🧠 RAM 점유 테스트</h3><span class="tool-tag">ArrayBuffer</span></div>
+          <p class="tool-desc">ArrayBuffer 를 단계적으로 잡아 실제 메모리를 채웁니다. 남은 메모리가 적으면 <b>탭이 강제 종료될 수 있으니</b> 테스트 후 바로 비워주세요.</p>
+          <div class="tool-body">
+            <div class="tool-metrics">
+              <span>점유 <b id="ramUsed">0 MB</b></span>
+              <span>블록 <b id="ramCount">0</b></span>
+              <span>JS 힙 <b id="ramHeap">—</b></span>
+            </div>
+            <div class="tool-bar"><i id="ramBar"></i></div>
+            <div class="tool-nums" id="ramNums">
+              <button type="button" data-ram="50">+50MB</button>
+              <button type="button" data-ram="100">+100MB</button>
+              <button type="button" data-ram="200">+200MB</button>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="ramOut">브라우저가 허용하는 만큼만 잡힙니다.</p>
+            <div class="tool-acts"><button class="btn btn-line" type="button" id="ramClear">메모리 비우기</button></div>
+          </div>
+        </article>
+
+        <article class="tool">
+          <div class="tool-head"><h3>🔐 구글 광고 ID 재설정</h3><span class="tool-tag">안내·바로가기</span></div>
+          <p class="tool-desc">기기의 <b>광고 ID 재설정</b> 화면을 바로 열어 봅니다. 버튼이 막히거나 열리지 않으면 아래 경로를 따라가면 됩니다.</p>
+          <div class="tool-body">
+            <ul class="tool-paths" id="adPaths">
+              <li><b>갤럭시</b><span>설정 → 보안 및 개인정보 보호 → 기타 개인정보 설정 → 광고 → <em>광고 ID 재설정</em></span></li>
+              <li><b>갤럭시(다른 경로)</b><span>설정 → Google → 모든 서비스 → 광고 → <em>광고 ID 재설정</em></span></li>
+              <li><b>일반 안드로이드</b><span>설정 → Google → 광고 → <em>광고 ID 재설정</em></span></li>
+            </ul>
+          </div>
+          <div class="tool-foot">
+            <p class="tool-note" id="adOut">일부 기기·브라우저에서는 바로 열리지 않을 수 있어요.</p>
+            <div class="tool-acts"><button class="btn btn-primary" type="button" id="adGo">광고 설정 열기 시도</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
 </main>
 
 <footer class="foot">
