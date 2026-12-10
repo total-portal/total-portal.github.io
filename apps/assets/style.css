@@ -619,3 +619,7 @@ html.gate-locked main,html.gate-locked header.top,html.gate-locked footer.foot,h
 .gate-welcome.is-out{opacity:0}
 .gate-welcome p{font-family:var(--serif);font-size:clamp(24px,5vw,38px);line-height:1.4;color:var(--cream);text-align:center;letter-spacing:-.01em}
 .gate-welcome b{color:var(--gold)}
+
+/* [hidden] 이 display 규칙에 덮이지 않게 */
+.gate-welcome[hidden]{display:none !important}
+.gate[hidden]{display:none !important}
