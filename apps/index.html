@@ -239,8 +239,8 @@
         </article>
 
         <article class="tool">
-          <h3>💽 저장소 채우기 <em>.bin</em></h3>
-          <p class="tool-desc">지정한 크기의 더미 파일을 만들어 저장 공간을 채웁니다. 용량 부족·백업 테스트에 쓰고, 끝나면 <b>파일 앱에서 지우면</b> 바로 정리됩니다.</p>
+          <h3>💽 저장소 채우기 <em>실제 파일</em></h3>
+          <p class="tool-desc">지정한 용량만큼 <b>진짜 파일</b>을 만들어 저장 공간을 채웁니다. 고화질 사진(<code>IMG_…jpg</code>)·PDF 자료(<code>자료_…pdf</code>)·녹음 파일(<code>REC_…wav</code>)이라 갤러리·PDF 뷰어·음악 앱에서 그대로 열립니다. 끝나면 <b>파일 앱에서 지우면</b> 바로 정리됩니다.</p>
           <div class="tool-nums" id="fillNums">
             <button type="button" data-mb="50">50MB</button>
             <button type="button" data-mb="100" class="is-on">100MB</button>
@@ -248,9 +248,21 @@
             <button type="button" data-mb="500">500MB</button>
             <button type="button" data-mb="1024">1GB</button>
           </div>
-          <p class="tool-mid" id="fillInfo">→ 파일 1개로 저장합니다</p>
-          <button class="btn btn-primary tool-run" type="button" id="fillGo">더미 파일 만들기</button>
-          <p class="tool-note" id="fillOut">250MB 를 넘으면 250MB 파일로 나눠 저장합니다 (모바일 메모리 보호).</p>
+          <p class="tool-mid">구성</p>
+          <div class="tool-nums" id="fillPresets">
+            <button type="button" data-p="mix" class="is-on">골고루 섞기</button>
+            <button type="button" data-p="photo">사진 위주</button>
+            <button type="button" data-p="doc">문서·음원 위주</button>
+          </div>
+          <p class="tool-mid" id="fillInfo">→ 사진 5장 · PDF 4개 · 녹음 1개 내외 · 약 100MB</p>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="fillGo">실제 파일 만들기</button>
+            <button class="btn btn-line" type="button" id="fillStop" disabled>중지</button>
+          </div>
+          <div class="tool-bar"><i id="fillBar"></i></div>
+          <p class="tool-mid" id="fillProg">0개 · 0MB / 100MB</p>
+          <ul class="tool-files" id="fillList"></ul>
+          <p class="tool-note" id="fillOut">파일은 한 개씩 만들어 바로 저장합니다(메모리 보호). 여러 파일 저장 창이 뜨면 ‘허용’을 눌러 주세요. 500MB·1GB 는 몇 분 걸립니다.</p>
         </article>
 
         <article class="tool">

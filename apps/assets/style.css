@@ -600,6 +600,21 @@ body.has-tray .toast{bottom:84px}
 .tool-timer{margin-top:10px;font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:.02em;color:var(--ink);line-height:1.25}
 .tool-timer.is-live{color:var(--gold-d)}
 
+/* 저장소 채우기 — 만든 파일 목록 */
+.tool-files{margin:9px 0 0;padding:0;list-style:none;max-height:168px;overflow:auto;
+  border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.tool-files:empty{display:none}
+.tool-files li{display:flex;align-items:center;gap:8px;padding:5px 9px;font-size:10.5px;
+  border-top:1px solid var(--line);color:var(--ink-soft)}
+.tool-files li:first-child{border-top:0}
+.tool-files li::before{content:'📄';font-size:10px;line-height:1;flex:none}
+.tool-files li.is-photo::before{content:'🖼️'}
+.tool-files li.is-pdf::before{content:'📕'}
+.tool-files li.is-wav::before{content:'🎵'}
+.tool-files .f-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--mono);font-size:10px}
+.tool-files .f-size{flex:none;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--gold-d)}
+
 /* 검색창이 카테고리 칩에 밀리지 않게 (18개 카테고리) */
 @media (min-width:980px){
   .ctl-search-row{flex-wrap:wrap;gap:10px}
