@@ -585,8 +585,9 @@ body.has-tray .toast{bottom:84px}
 
 /* 검색창이 카테고리 칩에 밀리지 않게 (18개 카테고리) */
 @media (min-width:980px){
-  .ctl-search-row{gap:14px}
-  .search{flex:0 0 340px;min-width:260px}
+  .ctl-search-row{flex-wrap:wrap;gap:10px}
+  .search{flex:1 1 100%}
+  .cats{flex:1 1 100%;justify-content:flex-start}
 }
 
 /* ------------------------------------------------------------ 비밀번호 게이트 */
@@ -623,3 +624,6 @@ html.gate-locked main,html.gate-locked header.top,html.gate-locked footer.foot,h
 /* [hidden] 이 display 규칙에 덮이지 않게 */
 .gate-welcome[hidden]{display:none !important}
 .gate[hidden]{display:none !important}
+
+/* hidden 속성이 항상 이기도록 (검색 X·트레이·런처 등) */
+[hidden]{display:none !important}
