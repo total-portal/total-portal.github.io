@@ -57,7 +57,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="#presets">프리셋</a>
       <a href="#bundle">앱 300선 <span class="nav-count" id="navCount">300</span></a>
-      <a href="#tools">폰 유틸 <span class="nav-count">10</span></a>
+      <a href="#tools">폰 유틸 <span class="nav-count">8</span></a>
       <a href="#how">설치 안내</a>
       <a class="top-moa" href="https://total-portal.github.io/">모아랩 <span aria-hidden="true">↗</span></a>
     </nav>
@@ -68,7 +68,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
         <span aria-hidden="true">📱</span> 앱꾸러미 <b id="tabAppsN">300</b>
       </button>
       <button class="vtab" type="button" role="tab" id="tabTools" aria-selected="false" aria-controls="panelTools" data-view="tools">
-        <span aria-hidden="true">🛠️</span> 폰 유틸 <b>10</b>
+        <span aria-hidden="true">🛠️</span> 폰 유틸 <b>8</b>
       </button>
     </div>
     <p class="vbar-hint" id="viewbarHint">앱 300개 · 프리셋 9종 · 설치 런처</p>
@@ -88,7 +88,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <button class="btn btn-ghost" type="button" id="heroRandom">🎲 랜덤으로 10개</button>
-          <a class="btn btn-ghost" href="#tools" data-view-link="tools">🛠️ 폰 유틸 10</a>
+          <a class="btn btn-ghost" href="#tools" data-view-link="tools">🛠️ 폰 유틸 8</a>
         </div>
         <ul class="hero-facts">
           <li><b>300</b>개 앱</li>
@@ -259,7 +259,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
       <header class="sec-head sec-head-tools">
         <div>
           <p class="sec-eyebrow">PHONE TOOLS · NO INSTALL</p>
-          <h2>🛠️ 폰 유틸 도구 <b class="sec-count">10</b></h2>
+          <h2>🛠️ 폰 유틸 도구 <b class="sec-count">8</b></h2>
         </div>
         <p class="sec-side">앱 설치 없이 이 페이지에서 바로. 만든 파일은 기기의 <b>다운로드</b> 폴더에 저장됩니다.</p>
       </header>
@@ -286,15 +286,18 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
         </article>
 
         <article class="tool">
-          <div class="tool-head"><h3>💽 저장소 채우기</h3><span class="tool-tag">실제 파일</span></div>
-          <p class="tool-desc">지정한 용량만큼 <b>진짜 파일</b>을 만들어 저장 공간을 채웁니다. 고화질 사진·PDF 자료·녹음 파일이라 갤러리·PDF 뷰어·음악 앱에서 그대로 열립니다.</p>
+          <div class="tool-head"><h3>💽 저장소 채우기</h3><span class="tool-tag">누적 · 실제 파일</span></div>
+          <p class="tool-desc">버튼을 누를 때마다 <b>그 용량만큼 더</b> 만들어 위 누적에 쌓입니다. 고화질 사진·PDF 자료·녹음 파일이라 사진 앱·PDF 뷰어·음악 앱에서 그대로 열립니다.</p>
           <div class="tool-body">
+            <p class="tool-total" id="fillTotal" aria-live="polite">총 <b>0B</b> 생성됨 · 파일 0개</p>
             <div class="tool-nums" id="fillNums">
               <button type="button" data-mb="50">50MB</button>
               <button type="button" data-mb="100" class="is-on">100MB</button>
               <button type="button" data-mb="300">300MB</button>
               <button type="button" data-mb="500">500MB</button>
               <button type="button" data-mb="1024">1GB</button>
+              <button type="button" data-mb="5120">5GB</button>
+              <button type="button" data-mb="10240">10GB</button>
             </div>
             <p class="tool-mid">구성</p>
             <div class="tool-nums" id="fillPresets">
@@ -302,38 +305,17 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
               <button type="button" data-p="photo">사진 위주</button>
               <button type="button" data-p="doc">문서·음원 위주</button>
             </div>
-            <p class="tool-mid" id="fillInfo">→ 사진 5장 · PDF 4개 · 녹음 1개 내외 · 약 100MB</p>
+            <p class="tool-mid" id="fillInfo">→ 사진 5장 · PDF 4개 · 녹음 1개 내외 · 이번 회차 100MB</p>
           </div>
           <div class="tool-foot">
             <div class="tool-bar"><i id="fillBar"></i></div>
-            <p class="tool-mid" id="fillProg">0개 · 0MB / 100MB</p>
+            <p class="tool-mid" id="fillProg">이번 회차 · 0개 · 0MB / 100MB</p>
             <ul class="tool-files" id="fillList"></ul>
-            <p class="tool-note" id="fillOut">한 개씩 만들어 바로 저장합니다. 저장 창이 뜨면 ‘허용’을 눌러 주세요. 500MB·1GB 는 몇 분 걸립니다.</p>
+            <p class="tool-note" id="fillOut">한 개씩 만들어 바로 저장합니다. 저장 창이 뜨면 ‘허용’을 눌러 주세요. 1GB 이상은 사진·PDF 몇 개와 100MB 녹음 파일로 채워 파일 수를 줄입니다.</p>
             <div class="tool-acts">
-              <button class="btn btn-primary" type="button" id="fillGo">실제 파일 만들기</button>
+              <button class="btn btn-primary" type="button" id="fillGo">+100MB 추가</button>
               <button class="btn btn-line" type="button" id="fillStop" disabled>중지</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="tool">
-          <div class="tool-head"><h3>🖼️ 갤러리 채우기</h3><span class="tool-tag">.jpg</span></div>
-          <p class="tool-desc">서로 다른 일상·풍경·실내 사진을 실제 카메라 파일명(<code>IMG_20261211_111501.jpg</code>)으로 만듭니다. 개별 다운로드가 갤러리 인식에 가장 확실합니다.</p>
-          <div class="tool-body">
-            <div class="tool-nums" id="galNums">
-              <button type="button" data-n="5">5장</button>
-              <button type="button" data-n="10" class="is-on">10장</button>
-              <button type="button" data-n="20">20장</button>
-              <button type="button" data-n="30">30장</button>
-            </div>
-            <p class="tool-mid" id="galInfo">→ 10장 · 1080×1440 JPEG · 파일마다 다른 장면</p>
-            <div class="tool-thumb" id="galPreview"></div>
-          </div>
-          <div class="tool-foot">
-            <p class="tool-note" id="galOut">만든 사진은 다운로드 폴더에 저장되고, 갤러리 앱에서 바로 보입니다.</p>
-            <div class="tool-acts">
-              <button class="btn btn-primary" type="button" id="galGo">사진 만들기</button>
-              <button class="btn btn-line" type="button" id="galZip">ZIP 한 번에</button>
+              <button class="btn btn-line btn-mini" type="button" id="fillReset">기록 초기화</button>
             </div>
           </div>
         </article>
@@ -457,22 +439,6 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
           <div class="tool-foot">
             <p class="tool-note" id="ramOut">브라우저가 허용하는 만큼만 잡힙니다.</p>
             <div class="tool-acts"><button class="btn btn-line" type="button" id="ramClear">메모리 비우기</button></div>
-          </div>
-        </article>
-
-        <article class="tool">
-          <div class="tool-head"><h3>🔐 구글 광고 ID 재설정</h3><span class="tool-tag">안내·바로가기</span></div>
-          <p class="tool-desc">기기의 <b>광고 ID 재설정</b> 화면을 바로 열어 봅니다. 버튼이 막히거나 열리지 않으면 아래 경로를 따라가면 됩니다.</p>
-          <div class="tool-body">
-            <ul class="tool-paths" id="adPaths">
-              <li><b>갤럭시</b><span>설정 → 보안 및 개인정보 보호 → 기타 개인정보 설정 → 광고 → <em>광고 ID 재설정</em></span></li>
-              <li><b>갤럭시(다른 경로)</b><span>설정 → Google → 모든 서비스 → 광고 → <em>광고 ID 재설정</em></span></li>
-              <li><b>일반 안드로이드</b><span>설정 → Google → 광고 → <em>광고 ID 재설정</em></span></li>
-            </ul>
-          </div>
-          <div class="tool-foot">
-            <p class="tool-note" id="adOut">일부 기기·브라우저에서는 바로 열리지 않을 수 있어요.</p>
-            <div class="tool-acts"><button class="btn btn-primary" type="button" id="adGo">광고 설정 열기 시도</button></div>
           </div>
         </article>
       </div>

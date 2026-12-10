@@ -1,0 +1,181 @@
+{
+ "updated_at": "2026-12-11T03:37:57+09:00",
+ "date": "2026-12-11",
+ "source": [
+  "Google 뉴스 RSS",
+  "네이버 금융"
+ ],
+ "keywords": [
+  {
+   "rank": 1,
+   "word": "미국",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 2,
+   "word": "치매",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 3,
+   "word": "해킹",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 4,
+   "word": "보안",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 5,
+   "word": "반도체",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 6,
+   "word": "달러",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 7,
+   "word": "트럼프",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 8,
+   "word": "공격",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 9,
+   "word": "금리",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 10,
+   "word": "긴축",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 11,
+   "word": "르포",
+   "source": "Google 뉴스"
+  },
+  {
+   "rank": 12,
+   "word": "무인기",
+   "source": "Google 뉴스"
+  }
+ ],
+ "stocks": [
+  {
+   "rank": 1,
+   "name": "삼성전자",
+   "code": "005930",
+   "price": "186,700",
+   "change": "2.36",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 2,
+   "name": "SK하이닉스",
+   "code": "000660",
+   "price": "1,253,000",
+   "change": "1.95",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 3,
+   "name": "삼성전자우",
+   "code": "005935",
+   "price": "157,800",
+   "change": "4.09",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 4,
+   "name": "SK스퀘어",
+   "code": "402340",
+   "price": "740,000",
+   "change": "0.41",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 5,
+   "name": "LG에너지솔루션",
+   "code": "373220",
+   "price": "338,000",
+   "change": "1.65",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 6,
+   "name": "삼성전기",
+   "code": "009150",
+   "price": "965,000",
+   "change": "1.90",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 7,
+   "name": "삼성바이오로직스",
+   "code": "207940",
+   "price": "1,451,000",
+   "change": "1.47",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 8,
+   "name": "현대차",
+   "code": "005380",
+   "price": "276,500",
+   "change": "0.73",
+   "dir": "상승",
+   "market": "KOSPI"
+  },
+  {
+   "rank": 9,
+   "name": "알테오젠",
+   "code": "196170",
+   "price": "180,200",
+   "change": "0.11",
+   "dir": "상승",
+   "market": "KOSDAQ"
+  },
+  {
+   "rank": 10,
+   "name": "레인보우로보틱스",
+   "code": "277810",
+   "price": "555,000",
+   "change": "4.91",
+   "dir": "상승",
+   "market": "KOSDAQ"
+  },
+  {
+   "rank": 11,
+   "name": "에코프로비엠",
+   "code": "247540",
+   "price": "98,500",
+   "change": "1.13",
+   "dir": "상승",
+   "market": "KOSDAQ"
+  },
+  {
+   "rank": 12,
+   "name": "에코프로",
+   "code": "086520",
+   "price": "74,600",
+   "change": "0.54",
+   "dir": "상승",
+   "market": "KOSDAQ"
+  }
+ ],
+ "note": "키워드는 주요 뉴스 제목에서, 종목은 시가총액 상위에서 자동 수집합니다."
+}

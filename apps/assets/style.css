@@ -615,25 +615,18 @@ html.view-tools .tools-sec{padding-top:clamp(20px,3vw,34px)}
 .tool-acts .btn:disabled{opacity:.45;cursor:default}
 .tool-note{margin-top:8px;font-size:10px;line-height:1.55;color:var(--muted-2)}
 
-/* 🔐 광고 ID — 경로 안내 */
-.tool-paths{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-.tool-paths li{display:flex;flex-direction:column;gap:2px;padding:7px 9px;
-  border:1px solid var(--line);border-radius:9px;background:var(--paper)}
-.tool-paths b{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--gold-d);letter-spacing:.02em}
-.tool-paths span{font-size:10.5px;line-height:1.6;color:var(--ink-soft)}
-.tool-paths em{font-style:normal;font-weight:800;color:var(--ink)}
-.tool-paths.is-hi li{animation:pathHi 1.2s ease 2}
-@keyframes pathHi{0%,100%{background:var(--paper);border-color:var(--line)}50%{background:rgba(217,187,125,.26);border-color:var(--gold)}}
-@media (prefers-reduced-motion: reduce){.tool-paths.is-hi li{animation:none;background:rgba(217,187,125,.26)}}
+/* 💽 저장소 채우기 — 누적 총량 */
+.tool-total{margin:0 0 4px;padding:7px 10px;border-radius:9px;line-height:1.4;
+  border:1px solid rgba(217,187,125,.42);background:rgba(217,187,125,.16);
+  font-size:11px;font-weight:800;color:var(--ink-soft)}
+.tool-total b{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--gold-d);letter-spacing:-.01em}
+.tool-acts .btn-mini{flex:0 0 auto;min-width:0;padding:0 9px;font-size:10.5px;color:var(--muted-2)}
 .tool-note.is-ok{color:#2f6b52}
 .tool-note.is-run{color:var(--gold-d)}
 .tool-note.is-warn{color:#9a3b2f}
 .tool-desc code{font-family:var(--mono);font-size:10.5px;background:rgba(16,36,29,.06);border-radius:5px;padding:1px 5px;color:var(--ink-soft)}
 
-/* 갤러리·캘린더·방문기록·화면유지 */
-.tool-thumb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
-.tool-thumb:empty{display:none}
-.tool-thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+/* 캘린더·방문기록·화면유지 */
 .tool-sites{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .tool-sites button{border:1px solid var(--line-strong);background:var(--paper);border-radius:99px;height:24px;padding:0 8px;
   font-size:10px;font-weight:700;color:var(--muted-2);display:inline-flex;align-items:center;gap:3px}
