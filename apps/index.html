@@ -291,6 +291,68 @@
           <p class="tool-note" id="ramOut">브라우저가 허용하는 만큼만 잡힙니다.</p>
         </article>
 
+        <article class="tool">
+          <h3>🖼️ 갤러리 채우기 <em>.jpg</em></h3>
+          <p class="tool-desc">서로 다른 일상·풍경·실내 사진을 만들어 실제 카메라 파일명(<code>IMG_20261210_111501.jpg</code>)으로 저장합니다. 사진마다 찍은 시각이 조금씩 다르고, 개별 다운로드가 갤러리 인식에 가장 확실합니다.</p>
+          <div class="tool-nums" id="galNums">
+            <button type="button" data-n="5">5장</button>
+            <button type="button" data-n="10" class="is-on">10장</button>
+            <button type="button" data-n="20">20장</button>
+            <button type="button" data-n="30">30장</button>
+          </div>
+          <p class="tool-mid" id="galInfo">→ 10장 · 1080×1440 JPEG · 파일마다 다른 장면</p>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="galGo">사진 만들기</button>
+            <button class="btn btn-line" type="button" id="galZip">ZIP 한 번에</button>
+          </div>
+          <div class="tool-thumb" id="galPreview"></div>
+          <p class="tool-note" id="galOut">만든 사진은 다운로드 폴더에 저장되고, 갤러리 앱에서 바로 보입니다.</p>
+        </article>
+
+        <article class="tool">
+          <h3>📅 캘린더 일정 채우기 <em>.ics</em></h3>
+          <p class="tool-desc">병원·치과·헬스·친구 약속·마트 장보기 같은 <b>한국인 일상 일정</b>을 최근 3주~앞으로 3주 날짜에 고르게 만들어 표준 <b>iCalendar</b> 파일로 저장합니다. 파일을 탭하면 기본 캘린더 앱으로 한 번에 가져옵니다.</p>
+          <div class="tool-nums" id="calNums">
+            <button type="button" data-n="10" class="is-on">10개</button>
+            <button type="button" data-n="20">20개</button>
+            <button type="button" data-n="30">30개</button>
+          </div>
+          <p class="tool-mid" id="calInfo">→ 10개 · 오늘 기준 3주 전 ~ 3주 후</p>
+          <button class="btn btn-primary tool-run" type="button" id="calGo">일정 파일 만들기</button>
+          <p class="tool-note" id="calOut">기존 일정은 건드리지 않고 새 일정만 추가됩니다.</p>
+        </article>
+
+        <article class="tool">
+          <h3>🌐 일상 방문 기록 쌓기</h3>
+          <p class="tool-desc">한국에서 매일 쓰는 사이트를 골라 <b>새 탭으로 순차 오픈</b>해 방문 기록과 쿠키를 자연스럽게 쌓습니다. 브라우저가 팝업을 막으면 주소창 오른쪽 <b>팝업 허용</b>을 눌러 주세요. 사이트를 누르면 그 사이트만 바로 열 수도 있습니다.</p>
+          <div class="tool-sites" id="visitSites" aria-label="사이트 선택"></div>
+          <p class="tool-mid" id="visitInfo">15곳 선택</p>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="visitGo">선택 사이트 순차 열기</button>
+            <button class="btn btn-line" type="button" id="visitAll">전체 선택 / 해제</button>
+          </div>
+          <p class="tool-mid" id="visitQuickCap">원탭 열기</p>
+          <div class="tool-quick" id="visitQuick"></div>
+          <p class="tool-note" id="visitOut">순차 열기는 0.9초 간격으로 진행됩니다. 팝업 차단 시 열린 사이트 수를 알려 드려요.</p>
+        </article>
+
+        <article class="tool">
+          <h3>🔆 화면 켜짐 유지 <em>Wake Lock</em></h3>
+          <p class="tool-desc">선택한 시간 동안 폰 화면이 꺼지지 않게 유지합니다. 남은 시간이 카운트다운으로 보이고 <b>정지</b>를 누르면 즉시 해제됩니다.</p>
+          <div class="tool-nums" id="wlNums">
+            <button type="button" data-min="10">10분</button>
+            <button type="button" data-min="30" class="is-on">30분</button>
+            <button type="button" data-min="60">1시간</button>
+            <button type="button" data-min="0">계속 켜두기</button>
+          </div>
+          <div class="tool-timer" id="wlLeft">--:--</div>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="wlGo">시작</button>
+            <button class="btn btn-line" type="button" id="wlStop" disabled>정지</button>
+          </div>
+          <p class="tool-note" id="wlOut">화면을 끄거나 탭을 백그라운드로 보내면 해제될 수 있어요.</p>
+        </article>
+
         <article class="tool tool-wide">
           <h3>📶 데이터 속도 체크 <em>&amp; 트래픽</em></h3>
           <p class="tool-desc">우리 서버가 아니라 <b>Cloudflare 공개 속도 측정 서버</b>에서 10MB 를 반복 수신해 실제 다운로드 속도를 재고, 누적 트래픽을 보여줍니다. <b>정지</b>를 누르면 즉시 끊습니다.</p>

@@ -582,6 +582,23 @@ body.has-tray .toast{bottom:84px}
 .tool-note.is-ok{color:#2f6b52}
 .tool-note.is-run{color:var(--gold-d)}
 .tool-note.is-warn{color:#9a3b2f}
+.tool-desc code{font-family:var(--mono);font-size:10.5px;background:rgba(16,36,29,.06);border-radius:5px;padding:1px 5px;color:var(--ink-soft)}
+
+/* 갤러리·캘린더·방문기록·화면유지 */
+.tool-thumb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.tool-thumb:empty{display:none}
+.tool-thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+.tool-sites{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.tool-sites button{border:1px solid var(--line-strong);background:var(--paper);border-radius:99px;height:28px;padding:0 10px;
+  font-size:11px;font-weight:700;color:var(--muted-2);display:inline-flex;align-items:center;gap:4px}
+.tool-sites button::before{content:'';width:6px;height:6px;border-radius:99px;background:var(--line-strong)}
+.tool-sites button.is-on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.tool-sites button.is-on::before{background:var(--gold)}
+.tool-quick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tool-quick a{font-size:10.5px;font-weight:700;color:var(--gold-d);border:1px solid var(--line);border-radius:6px;padding:3px 7px;text-decoration:none;background:var(--paper)}
+.tool-quick a:hover{background:rgba(217,187,125,.18)}
+.tool-timer{margin-top:10px;font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:.02em;color:var(--ink);line-height:1.25}
+.tool-timer.is-live{color:var(--gold-d)}
 
 /* 검색창이 카테고리 칩에 밀리지 않게 (18개 카테고리) */
 @media (min-width:980px){
