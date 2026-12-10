@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단 | 모아랩</title>
-<meta name="description" content="얼굴 사진을 올리거나 카메라로 찍으면 피부·머리카락·눈동자 색을 기기 안에서만 분석해 12가지 퍼스널컬러 톤을 찾아 드립니다. 가상 드레이프와 결과 카드 저장까지 무료.">
+<meta name="description" content="얼굴 사진으로 12가지 퍼스널컬러를 진단하고, 사고 싶은 옷·립 색이 나에게 몇 % 찰떡인지 판독해 드립니다. 피부톤 맞춤 화장품 추천과 가상 드레이프까지 무료.">
 <meta name="theme-color" content="#f6f2e9">
 <link rel="canonical" href="https://total-portal.github.io/color/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="모아랩 MOA LAB">
 <meta property="og:title" content="컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단">
-<meta property="og:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 가상 드레이프 · 결과 카드 저장.">
+<meta property="og:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 옷 색감 판독기 · 피부톤 화장품 추천.">
 <meta property="og:url" content="https://total-portal.github.io/color/">
 <meta property="og:image" content="https://total-portal.github.io/color/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="컬러랩 COLOR LAB — 사진 한 장으로 퍼스널컬러 진단">
-<meta name="twitter:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 가상 드레이프 · 결과 카드 저장.">
+<meta name="twitter:description" content="사진은 서버로 전송되지 않고 기기 안에서만 분석됩니다. 12가지 세부 톤 · 옷 색감 판독기 · 피부톤 화장품 추천.">
 <meta name="twitter:image" content="https://total-portal.github.io/color/assets/og-image.png">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/style.css">
@@ -43,7 +43,8 @@
     </a>
     <nav class="header-nav" aria-label="주요 메뉴">
       <a href="#diagnose">진단</a>
-      <a href="#matcher">옷 매칭</a>
+      <a href="#reader">판독기</a>
+      <a href="#makeup">화장품</a>
       <a href="#drape">드레이프</a>
       <a href="#guide" class="nav-guide">이용안내</a>
       <a class="header-home" href="../" aria-label="모아랩으로 돌아가기">모아랩 <span aria-hidden="true">↗</span></a>
@@ -287,6 +288,10 @@
         </div>
         <div class="style-grid" id="rStyle"></div>
         <p class="makeup-note" id="rMakeup"></p>
+        <div class="result-next">
+          <a class="btn btn-ghost" href="#reader">사고 싶은 옷 색, 판독해 보기</a>
+          <a class="btn btn-primary" href="#makeup">내 피부톤 화장품 추천 보기</a>
+        </div>
       </div>
 
       <div class="result-panel palette-panel">
@@ -320,159 +325,110 @@
     </div>
   </section>
 
-  <!-- ========================================================= matcher -->
-  <section class="section matcher" id="matcher" aria-labelledby="matcherTitle">
+  <!-- =========================================================== reader -->
+  <section class="section reader" id="reader" aria-labelledby="readerTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">03 · COLOR MATCHER</p>
-        <h2 id="matcherTitle">이 옷, 나한테 어울릴까?</h2>
-        <p class="section-lede">사는 옷의 색이 고민될 때, 색을 고르거나 옷 사진에서 콕 찍어 보세요. 내 퍼스널컬러와의 조화를 점수로 알려 드리고, 고른 색·디자인의 옷을 <b>내 사진에 입혀</b> 보여 드려요.</p>
+        <p class="eyebrow">03 · COLOR READER</p>
+        <h2 id="readerTitle">이 색, 나한테 찰떡일까?</h2>
+        <p class="section-lede">사고 싶은 옷·립스틱·가방 사진이나 쇼핑몰 캡처를 올리면 사진 속 <b>대표 색</b>을 읽어, 내 퍼스널컬러와 <b>몇 % 찰떡인지</b> 점수로 알려 드려요. 진단 전이라면 톤만 골라도 바로 판독됩니다.</p>
       </div>
 
-      <div class="match-wrap">
-        <div class="match-panel">
-          <div class="match-color">
-            <label class="match-lbl" for="pickColor">색 고르기</label>
-            <input type="color" id="pickColor" value="#C08A55" aria-label="옷 색 선택">
-            <input type="text" id="pickHex" value="#C08A55" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX 코드 입력">
-            <button type="button" class="btn btn-quiet" id="pickApply">적용</button>
-          </div>
+      <div class="tone-bar">
+        <div class="tone-bar-head">
+          <span class="tb-label">기준 톤</span>
+          <strong class="tb-now" id="rtNow">봄 라이트</strong>
+          <span class="tb-src" id="rtSrc">진단 전 · 기본 톤</span>
+          <button type="button" class="tb-diag" id="rtUseDiag" hidden>진단 결과로 맞추기</button>
+        </div>
+        <div class="tone-chips" id="rtChips" role="group" aria-label="기준 퍼스널컬러 톤 선택"></div>
+      </div>
 
-          <div class="quick-row" id="quickPalette" hidden>
-            <span class="quick-lbl">내 팔레트에서</span>
-            <div class="quick-chips" id="quickChips"></div>
-          </div>
-
-          <div class="or-line"><span>또는 옷 사진에서 색 따기</span></div>
-
-          <div class="cloth-actions">
-            <button type="button" class="btn btn-ghost" id="clothUpload">옷 사진 올리기</button>
-            <button type="button" class="btn btn-ghost" id="clothCamera">카메라로 촬영</button>
-          </div>
-          <input type="file" id="clothFile" accept="image/*" hidden>
-          <input type="file" id="clothCapture" accept="image/*" capture="environment" hidden>
-
-          <div class="cloth-stage" id="clothStage" hidden>
-            <div class="cloth-canvas-wrap" id="clothCanvasWrap">
-              <canvas id="clothCanvas" aria-label="옷 사진에서 색을 고르는 화면"></canvas>
-              <span class="cloth-pin" id="clothPin" hidden aria-hidden="true"></span>
+      <div class="reader-wrap">
+        <div class="reader-panel">
+          <div class="item-drop" id="itemDrop">
+            <div class="id-art" aria-hidden="true">
+              <svg viewBox="0 0 96 96" width="76" height="76">
+                <rect x="10" y="16" width="76" height="64" rx="10" fill="#efe7d7"/>
+                <path d="M30 40h36l-4 30H34l-4-30Z" fill="#e7c9ad"/>
+                <path d="M30 40c0-8 8-13 18-13s18 5 18 13" fill="none" stroke="#c9a385" stroke-width="3" stroke-linecap="round"/>
+                <rect x="10" y="16" width="76" height="64" rx="10" fill="none" stroke="#d6cab2" stroke-width="1.6" stroke-dasharray="5 6"/>
+                <circle cx="72" cy="30" r="9" fill="#e08a6f" opacity=".85"/>
+              </svg>
             </div>
-            <p class="cloth-tip"><b>사진을 누르면</b> 그 지점의 색을 뽑아요. 옷의 중간 부분이 가장 정확합니다.</p>
+            <p class="id-title">옷 · 립스틱 · 아이템 사진을 올려 주세요</p>
+            <p class="id-sub">쇼핑몰 캡처도 좋아요. 사진은 기기 밖으로 나가지 않고 여기서만 분석됩니다.</p>
+            <div class="id-actions">
+              <button type="button" class="btn btn-primary" id="itemUpload">사진 올리기</button>
+              <button type="button" class="btn btn-ghost" id="itemCamera">카메라로 찍기</button>
+            </div>
+            <p class="id-paste">캡처한 사진은 <b>Ctrl+V</b>로 바로 붙여넣을 수 있어요.</p>
+            <input type="file" id="itemFile" accept="image/*" hidden>
+            <input type="file" id="itemCam" accept="image/*" capture="environment" hidden>
+          </div>
+
+          <div class="item-stage" id="itemStage" hidden>
+            <div class="item-canvas-wrap">
+              <canvas id="itemCanvas" aria-label="올린 아이템 사진 — 누르면 그 지점 색으로 다시 읽습니다"></canvas>
+              <div class="item-area" id="itemArea" aria-hidden="true"></div>
+              <span class="item-pin" id="itemPin" aria-hidden="true" hidden></span>
+            </div>
+            <p class="item-tip">밝게 표시된 <b>가운데 영역</b>을 우선해서 읽어요. 사진을 누르면 그 지점 색으로 다시 읽습니다.</p>
+            <div class="item-actions">
+              <button type="button" class="btn btn-quiet" id="itemAgain">다른 사진</button>
+              <button type="button" class="btn btn-quiet" id="itemAuto">가운데로 다시 읽기</button>
+            </div>
+          </div>
+
+          <div class="item-main" id="itemMain" hidden>
+            <div class="im-swatch" id="imSwatch" aria-hidden="true"></div>
+            <div class="im-info">
+              <p class="im-kicker">대표 색상</p>
+              <p class="im-name"><strong id="imName">—</strong> <span id="imHex">—</span></p>
+              <div class="im-tags" id="imTags"></div>
+            </div>
+          </div>
+
+          <div class="item-palette" id="itemPalette" hidden>
+            <p class="ip-title">사진 속 색 <span>많은 순</span></p>
+            <div class="ip-chips" id="ipChips"></div>
           </div>
         </div>
 
-        <div class="match-result">
-          <div class="match-score" id="matchScore">
-            <div class="ms-left">
-              <span class="ms-num" id="msNum">—</span>
-              <span class="ms-tier" id="msTier">진단 후 점수가 나와요</span>
-            </div>
-            <div class="ms-colorbox" id="msColorBox" aria-hidden="true"></div>
+        <div class="reader-result" id="readerResult">
+          <div class="rr-empty" id="rrEmpty">
+            <span aria-hidden="true">🛍️</span>
+            <p>사진을 올리면 <b>궁합 점수</b>와 이유가 여기에 나와요.</p>
           </div>
-          <p class="ms-comment" id="msComment">먼저 위에서 퍼스널컬러를 진단하면, 고른 색이 얼마나 어울리는지 알려 드려요.</p>
-
-          <div class="ms-bars" id="msBars" hidden>
-            <div class="ms-bar"><span>온도</span><div class="ms-track"><i id="barTemp"></i></div><b id="barTempV">—</b></div>
-            <div class="ms-bar"><span>명도</span><div class="ms-track"><i id="barValue"></i></div><b id="barValueV">—</b></div>
-            <div class="ms-bar"><span>채도</span><div class="ms-track"><i id="barChroma"></i></div><b id="barChromaV">—</b></div>
-          </div>
-
-          <div class="tryon" id="tryon">
-            <div class="tryon-top">
+          <div class="rr-body" id="rrBody" hidden>
+            <div class="rr-score">
               <div>
-                <p class="tryon-title">내 사진에 실사 옷을 입혀 보기</p>
-                <p class="tryon-sub" id="tryonSub">실제 옷 사진에 고른 색만 입혀요. 상의·하의를 따로 골라 보세요.</p>
+                <p class="rr-num"><b id="rrScore">—</b><small>%</small></p>
+                <p class="rr-tier" id="rrTier">—</p>
               </div>
-              <span class="tryon-badge" id="tryonBadge" hidden>몸에 맞춰 자동 배치했어요</span>
+              <div class="rr-swatch" id="rrSwatch" aria-hidden="true"></div>
+            </div>
+            <p class="rr-headline" id="rrHeadline">—</p>
+            <p class="rr-comment" id="rrComment"></p>
+
+            <div class="rr-bars">
+              <div class="rr-bar"><span>온도</span><div class="rr-track"><i id="rrBarT"></i></div><b id="rrBarTV">—</b></div>
+              <div class="rr-bar"><span>명도</span><div class="rr-track"><i id="rrBarV"></i></div><b id="rrBarVV">—</b></div>
+              <div class="rr-bar"><span>채도</span><div class="rr-track"><i id="rrBarC"></i></div><b id="rrBarCV">—</b></div>
             </div>
 
-            <div class="match-face tryon-stage" id="matchFace">
-              <div class="match-face-inner" id="matchFaceInner">
-                <canvas id="tryonCanvas" width="800" height="1000" aria-label="고른 옷을 내 사진에 입혀 본 미리보기"></canvas>
-              </div>
-              <p class="tryon-empty" id="tryonEmpty">사진을 올리면 <b>내 몸에 맞춰</b> 옷을 입혀 드려요</p>
-              <div class="layer-tabs" id="layerTabs" role="group" aria-label="조절할 층 선택">
-                <button type="button" class="layer-tab is-on" data-layer="top" aria-pressed="true">상의</button>
-                <button type="button" class="layer-tab" data-layer="bottom" aria-pressed="false">하의</button>
-              </div>
+            <ul class="rr-reasons" id="rrReasons"></ul>
+
+            <div class="rr-alt">
+              <p class="rr-alt-title">더 잘 맞는 색으로 바꾼다면</p>
+              <div class="rr-alt-row" id="rrAlt"></div>
             </div>
 
-            <div class="looks" id="looksWrap">
-              <div class="looks-head">
-                <div>
-                  <p class="looks-title">내 얼굴로 보는 추천 코디</p>
-                  <p class="looks-sub" id="looksTip">진단한 퍼스널컬러로 상의·하의를 자동 배색했어요. 눌러서 골라 보세요.</p>
-                </div>
-                <button type="button" class="looks-motion is-on" id="looksMotion" aria-pressed="true">모션 정지</button>
-              </div>
-              <div class="looks-row" id="looksRow"></div>
-            </div>
+            <p class="rr-lip" id="rrLip" hidden></p>
 
-            <div class="tryon-pickers">
-              <div class="tp is-active" data-part="top">
-                <div class="tp-head">
-                  <span class="tp-label">상의 색</span>
-                  <span class="tp-chip" id="topChip" aria-hidden="true"></span>
-                  <code class="tp-hex" id="topHex">#2B3A78</code>
-                  <label class="tp-color" title="직접 고르기"><input type="color" id="topColor" value="#2b3a78" aria-label="상의 색 직접 선택"></label>
-                </div>
-                <div class="tp-palette" id="topPalette"></div>
-              </div>
-              <div class="tp tp-bottom" data-part="bottom" id="botBottomRow">
-                <div class="tp-head">
-                  <span class="tp-label">하의 색</span>
-                  <span class="tp-chip" id="botChip" aria-hidden="true"></span>
-                  <code class="tp-hex" id="botHex">#2F3F63</code>
-                  <label class="tp-color" title="직접 고르기"><input type="color" id="botColor" value="#2f3f63" aria-label="하의 색 직접 선택"></label>
-                  <button type="button" class="tp-toggle is-on" id="botToggle" aria-pressed="true">입히기</button>
-                </div>
-                <div class="tp-palette" id="botPalette"></div>
-                <p class="bot-score" id="botScore"></p>
-              </div>
-            </div>
-
-            <div class="tryon-style-group">
-              <p class="ts-label">상의 <span>4종</span></p>
-              <div class="tryon-styles" id="stylesTop" role="group" aria-label="상의 옷 선택">
-                <button type="button" class="tryon-style is-on" data-style="tee" aria-pressed="true">크루넥 티셔츠</button>
-                <button type="button" class="tryon-style" data-style="vneck" aria-pressed="false">브이넥 니트</button>
-                <button type="button" class="tryon-style" data-style="shirt" aria-pressed="false">카라 셔츠</button>
-                <button type="button" class="tryon-style" data-style="blazer" aria-pressed="false">테일러드 블레이저</button>
-              </div>
-            </div>
-            <div class="tryon-style-group">
-              <p class="ts-label">하의 <span>3종</span></p>
-              <div class="tryon-styles" id="stylesBottom" role="group" aria-label="하의 옷 선택">
-                <button type="button" class="tryon-style is-on" data-style="slacks" aria-pressed="true">스트레이트 슬랙스</button>
-                <button type="button" class="tryon-style" data-style="denim" aria-pressed="false">데님 팬츠</button>
-                <button type="button" class="tryon-style" data-style="wide" aria-pressed="false">와이드 팬츠</button>
-              </div>
-            </div>
-
-            <div class="tryon-fits">
-              <label class="tryon-range" for="fitX"><span>좌우</span><input type="range" id="fitX" min="-60" max="60" step="1" value="0"><output id="fitXOut">0</output></label>
-              <label class="tryon-range" for="fitY"><span>위치</span><input type="range" id="fitY" min="-60" max="60" step="1" value="0"><output id="fitYOut">0</output></label>
-              <label class="tryon-range" for="fitScale"><span>크기</span><input type="range" id="fitScale" min="60" max="160" step="1" value="100"><output id="fitScaleOut">100%</output></label>
-            </div>
-
-            <div class="tryon-opts">
-              <button type="button" class="tryon-opt" id="fitReset">선택 층 초기화</button>
-              <button type="button" class="tryon-opt" id="fitResetAll">전체 초기화</button>
-              <button type="button" class="tryon-opt" id="tryonDrape" aria-pressed="false"><i aria-hidden="true"></i>배경까지 고른 색</button>
-              <button type="button" class="tryon-opt tryon-opt-upload" id="tryonUpload">내 사진 올리기</button>
-            </div>
-
-            <div class="tryon-combos-wrap">
-              <p class="tryon-combos-title">추천 배색 한 번에 입히기</p>
-              <div class="tryon-combos" id="tryonCombos"></div>
-            </div>
-
-            <div class="tryon-foot">
-              <div class="match-swatch-info">
-                <span class="ms-hex" id="msHex">#C08A55</span>
-                <span class="ms-hexname">상의에 입힌 색</span>
-              </div>
-              <button type="button" class="btn btn-ghost ms-save" id="msSaveDrape">드레이프 스튜디오에서 보기</button>
+            <div class="rr-foot">
+              <button type="button" class="btn btn-ghost" id="rrDrape">이 색 드레이프로 대보기</button>
+              <a class="btn btn-ghost" href="#makeup">화장품 추천 보기</a>
             </div>
           </div>
         </div>
@@ -480,11 +436,49 @@
     </div>
   </section>
 
+  <!-- =========================================================== makeup -->
+  <section class="section makeup" id="makeup" aria-labelledby="makeupTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 · MAKEUP FOR ME</p>
+        <h2 id="makeupTitle">내 피부톤에 맞는 화장품</h2>
+        <p class="section-lede">진단된 톤에 맞춰 <b>립 · 블러셔 · 아이섀도우 · 베이스</b>를 컬러칩과 질감까지 골라 드려요. 사진으로 진단하면 피부 밝기와 채도까지 반영해 베이스 호수와 발색을 맞춰 드립니다.</p>
+      </div>
+
+      <div class="tone-bar tone-bar-mk">
+        <div class="tone-bar-head">
+          <span class="tb-label">기준 톤</span>
+          <strong class="tb-now" id="mkNow">봄 라이트</strong>
+          <span class="tb-src" id="mkSrc">진단 전 · 기본 톤</span>
+          <button type="button" class="tb-diag" id="mkUseDiag" hidden>진단 결과로 맞추기</button>
+        </div>
+        <div class="tone-chips" id="mkChips" role="group" aria-label="화장품 기준 톤 선택"></div>
+      </div>
+
+      <p class="mk-skin" id="mkSkin">사진으로 진단하면 피부 밝기·채도까지 반영해 베이스 호수와 발색을 더 정확하게 맞춰 드려요.</p>
+
+      <div class="mk-grid" id="mkGrid"></div>
+
+      <div class="mk-extra">
+        <div class="mk-tips">
+          <p class="mk-tips-title">이 톤 메이크업 팁</p>
+          <ul id="mkTips"></ul>
+        </div>
+        <div class="mk-avoid">
+          <p class="mk-tips-title">피하면 좋은 화장</p>
+          <ul id="mkAvoid"></ul>
+        </div>
+      </div>
+
+      <p class="mk-note">컬러칩을 누르면 HEX 코드가 복사돼요. 제품명 대신 <b>색·질감·톤</b>으로 정리했으니, 매장이나 쇼핑몰에서 비슷한 색을 찾을 때 그대로 대 보세요.</p>
+    </div>
+  </section>
+
   <!-- =========================================================== drape -->
   <section class="section drape" id="drape" aria-labelledby="drapeTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">04 · DRAPE STUDIO</p>
+        <p class="eyebrow">05 · DRAPE STUDIO</p>
         <h2 id="drapeTitle">색 천을 대 보세요</h2>
         <p class="section-lede">봄·여름·가을·겨울 대표 색 12가지를 얼굴 옆에 대 보세요. 어떤 색 앞에서 얼굴이 환해지는지 직접 비교할 수 있어요.</p>
       </div>
@@ -535,7 +529,7 @@
   <section class="section guide" id="guide" aria-labelledby="guideTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">05 · GUIDE</p>
+        <p class="eyebrow">06 · GUIDE</p>
         <h2 id="guideTitle">알아 두면 좋은 것</h2>
       </div>
       <div class="guide-grid">
@@ -573,6 +567,8 @@
     </div>
     <nav class="footer-nav" aria-label="바닥글 메뉴">
       <a href="#diagnose">진단</a>
+      <a href="#reader">색감 판독기</a>
+      <a href="#makeup">화장품 추천</a>
       <a href="#drape">드레이프</a>
       <a href="#guide">이용안내</a>
       <a href="../">모아랩</a>
@@ -599,7 +595,7 @@
       <span class="cam-hint">얼굴만 맞추면 돼요</span>
       <button type="button" class="cam-guide-toggle is-on" id="camGuideToggle" aria-pressed="true">가이드 보기</button>
     </div>
-    <p class="cam-tip" id="camTip">얼굴을 타원 안에 담아 주세요. 촬영하면 진단과 함께 추천 코디 3가지도 만들어 드려요.</p>
+    <p class="cam-tip" id="camTip">얼굴을 타원 안에 담아 주세요. 촬영하면 바로 퍼스널컬러를 진단해 드려요.</p>
     <div class="camera-foot">
       <button type="button" class="btn btn-quiet" id="camFlip">카메라 전환</button>
       <button type="button" class="btn btn-primary btn-shutter" id="camShoot" disabled>
