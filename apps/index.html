@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>앱꾸러미 — 새 폰에 필요한 앱 100개, 골라서 한 번에 | 모아랩</title>
-<meta name="description" content="한국에서 실제로 쓰는 안드로이드 앱 100개를 카테고리별로. 프리셋·랜덤 뽑기로 고르고, 설치 런처로 플레이스토어를 하나씩 넘기며 설치하세요. 회원가입 없이 무료.">
+<title>앱꾸러미 — 새 폰에 필요한 앱 300개, 골라서 한 번에 | 모아랩</title>
+<meta name="description" content="한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로. 뉴스·보조금·쇼핑·게임까지. 프리셋·랜덤 뽑기로 고르고, 설치 런처로 플레이스토어를 하나씩 넘기며 설치하세요. 연락처·더미파일·폰 부하 테스트 도구도 무료.">
 <meta name="theme-color" content="#10241d">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="모아랩 MOA LAB">
-<meta property="og:title" content="앱꾸러미 — 새 폰에 필요한 앱 100개, 골라서 한 번에">
-<meta property="og:description" content="프리셋 7종 · 랜덤 뽑기 · 설치 런처. 안드로이드 앱 100개를 취향대로 골라 새 폰을 10분 만에 세팅하세요.">
+<meta property="og:title" content="앱꾸러미 — 새 폰에 필요한 앱 300개, 골라서 한 번에">
+<meta property="og:description" content="프리셋 9종 · 랜덤 뽑기 · 설치 런처. 검증한 안드로이드 앱 300개를 취향대로 골라 새 폰을 10분 만에 세팅하세요.">
 <meta property="og:url" content="https://total-portal.github.io/apps/">
 <meta property="og:image" content="https://total-portal.github.io/apps/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,9 +18,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://total-portal.github.io/apps/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310241d'/%3E%3Crect x='6' y='6' width='8.5' height='8.5' rx='2.4' fill='%23f6f1e5'/%3E%3Crect x='17.5' y='6' width='8.5' height='8.5' rx='2.4' fill='%23d9bb7d'/%3E%3Crect x='6' y='17.5' width='8.5' height='8.5' rx='2.4' fill='%238fb8a8'/%3E%3Crect x='17.5' y='17.5' width='8.5' height='8.5' rx='2.4' fill='%23f6f1e5' opacity='.5'/%3E%3C/svg%3E">
+<script>try{if(sessionStorage.getItem("ab.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="8" fill="currentColor"/><rect x="6" y="6" width="8.5" height="8.5" rx="2.4" fill="#f6f1e5"/><rect x="17.5" y="6" width="8.5" height="8.5" rx="2.4" fill="#d9bb7d"/><rect x="6" y="17.5" width="8.5" height="8.5" rx="2.4" fill="#8fb8a8"/><rect x="17.5" y="17.5" width="8.5" height="8.5" rx="2.4" fill="#f6f1e5" opacity=".5"/></svg>
+    </span>
+    <p class="gate-cap">APP BUNDLE · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 페이지입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-primary" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
 <a class="skip" href="#bundle">앱 목록으로 바로가기</a>
 
 <header class="top">
@@ -33,7 +55,8 @@
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="#presets">프리셋</a>
-      <a href="#bundle">앱 100선 <span class="nav-count" id="navCount">100</span></a>
+      <a href="#bundle">앱 300선 <span class="nav-count" id="navCount">300</span></a>
+      <a href="#tools">폰 유틸</a>
       <a href="#how">설치 안내</a>
       <a class="top-moa" href="https://total-portal.github.io/">모아랩 <span aria-hidden="true">↗</span></a>
     </nav>
@@ -44,9 +67,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>MOA LAB · APP BUNDLE 100</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>MOA LAB · APP BUNDLE 300</p>
         <h1>새 폰 열자마자,<br><span class="hl">필요한 앱만</span> 골라서 한 번에.</h1>
-        <p class="lede">한국에서 실제로 쓰는 안드로이드 앱 100개를 카테고리별로 모았습니다. 프리셋을 누르거나 랜덤으로 뽑고, 설치 런처로 하나씩 넘기며 깔면 끝.</p>
+        <p class="lede">한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로 모았습니다. 뉴스·보조금·쇼핑·게임까지. 프리셋을 누르거나 랜덤으로 뽑고, 설치 런처로 하나씩 넘기며 깔면 끝.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#presets">
             프리셋으로 시작
@@ -55,8 +78,8 @@
           <button class="btn btn-ghost" type="button" id="heroRandom">🎲 랜덤으로 10개</button>
         </div>
         <ul class="hero-facts">
-          <li><b>100</b>개 앱</li>
-          <li><b>7</b>가지 프리셋</li>
+          <li><b>300</b>개 앱</li>
+          <li><b>9</b>가지 프리셋</li>
           <li><b>1</b>탭 설치 런처</li>
         </ul>
       </div>
@@ -69,7 +92,7 @@
           </div>
           <div class="phone-bar"><i style="width:21%"></i></div>
           <div class="phone-card">
-            <img src="assets/icons/001_com_kakao_talk.png" width="52" height="52" alt="">
+            <img src="assets/icons/icon_com_kakao_talk.png" width="52" height="52" alt="">
             <div class="phone-card-tx"><b>카카오톡</b><i>국민 메신저</i></div>
           </div>
           <div class="phone-btns">
@@ -94,21 +117,24 @@
     <div class="wrap">
       <header class="sec-head">
         <div>
-          <p class="sec-eyebrow">PRESETS · 01—07</p>
+          <p class="sec-eyebrow">PRESETS · 01—09</p>
           <h2>한 번에 고르는 프리셋</h2>
         </div>
-        <p class="sec-side">누르면 그 구성으로 선택이 바뀝니다. 마음에 들면 <b>내 프리셋</b>으로 저장해 두세요.</p>
+        <div class="preset-head-act">
+          <p class="sec-side">누르면 그 구성으로 선택이 바뀝니다. 내 구성은 <b>프리셋 1·2·3</b>으로 저장하고 링크로 다른 폰에 보내세요.</p>
+          <button class="btn btn-primary btn-save-top" type="button" id="saveMineTop">＋ 지금 선택 저장</button>
+        </div>
       </header>
       <div class="preset-grid" id="presetGrid"></div>
 
       <div class="mine">
         <div class="mine-head">
           <h3>내 프리셋</h3>
-          <span class="mine-hint" id="mineHint">지금 고른 구성을 이름 붙여 저장합니다 · 이 브라우저에만 저장</span>
+          <span class="mine-hint" id="mineHint">저장하면 <b>프리셋 1 (30개)</b> 칩이 생깁니다 · 누르면 바로 설치 런처로 · <b>링크</b>로 공초한 폰에서도 불러오기</span>
         </div>
         <div class="mine-row">
           <div class="mine-list" id="mineList"></div>
-          <button class="btn btn-line" type="button" id="saveMine">＋ 지금 선택 저장</button>
+          <button class="btn btn-line" type="button" id="saveMine">＋ 현재 선택을 내 프리셋으로 저장</button>
         </div>
       </div>
     </div>
@@ -118,8 +144,8 @@
     <div class="wrap">
       <header class="sec-head sec-head-tight">
         <div>
-          <p class="sec-eyebrow">THE LIST · 100 APPS</p>
-          <h2>앱 100선</h2>
+          <p class="sec-eyebrow">THE LIST · 300 APPS</p>
+          <h2>앱 300선</h2>
         </div>
         <p class="sec-side">카드를 누르면 선택됩니다. <span class="sec-side-dim">작은 ↗ 로 플레이스토어를 바로 열 수도 있어요.</span></p>
       </header>
@@ -128,7 +154,7 @@
         <div class="ctl-row ctl-search-row">
           <div class="search">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.6 12.6L17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <input type="search" id="q" placeholder="앱 이름·기능으로 찾기 (예: 은행, 배달, AI)" autocomplete="off" aria-label="앱 검색">
+            <input type="search" id="q" placeholder="앱 이름·기능으로 찾기 (예: 뉴스, 쉬인, 보조금, AI)" autocomplete="off" aria-label="앱 검색">
             <button type="button" class="search-x" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
           </div>
           <div class="cats" id="cats" role="group" aria-label="카테고리 필터"></div>
@@ -149,23 +175,26 @@
         <div class="rand-panel" id="randPanel" hidden>
           <div class="rand-head">
             <b>🎲 몇 개를 뽑을까요?</b>
-            <span id="randScope">전체 100개 중에서</span>
+            <span id="randScope">전체 300개 중에서</span>
+            <span class="rand-total" id="randTotal">버튼을 누를 때마다 더해져요</span>
           </div>
           <div class="rand-row">
             <div class="rand-nums" id="randNums">
-              <button type="button" data-n="3">3개</button>
               <button type="button" data-n="5">5개</button>
-              <button type="button" data-n="10" class="is-on">10개</button>
+              <button type="button" data-n="10">10개</button>
               <button type="button" data-n="20">20개</button>
+              <button type="button" data-n="50">50개</button>
+              <button type="button" data-n="100">100개</button>
             </div>
             <label class="rand-custom">직접
-              <input type="number" id="randN" min="1" max="100" value="10" inputmode="numeric" aria-label="뽑을 개수">
+              <input type="number" id="randN" min="0" max="300" value="0" inputmode="numeric" aria-label="뽑을 개수" placeholder="0">
               개
             </label>
+            <button class="btn btn-line btn-reset" type="button" id="randReset" title="누적 개수를 0으로">초기화</button>
             <button class="btn btn-line" type="button" id="randPick">골라줘</button>
             <button class="btn btn-primary" type="button" id="randGo">골라서 바로 설치</button>
           </div>
-          <p class="rand-note">지금 목록(필터·검색 결과)에서 무작위로 골라 선택을 대체합니다.</p>
+          <p class="rand-note">숫자 버튼은 누를 때마다 <b>누적</b>됩니다 (5 → 10 → 20 = 35개). 상한은 지금 목록의 앱 수. <b>초기화</b>로 0부터 다시.</p>
         </div>
       </div>
 
@@ -182,6 +211,107 @@
     </div>
   </section>
 
+  <section class="tools-sec" id="tools">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">PHONE TOOLS · NO INSTALL</p>
+          <h2>🛠️ 폰 유틸 도구</h2>
+        </div>
+        <p class="sec-side">앱 설치 없이 이 페이지에서 바로. 만든 파일은 기기의 <b>다운로드</b> 폴더에 저장됩니다.</p>
+      </header>
+
+      <div class="tool-grid">
+        <article class="tool">
+          <h3>📇 연락처 생성기 <em>.vcf</em></h3>
+          <p class="tool-desc">가상 한국어 이름과 <b>010-XXXX-XXXX</b> 번호로 연락처 파일을 만듭니다. 다운로드한 .vcf 를 탭하면 주소록으로 한 번에 들어갑니다.</p>
+          <div class="tool-nums" id="vcfNums">
+            <button type="button" data-n="10">10개</button>
+            <button type="button" data-n="50">50개</button>
+            <button type="button" data-n="100">100개</button>
+          </div>
+          <div class="tool-fields">
+            <label class="tool-field">직접 <input type="number" id="vcfN" min="1" max="500" value="10"> 개</label>
+            <label class="tool-field">이름 접두사 <input type="text" id="vcfPrefix" maxlength="8" placeholder="예: 테스트"></label>
+          </div>
+          <button class="btn btn-primary tool-run" type="button" id="vcfGo">.vcf 만들기</button>
+          <p class="tool-note" id="vcfOut">만들면 contacts_N.vcf 로 저장됩니다.</p>
+        </article>
+
+        <article class="tool">
+          <h3>💽 저장소 채우기 <em>.bin</em></h3>
+          <p class="tool-desc">지정한 크기의 더미 파일을 만들어 저장 공간을 채웁니다. 용량 부족·백업 테스트에 쓰고, 끝나면 <b>파일 앱에서 지우면</b> 바로 정리됩니다.</p>
+          <div class="tool-nums" id="fillNums">
+            <button type="button" data-mb="50">50MB</button>
+            <button type="button" data-mb="100" class="is-on">100MB</button>
+            <button type="button" data-mb="300">300MB</button>
+            <button type="button" data-mb="500">500MB</button>
+            <button type="button" data-mb="1024">1GB</button>
+          </div>
+          <p class="tool-mid" id="fillInfo">→ 파일 1개로 저장합니다</p>
+          <button class="btn btn-primary tool-run" type="button" id="fillGo">더미 파일 만들기</button>
+          <p class="tool-note" id="fillOut">250MB 를 넘으면 250MB 파일로 나눠 저장합니다 (모바일 메모리 보호).</p>
+        </article>
+
+        <article class="tool">
+          <h3>🔥 CPU 부하 테스트</h3>
+          <p class="tool-desc">이 기기의 코어 수만큼 Web Worker 를 띄워 연산을 돌립니다. 초당 연산량과 누적 연산을 실시간으로 보여줍니다.</p>
+          <div class="tool-metrics">
+            <span>가용 코어 <b id="cpuCoresAvail">—</b></span>
+            <span>가동 워커 <b id="cpuCores">0</b></span>
+            <span>현재 <b id="cpuRate">0 ops/s</b></span>
+            <span>누적 <b id="cpuTotal">0</b></span>
+            <span>경과 <b id="cpuSec">0초</b></span>
+          </div>
+          <div class="tool-bar"><i id="cpuBar"></i></div>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="cpuGo">시작</button>
+            <button class="btn btn-line" type="button" id="cpuStop" disabled>정지</button>
+          </div>
+          <p class="tool-note" id="cpuOut">정지를 누르면 워커를 즉시 종료합니다.</p>
+        </article>
+
+        <article class="tool">
+          <h3>🧠 RAM 점유 테스트</h3>
+          <p class="tool-desc">ArrayBuffer 를 단계적으로 잡아 실제 메모리를 채웁니다. 남은 메모리가 적으면 <b>탭이 강제 종료될 수 있으니</b> 테스트 후 바로 비워주세요.</p>
+          <div class="tool-metrics">
+            <span>점유 <b id="ramUsed">0 MB</b></span>
+            <span>블록 <b id="ramCount">0</b></span>
+            <span>JS 힙 <b id="ramHeap">—</b></span>
+          </div>
+          <div class="tool-bar"><i id="ramBar"></i></div>
+          <div class="tool-nums" id="ramNums">
+            <button type="button" data-ram="50">+50MB</button>
+            <button type="button" data-ram="100">+100MB</button>
+            <button type="button" data-ram="200">+200MB</button>
+          </div>
+          <div class="tool-acts">
+            <button class="btn btn-line" type="button" id="ramClear">메모리 비우기</button>
+          </div>
+          <p class="tool-note" id="ramOut">브라우저가 허용하는 만큼만 잡힙니다.</p>
+        </article>
+
+        <article class="tool tool-wide">
+          <h3>📶 데이터 속도 체크 <em>&amp; 트래픽</em></h3>
+          <p class="tool-desc">우리 서버가 아니라 <b>Cloudflare 공개 속도 측정 서버</b>에서 10MB 를 반복 수신해 실제 다운로드 속도를 재고, 누적 트래픽을 보여줍니다. <b>정지</b>를 누르면 즉시 끊습니다.</p>
+          <div class="tool-metrics">
+            <span>속도 <b id="netSpeed">0.0 Mbps</b></span>
+            <span>환산 <b id="netMBps">0.00 MB/s</b></span>
+            <span>누적 <b id="netData">0 MB</b></span>
+            <span>경과 <b id="netSec">0초</b></span>
+            <span>서버 <b id="netColo">—</b></span>
+          </div>
+          <div class="tool-bar"><i id="netBar"></i></div>
+          <div class="tool-acts">
+            <button class="btn btn-primary" type="button" id="netGo">측정 시작</button>
+            <button class="btn btn-line" type="button" id="netStop" disabled>정지</button>
+          </div>
+          <p class="tool-note" id="netOut">Wi-Fi·LTE 요금제에 따라 데이터가 소모됩니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="how" id="how">
     <div class="wrap how-grid">
       <div class="how-lead">
@@ -193,7 +323,7 @@
         <li>
           <span class="step-no">01</span>
           <h3>프리셋·랜덤으로 고르기</h3>
-          <p>새 폰 필수·재테크·자취·운전 등 7가지 프리셋, 또는 🎲 랜덤으로 원하는 개수만큼. 직접 하나씩 눌러도 됩니다.</p>
+          <p>새 폰 필수·뉴스·지원금·재테크·운전 등 9가지 프리셋, 또는 🎲 랜덤으로 누적해서 원하는 만큼. 직접 하나씩 눌러도 됩니다.</p>
         </li>
         <li>
           <span class="step-no">02</span>
@@ -203,7 +333,7 @@
         <li>
           <span class="step-no">03</span>
           <h3>설치하고 돌아와 다음 앱</h3>
-          <p>플레이스토어에서 설치를 누르고 돌아와 <b>완료 · 다음 앱</b>만 누르면 됩니다. 고른 목록은 링크로 저장·공유할 수 있어요.</p>
+          <p>플레이스토어에서 설치를 누르고 돌아와 <b>완료 · 다음 앱</b>만 누르면 됩니다. 내 프리셋은 링크로 저장·공유할 수 있어요.</p>
         </li>
       </ol>
     </div>
@@ -218,7 +348,7 @@
       </span>
       <div><strong>앱꾸러미</strong><em>APP BUNDLE · MOA LAB</em></div>
     </div>
-    <p class="foot-note">앱 이름과 상표는 각 회사의 것이며, 이 페이지는 설치를 돕는 안내 페이지입니다. 선택 정보는 서버로 보내지 않고 이 브라우저에만 저장됩니다.</p>
+    <p class="foot-note">앱 300개는 모두 플레이스토어에서 실제로 열리는 것을 확인했습니다. 앱 이름과 상표는 각 회사의 것이며, 이 페이지는 설치를 돕는 안내 페이지입니다. 선택 정보는 서버로 보내지 않고 이 브라우저에만 저장됩니다.</p>
     <p class="foot-copy">© <span id="year">2026</span> MOA LAB <span class="made-by">MADE BY JDG</span></p>
   </div>
 </footer>
@@ -302,6 +432,7 @@
 
 <script src="data/apps.min.js"></script>
 <script src="assets/app.min.js"></script>
+<script src="assets/extras.min.js"></script>
 <script src="assets/counter.min.js" defer></script>
 </body>
 </html>
