@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>앱꾸러미 — 새 폰에 필요한 앱 300개, 골라서 한 번에 | 모아랩</title>
-<meta name="description" content="한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로. 뉴스·보조금·쇼핑·게임까지. 프리셋·랜덤 뽑기로 고르고, 설치 런처로 플레이스토어를 하나씩 넘기며 설치하세요. 연락처·고화질 사진·PDF·녹음 파일을 만드는 폰 도구도 무료.">
+<meta name="description" content="한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로. 뉴스·보조금·복지·쇼핑·게임까지. 공용 프리셋·랜덤 뽑기로 고르고, 설치 런처로 플레이스토어를 하나씩 넘기며 설치하세요. 연락처·고화질 사진·PDF·녹음 파일을 만드는 폰 도구도 무료.">
 <meta name="theme-color" content="#10241d">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -81,7 +81,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span>MOA LAB · APP BUNDLE 300</p>
         <h1>새 폰 열자마자,<br><span class="hl">필요한 앱만</span> 골라서 한 번에.</h1>
-        <p class="lede">한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로 모았습니다. 뉴스·보조금·쇼핑·게임까지. 프리셋을 누르거나 랜덤으로 뽑고, 설치 런처로 하나씩 넘기며 깔면 끝.</p>
+        <p class="lede">한국에서 실제로 쓰는 안드로이드 앱 300개를 18개 카테고리로 모았습니다. 뉴스·보조금·복지·쇼핑·게임까지. 프리셋을 누르거나 랜덤으로 뽑고, 설치 런처로 하나씩 넘기며 깔면 끝.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#presets">
             프리셋으로 시작
@@ -135,16 +135,40 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
           <h2>한 번에 고르는 프리셋</h2>
         </div>
         <div class="preset-head-act">
-          <p class="sec-side">누르면 그 구성으로 선택이 바뀝니다. 내 구성은 <b>프리셋 1·2·3</b>으로 저장하고 링크로 다른 폰에 보내세요.</p>
+          <p class="sec-side">누르면 그 구성으로 선택이 바뀝니다. 내 구성은 <b>☁️ 공용 프리셋</b>(모든 폰 공통)이나 <b>내 프리셋</b>으로 저장하세요.</p>
           <button class="btn btn-primary btn-save-top" type="button" id="saveMineTop">＋ 지금 선택 저장</button>
         </div>
       </header>
       <div class="preset-grid" id="presetGrid"></div>
 
+      <div class="shared" id="shared">
+        <div class="shared-head">
+          <div class="shared-tt">
+            <h3>☁️ 공용 프리셋 <span class="shared-badge">모든 폰 공통</span></h3>
+            <p class="shared-hint">폰에서 한 번 저장하면 <b>프리셋 1·2·3</b>이 모든 공기계에 그대로 나타납니다. 처음 한 번만 토큰을 넣으면 되고, 나머지 폰은 토큰 없이 읽기 전용으로 자동 적용됩니다.</p>
+          </div>
+          <button class="btn btn-line btn-mini" type="button" id="syncOpen" aria-expanded="false" aria-controls="syncPanel">☁️ 공용 동기화 설정</button>
+        </div>
+        <p class="shared-state" id="sharedState">불러오는 중…</p>
+        <p class="shared-note" id="sharedNote" hidden></p>
+        <div class="shared-grid" id="sharedGrid"></div>
+        <div class="sync" id="syncPanel" hidden>
+          <div class="sync-row">
+            <label class="sync-label" for="syncToken">GitHub 토큰 (PAT)</label>
+            <input type="password" id="syncToken" placeholder="ghp_… 한 번만 붙여넣기" autocomplete="off" spellcheck="false" aria-label="GitHub 개인 액세스 토큰">
+            <button class="btn btn-primary" type="button" id="syncSave">토큰 저장</button>
+            <button class="btn btn-line" type="button" id="syncClear">토큰 삭제</button>
+            <button class="btn btn-line" type="button" id="syncRefresh">새로고침</button>
+          </div>
+          <p class="sync-state" id="syncState">아직 토큰이 없어요 · 이 폰은 읽기 전용</p>
+          <p class="sync-note">토큰은 <b>이 폰의 브라우저(localStorage)</b>에만 저장되고, ‘☁️ 지금 선택 저장’을 누를 때만 GitHub의 <code>apps/presets.json</code> 을 갱신합니다. 그래서 토큰이 없는 다른 폰도 같은 프리셋을 자동으로 읽습니다.</p>
+        </div>
+      </div>
+
       <div class="mine">
         <div class="mine-head">
           <h3>내 프리셋</h3>
-          <span class="mine-hint" id="mineHint">저장하면 <b>프리셋 1 (30개)</b> 칩이 생깁니다 · 누르면 바로 설치 런처로 · <b>링크</b>로 공초한 폰에서도 불러오기</span>
+          <span class="mine-hint" id="mineHint">저장하면 <b>내 프리셋 N</b> 칩이 생깁니다 · 누르면 바로 설치 런처로 · <b>링크</b>로 공초한 폰에서도 불러오기</span>
         </div>
         <div class="mine-row">
           <div class="mine-list" id="mineList"></div>
@@ -236,7 +260,7 @@ try{if((location.hash||"").indexOf("tools")>-1){document.documentElement.classNa
         <li>
           <span class="step-no">01</span>
           <h3>프리셋·랜덤으로 고르기</h3>
-          <p>새 폰 필수·뉴스·지원금·재테크·운전 등 9가지 프리셋, 또는 🎲 랜덤으로 누적해서 원하는 만큼. 직접 하나씩 눌러도 됩니다.</p>
+          <p>새 폰 필수·뉴스·보조금·재테크·운전 등 9가지 프리셋, 또는 🎲 랜덤으로 누적해서 원하는 만큼. 직접 하나씩 눌러도 됩니다.</p>
         </li>
         <li>
           <span class="step-no">02</span>
