@@ -6,6 +6,7 @@
 <title>콘텐츠랩 CONTENT LAB — 블로그·인스타·쇼츠 한 번에 | 모아랩</title>
 <meta name="description" content="키워드 하나로 네이버 블로그 글과 본문 이미지 4장, 인스타 책 명언 카드와 정보 캐러셀, 자막·음성까지 들어간 유튜브 쇼츠 영상 파일을 한 화면에서 만듭니다. 회원가입 없이 브라우저에서만 동작합니다.">
 <meta name="theme-color" content="#f7f2e7">
+<script>try{if(sessionStorage.getItem("cl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
 <link rel="canonical" href="https://total-portal.github.io/studio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="모아랩 MOA LAB">
@@ -26,6 +27,27 @@
 <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="12" fill="#123028"/><path d="M11 13.5h11.5a3 3 0 0 1 3 3V28H14a3 3 0 0 1-3-3V13.5Z" fill="#f7f2e7"/><path d="M27 13.5h2v14.5h-2z" fill="#d9bb7d"/><path d="M14.5 18.5h7M14.5 21.5h7M14.5 24.5h4.5" stroke="#123028" stroke-width="1.4" stroke-linecap="round"/><circle cx="31.5" cy="16.5" r="2.2" fill="#d9bb7d"/></svg>
+    </span>
+    <p class="gate-cap">CONTENT LAB · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 페이지입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-primary" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
 <a class="skip-link" href="#workspace">작업 화면으로 바로가기</a>
 
 <header class="site-header" id="top">
@@ -658,6 +680,7 @@
 <script src="./assets/engine.min.js" defer></script>
 <script src="./assets/cards.min.js" defer></script>
 <script src="./assets/video.min.js" defer></script>
+<script src="./assets/gate.min.js" defer></script>
 <script src="./assets/app.min.js" defer></script>
 <script src="./assets/counter.min.js" defer></script>
 </body>
