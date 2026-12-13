@@ -1,0 +1,150 @@
+{
+  "site": "사운드랩 SOUND LAB",
+  "owner": "MOA LAB",
+  "updated": "2026-12-13",
+  "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
+  "count": 3,
+  "totalSeconds": 384.6,
+  "totalLabel": "6분 25초",
+  "tracks": [
+    {
+      "no": 1,
+      "id": "track-01",
+      "title": "어른이 된 우리에게",
+      "titleEn": "To Grown Us",
+      "genre": "인디 록 발라드",
+      "vocal": "남성 보컬 · 한국어",
+      "mood": "담담함 · 여운 · 작은 위로",
+      "use": "스틱맨 비교 쇼츠 · 인생·시간·선택",
+      "tags": [
+        "비교 쇼츠용",
+        "감성 보컬"
+      ],
+      "seconds": 152.06,
+      "duration": "2:32",
+      "file": "tracks/track-01.mp3",
+      "cover": "assets/covers/track-01.jpg",
+      "bytes": 3657179,
+      "kbps": 192,
+      "downloadName": "사운드랩-01-어른이-된-우리에게.mp3",
+      "highlight": {
+        "start": 116,
+        "end": 140,
+        "note": "후반부 클라이맥스 — 감정이 가장 올라오는 24초"
+      },
+      "credit": "Music: 사운드랩 – 어른이 된 우리에게 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Verse",
+          "lines": [
+            "스물의 나는 믿었지",
+            "어른이 되면 다 알 거라고",
+            "지하철 창에 비친 얼굴",
+            "아직도 뭘 몰라 서성여",
+            "좋아하는 일과 먹고사는 일",
+            "그 사이에서 몇 번을 접었나",
+            "후회보다 미련이 많아진",
+            "밤이 또 지나가"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "꿈꾸던 어른이 되었나요",
+            "그때 우리가 그리던 모습",
+            "틀린 답은 아니었다 해도",
+            "조금은 다르게 도착했죠",
+            "그래도 오늘을 살아요",
+            "늦었다 말하지 말아요",
+            "꿈꾸던 어른이 아니어도",
+            "우리는 여전히 빛나요"
+          ]
+        }
+      ],
+      "lyricsNote": "후렴은 두 번 반복됩니다."
+    },
+    {
+      "no": 2,
+      "id": "track-02",
+      "title": "별일 없어도 괜찮아",
+      "titleEn": "It's Okay, Nothing Much",
+      "genre": "어쿠스틱 포크",
+      "vocal": "여성 보컬 · 한국어",
+      "mood": "따뜻함 · 다정함 · 위로",
+      "use": "일상·가족·위로 쇼츠 · 브이로그",
+      "tags": [
+        "일상 브이로그",
+        "위로 보컬"
+      ],
+      "seconds": 120.97,
+      "duration": "2:01",
+      "file": "tracks/track-02.mp3",
+      "cover": "assets/covers/track-02.jpg",
+      "bytes": 2911122,
+      "kbps": 192,
+      "downloadName": "사운드랩-02-별일-없어도-괜찮아.mp3",
+      "highlight": {
+        "start": 56,
+        "end": 78,
+        "note": "첫 후렴 — 가장 따뜻하게 올라오는 22초"
+      },
+      "credit": "Music: 사운드랩 – 별일 없어도 괜찮아 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Verse",
+          "lines": [
+            "창가에 걸린 빨래가",
+            "바람에 천천히 흔들려",
+            "아무 일 없는 오후가",
+            "이렇게 좋은 줄 몰랐어",
+            "엄마가 보내 준 문자에",
+            "밥은 먹었니 한 줄",
+            "그 짧은 말에 하루가",
+            "조금 따뜻해져"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "별일 없어도 괜찮아",
+            "오늘 하루도 수고했어",
+            "작은 것들이 모여서",
+            "우리 삶이 되잖아",
+            "천천히 걸어도 좋아",
+            "네 속도로 살아도 좋아"
+          ]
+        }
+      ],
+      "lyricsNote": "후렴은 두 번 반복됩니다."
+    },
+    {
+      "no": 3,
+      "id": "track-03",
+      "title": "시티 산책",
+      "titleEn": "City Walk",
+      "genre": "시티팝 · 로파이",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "산뜻함 · 가벼움 · 깔끔함",
+      "use": "생활꿀팁·정보성 쇼츠 BGM",
+      "tags": [
+        "꿀팁 쇼츠 BGM",
+        "정보성"
+      ],
+      "seconds": 111.57,
+      "duration": "1:52",
+      "file": "tracks/track-03.mp3",
+      "cover": "assets/covers/track-03.jpg",
+      "bytes": 2685424,
+      "kbps": 192,
+      "downloadName": "사운드랩-03-시티-산책.mp3",
+      "highlight": {
+        "start": 78,
+        "end": 100,
+        "note": "후반 그루브 — 리듬이 가장 산뜻한 22초"
+      },
+      "credit": "Music: 사운드랩 – 시티 산책 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 말소리·효과음과 겹쳐도 깔끔합니다."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사운드랩 — 쇼츠에 바로 까는 내 AI 음원 창고 | 모아랩</title>
+<meta name="description" content="저작권 걱정 없이 쇼츠·영상에 쓰는 오리지널 AI 음원 3곡. 감성 인디 록 발라드, 따뜻한 어쿠스틱 포크, 시티팝·로파이 BGM을 브라우저에서 듣고 가사 보고 MP3로 바로 내려받으세요.">
+<meta name="theme-color" content="#0d1a16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="사운드랩 — 쇼츠에 바로 까는 내 AI 음원 창고">
+<meta property="og:description" content="감성 보컬곡 2곡 + 정보성 BGM 1곡. 들어 보고, 가사 확인하고, MP3로 내려받아 쇼츠에 그대로.">
+<meta property="og:url" content="https://total-portal.github.io/sound/">
+<meta property="og:image" content="https://total-portal.github.io/sound/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://total-portal.github.io/sound/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1a16'/%3E%3Cg fill='%23d9bb7d'%3E%3Crect x='7' y='13' width='2.6' height='6' rx='1.3'/%3E%3Crect x='12' y='9' width='2.6' height='14' rx='1.3'/%3E%3Crect x='17' y='6' width='2.6' height='20' rx='1.3'/%3E%3Crect x='22' y='11' width='2.6' height='10' rx='1.3'/%3E%3C/g%3E%3C/svg%3E">
+<script>try{if(sessionStorage.getItem("sl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <p class="gate-cap">SOUND LAB · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 음원 창고입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-gold" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
+<a class="skip" href="#tracks">트랙으로 바로가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://total-portal.github.io/" aria-label="모아랩으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><g fill="#0d1a16"><rect x="7" y="13" width="2.6" height="6" rx="1.3"/><rect x="12" y="9" width="2.6" height="14" rx="1.3"/><rect x="17" y="6" width="2.6" height="20" rx="1.3"/><rect x="22" y="11" width="2.6" height="10" rx="1.3"/></g></svg>
+      </span>
+      <span class="brand-txt"><strong>사운드랩</strong><em>SOUND LAB</em></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#tracks">트랙 <span class="nav-count" id="navCount">3</span></a>
+      <a href="#guide">쓰는 법</a>
+      <a href="https://total-portal.github.io/" class="top-home">모아랩</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 05 · SOUND LAB</p>
+        <h1>쇼츠에 바로 까는,<br><span class="hero-accent">내 AI 음원 창고.</span></h1>
+        <p class="lede">이 사이트를 위해 새로 만든 오리지널 곡만 모았습니다. 들어 보고, 가사 확인하고, <b>MP3로 내려받아 편집 앱에 그대로</b> 깔면 끝. 기성 음원처럼 저작권에 걸릴 일이 없습니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#tracks">트랙 듣기
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-line" href="#guide">쇼츠에 쓰는 법</a>
+        </div>
+        <ul class="hero-stats" id="heroStats">
+          <li><b>3</b><span>곡</span></li>
+          <li><b>6분 25초</b><span>총 재생</span></li>
+          <li><b>192kbps</b><span>MP3</span></li>
+          <li><b>100%</b><span>오리지널</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="disc">
+          <div class="disc-grooves"></div>
+          <div class="disc-label">
+            <span>SOUND<br>LAB</span>
+            <i>05</i>
+          </div>
+          <div class="disc-hole"></div>
+        </div>
+        <div class="hero-eq" id="heroEq">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tracks" id="tracks">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">TRACKS · 01—03</p>
+          <h2>지금 쓸 수 있는 세 곡</h2>
+        </div>
+        <p class="sec-side">보컬곡 2곡 + 정보성 BGM 1곡.<br>재생 버튼을 누르면 그 자리에서 들립니다.</p>
+      </header>
+
+      <div class="track-list" id="trackList"></div>
+
+      <noscript>
+        <ul class="nojs">
+          <li><a href="tracks/track-01.mp3">01 · 어른이 된 우리에게 (인디 록 발라드 · 남성 보컬) — MP3</a></li>
+          <li><a href="tracks/track-02.mp3">02 · 별일 없어도 괜찮아 (어쿠스틱 포크 · 여성 보컬) — MP3</a></li>
+          <li><a href="tracks/track-03.mp3">03 · 시티 산책 (시티팝 · 로파이 · 인스트루멘털) — MP3</a></li>
+        </ul>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">HOW TO USE</p>
+          <h2>영상에 까는 데 30초</h2>
+        </div>
+        <p class="sec-side">다운로드한 MP3는 대표님 기기에 그대로 저장됩니다.<br>편집 앱에서 오디오만 얹으면 됩니다.</p>
+      </header>
+
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <h3>곡 고르고 MP3 다운로드</h3>
+          <p>카드의 <b>MP3 다운로드</b>를 누르면 파일이 저장됩니다. 파일 이름에 곡 번호가 붙어 있어 나중에 찾기 쉽습니다.</p>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <h3>편집 앱에서 오디오로 얹기</h3>
+          <p>캡컷·프리미어·VLLO 어디든 <b>오디오 추가</b>로 넣고, 쇼츠 길이에 맞춰 잘라 쓰세요. <b>추천 구간</b>부터 시작하면 가장 듣기 좋은 부분이 바로 나옵니다.</p>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <h3>설명란에 한 줄 (선택)</h3>
+          <p>카드의 <b>출처 문구 복사</b>를 눌러 설명란에 붙이면 깔끔합니다. 표기 의무는 없지만, 곡을 찾는 사람이 생깁니다.</p>
+        </li>
+      </ol>
+
+      <div class="notes">
+        <div class="note">
+          <h3>이렇게 써도 됩니다</h3>
+          <ul>
+            <li>영상 여러 개에 같은 곡을 반복해서 사용</li>
+            <li>곡 일부만 잘라 쓰기, 반복·페이드 편집</li>
+            <li>수익형 채널(광고·쇼핑)에 사용</li>
+          </ul>
+        </div>
+        <div class="note is-warn">
+          <h3>이건 따로 물어봐 주세요</h3>
+          <ul>
+            <li>MP3 파일 자체를 다시 올리거나 판매·공유하기</li>
+            <li>멜론·유튜브 뮤직 같은 음원 사이트에 유통 등록</li>
+            <li>다른 사람에게 곡을 넘겨 주는 것</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="https://total-portal.github.io/" aria-label="모아랩으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="currentColor"/><g fill="#0d1a16"><rect x="7" y="13" width="2.6" height="6" rx="1.3"/><rect x="12" y="9" width="2.6" height="14" rx="1.3"/><rect x="17" y="6" width="2.6" height="20" rx="1.3"/><rect x="22" y="11" width="2.6" height="10" rx="1.3"/></g></svg>
+        </span>
+        <span class="brand-txt"><strong>사운드랩</strong><em>SOUND LAB</em></span>
+      </a>
+      <p>영상에 바로 쓰는 오리지널 음원.</p>
+    </div>
+    <div class="foot-meta">
+      <p>© <span id="year">2026</span> MOA LAB <span class="made-by">MADE BY JDG</span></p>
+      <p><a href="https://total-portal.github.io/">모아랩 서비스 목록으로</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/tracks.min.js"></script>
+<script src="assets/app.min.js"></script>
+<script src="assets/counter.min.js"></script>
+</body>
+</html>
