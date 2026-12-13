@@ -100,6 +100,7 @@ button{font-family:inherit}
   background:rgba(6,12,10,.9);backdrop-filter:blur(6px);
   opacity:0;transition:opacity .5s ease;
 }
+.gate-welcome[hidden],.gate[hidden]{display:none!important}
 .gate-welcome.is-on{opacity:1}
 .gate-welcome.is-out{opacity:0}
 .gate-welcome p{margin:0;text-align:center;font-size:clamp(22px,5vw,34px);line-height:1.5;letter-spacing:-.02em;color:var(--cream)}
