@@ -1,11 +1,11 @@
 {
   "site": "사운드랩 SOUND LAB",
   "owner": "MOA LAB",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 3,
-  "totalSeconds": 384.6,
-  "totalLabel": "6분 25초",
+  "count": 7,
+  "totalSeconds": 841.93,
+  "totalLabel": "14분 2초",
   "tracks": [
     {
       "no": 1,
@@ -145,6 +145,172 @@
       "credit": "Music: 사운드랩 – 시티 산책 (AI 오리지널)",
       "lyrics": null,
       "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 말소리·효과음과 겹쳐도 깔끔합니다."
+    },
+    {
+      "no": 4,
+      "id": "track-04",
+      "title": "올해도 고마웠어",
+      "titleEn": "Thank You for This Year",
+      "genre": "겨울 인디 팝",
+      "vocal": "여성 보컬 · 한국어",
+      "mood": "포근함 · 다정함 · 연말",
+      "use": "연말·크리스마스 쇼츠 · 감사 인사 · 브이로그",
+      "tags": [
+        "겨울·연말",
+        "감성 보컬"
+      ],
+      "seconds": 121.89,
+      "duration": "2:02",
+      "file": "tracks/track-04.mp3",
+      "cover": "assets/covers/track-04.jpg",
+      "bytes": 2933065,
+      "kbps": 192,
+      "downloadName": "사운드랩-04-올해도-고마웠어.mp3",
+      "highlight": {
+        "start": 76,
+        "end": 96,
+        "note": "마지막 후렴 — 가장 따뜻하게 올라오는 20초"
+      },
+      "credit": "Music: 사운드랩 – 올해도 고마웠어 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Verse",
+          "lines": [
+            "창밖엔 눈이 오고",
+            "거리는 조금 바빠져",
+            "빨간 조명 아래로",
+            "사람들 웃음이 번져",
+            "12월의 끝에서",
+            "한 해를 접어 보면",
+            "부족한 것도 많았지만",
+            "그래도 괜찮았어"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "올해도 고마웠어",
+            "아프던 날도 있었지만",
+            "네가 있어서 나는",
+            "웃을 수 있었어",
+            "메리 크리스마스",
+            "그리고 좋은 밤",
+            "내년에도 우리",
+            "이렇게 있자"
+          ]
+        }
+      ],
+      "lyricsNote": "후렴은 두 번 반복됩니다."
+    },
+    {
+      "no": 5,
+      "id": "track-05",
+      "title": "자정 넘어",
+      "titleEn": "After Midnight",
+      "genre": "시티팝 · 신스팝",
+      "vocal": "여성 보컬 · 한국어",
+      "mood": "설렘 · 경쾌함 · 밤도시",
+      "use": "야간 드라이브·힐링 쇼츠 · 신나는 브이로그",
+      "tags": [
+        "중독성 보컬",
+        "시티팝"
+      ],
+      "seconds": 122.12,
+      "duration": "2:02",
+      "file": "tracks/track-05.mp3",
+      "cover": "assets/covers/track-05.jpg",
+      "bytes": 2938707,
+      "kbps": 192,
+      "downloadName": "사운드랩-05-자정-넘어.mp3",
+      "highlight": {
+        "start": 90,
+        "end": 110,
+        "note": "마지막 후렴 — 리듬이 가장 탄력 있는 20초"
+      },
+      "credit": "Music: 사운드랩 – 자정 넘어 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Verse",
+          "lines": [
+            "네온이 번진 거리",
+            "택시 불빛이 흐르고",
+            "꺼지지 않는 라디오",
+            "우리 얘기를 틀어"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "자정 넘어 우리",
+            "도시는 아직 깨어 있어",
+            "손끝이 닿은 순간",
+            "밤이 조금 밝아져",
+            "자정 넘어 우리",
+            "멈추지 마 이 리듬",
+            "내일은 몰라도",
+            "오늘 밤은 우리 거야"
+          ]
+        }
+      ],
+      "lyricsNote": "후렴은 두 번 반복됩니다."
+    },
+    {
+      "no": 6,
+      "id": "track-06",
+      "title": "머니 그루브",
+      "titleEn": "Money Groove",
+      "genre": "펑키 · 그루브",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "빠름 · 산뜻함 · 에너지",
+      "use": "정보·경제 숫자 쇼츠 BGM",
+      "tags": [
+        "경제 쇼츠 BGM",
+        "빠른 비트"
+      ],
+      "seconds": 100.94,
+      "duration": "1:41",
+      "file": "tracks/track-06.mp3",
+      "cover": "assets/covers/track-06.jpg",
+      "bytes": 2430260,
+      "kbps": 192,
+      "downloadName": "사운드랩-06-머니-그루브.mp3",
+      "highlight": {
+        "start": 48,
+        "end": 68,
+        "note": "메인 그루브 — 자막·숫자 올리기 좋은 20초"
+      },
+      "credit": "Music: 사운드랩 – 머니 그루브 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 빠른 정보 자막과 겹쳐도 시끄럽지 않습니다."
+    },
+    {
+      "no": 7,
+      "id": "track-07",
+      "title": "새벽 피아노",
+      "titleEn": "Dawn Piano",
+      "genre": "로파이 · 피아노 비트",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "감성 · 여운 · 다정함",
+      "use": "스틱맨 비교·감동 스토리 쇼츠 BGM",
+      "tags": [
+        "감동 쇼츠 BGM",
+        "로파이"
+      ],
+      "seconds": 112.38,
+      "duration": "1:52",
+      "file": "tracks/track-07.mp3",
+      "cover": "assets/covers/track-07.jpg",
+      "bytes": 2704859,
+      "kbps": 192,
+      "downloadName": "사운드랩-07-새벽-피아노.mp3",
+      "highlight": {
+        "start": 78,
+        "end": 98,
+        "note": "후반 피아노 — 이야기가 가장 깊어지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 새벽 피아노 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 나레이션·자막 감정선과 잘 맞습니다."
     }
   ]
 }
