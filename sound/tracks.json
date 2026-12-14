@@ -3,9 +3,9 @@
   "owner": "MOA LAB",
   "updated": "2026-12-14",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 7,
-  "totalSeconds": 841.93,
-  "totalLabel": "14분 2초",
+  "count": 9,
+  "totalSeconds": 1083.06,
+  "totalLabel": "18분 3초",
   "tracks": [
     {
       "no": 1,
@@ -311,6 +311,99 @@
       "credit": "Music: 사운드랩 – 새벽 피아노 (AI 오리지널)",
       "lyrics": null,
       "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 나레이션·자막 감정선과 잘 맞습니다."
+    },
+    {
+      "no": 8,
+      "id": "track-08",
+      "title": "이 밤이 선물이야",
+      "titleEn": "This Night Is a Gift",
+      "genre": "크리스마스 팝 발라드",
+      "vocal": "남성 보컬 · 한국어",
+      "mood": "따뜻함 · 설렘 · 연말",
+      "use": "크리스마스·연말 쇼츠 · 감사 인사 · 브이로그",
+      "tags": [
+        "크리스마스 보컬",
+        "연말 설렘"
+      ],
+      "seconds": 131.47,
+      "duration": "2:11",
+      "file": "tracks/track-08.mp3",
+      "cover": "assets/covers/track-08.jpg",
+      "bytes": 3163151,
+      "kbps": 192,
+      "downloadName": "사운드랩-08-이-밤이-선물이야.mp3",
+      "highlight": {
+        "start": 104,
+        "end": 124,
+        "note": "마지막 후렴 — 가장 따뜻하게 터지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 이 밤이 선물이야 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Verse",
+          "lines": [
+            "창밖에 눈이 쌓여가",
+            "가로등 아래 반짝여",
+            "손 호호 불어 가며",
+            "네게 걸어가는 길",
+            "종소리가 울릴 때마다",
+            "올해가 조금씩 멀어져",
+            "아쉬운 마음보다",
+            "설렘이 먼저 와"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "이 밤이 선물이야",
+            "너와 나 여기 있잖아",
+            "메리 크리스마스",
+            "작은 불빛 하나까지",
+            "오늘을 기억할게",
+            "내년에도 이 자리에서",
+            "웃고 있자 우리"
+          ]
+        },
+        {
+          "label": "Verse",
+          "lines": [
+            "너와 발을 맞춰 걸을 때",
+            "내 맘도 조금씩 바빠져",
+            "네 번진 숨결 속에서",
+            "더 커지는 내 맘 아는지"
+          ]
+        }
+      ],
+      "lyricsNote": "후렴은 세 번 반복되고, 마지막에 '우리 영원히' 애드리브가 붙습니다."
+    },
+    {
+      "no": 9,
+      "id": "track-09",
+      "title": "산타의 산책",
+      "titleEn": "Santa's Stroll",
+      "genre": "크리스마스 캐롤 재즈팝",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "경쾌함 · 반짝임 · 신남",
+      "use": "크리스마스 쇼츠·릴스 BGM · 이벤트 영상",
+      "tags": [
+        "크리스마스 BGM",
+        "쇼츠 배경음악"
+      ],
+      "seconds": 109.66,
+      "duration": "1:50",
+      "file": "tracks/track-09.mp3",
+      "cover": "assets/covers/track-09.jpg",
+      "bytes": 2639658,
+      "kbps": 192,
+      "downloadName": "사운드랩-09-산타의-산책.mp3",
+      "highlight": {
+        "start": 84,
+        "end": 104,
+        "note": "후반 그루브 — 에너지가 가장 올라가는 20초"
+      },
+      "credit": "Music: 사운드랩 – 산타의 산책 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 종소리·슬레이벨이 앞에서 반짝이니 자막·나레이션 위에 그대로 깔아도 시끄럽지 않습니다."
     }
   ]
 }
