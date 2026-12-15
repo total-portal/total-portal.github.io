@@ -1,11 +1,11 @@
 {
   "site": "사운드랩 SOUND LAB",
   "owner": "MOA LAB",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 9,
-  "totalSeconds": 1083.06,
-  "totalLabel": "18분 3초",
+  "count": 12,
+  "totalSeconds": 1608.2,
+  "totalLabel": "26분 48초",
   "tracks": [
     {
       "no": 1,
@@ -404,6 +404,155 @@
       "credit": "Music: 사운드랩 – 산타의 산책 (AI 오리지널)",
       "lyrics": null,
       "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 종소리·슬레이벨이 앞에서 반짝이니 자막·나레이션 위에 그대로 깔아도 시끄럽지 않습니다."
+    },
+    {
+      "no": 10,
+      "id": "track-10",
+      "title": "뭐 어때",
+      "titleEn": "Whatever, It's Fine",
+      "genre": "이지리스닝 밴드팝 · 시티팝",
+      "vocal": "남성 보컬 · 한국어",
+      "mood": "밝음 · 위트 · 다독임",
+      "use": "일상·위로 쇼츠 · 밴드 감성 브이로그",
+      "tags": [
+        "킬링 후렴 보컬",
+        "밴드팝"
+      ],
+      "file": "tracks/track-10.mp3",
+      "cover": "assets/covers/track-10.jpg",
+      "downloadName": "사운드랩-10-뭐-어때.mp3",
+      "highlight": {
+        "start": 140,
+        "end": 160,
+        "note": "마지막 킬링 후렴 — '뭐 어때 뭐 어때'가 가장 크게 터지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 뭐 어때 (AI 오리지널)",
+      "lyrics": [
+        {
+          "label": "Intro",
+          "lines": [
+            "뭐 어때 뭐 어때 (허밍)"
+          ]
+        },
+        {
+          "label": "Verse",
+          "lines": [
+            "또 하루가 지나가",
+            "계획표는 반쯤 비어 있고",
+            "지갑은 조금 가벼운데",
+            "마음은 자꾸 무거워져"
+          ]
+        },
+        {
+          "label": "Pre-Chorus",
+          "lines": [
+            "남들 사진만 넘겨 보다가",
+            "멈춘 화면 속 내 얼굴"
+          ]
+        },
+        {
+          "label": "Chorus",
+          "lines": [
+            "뭐 어때 뭐 어때",
+            "오늘도 잘 살았어",
+            "뭐 어때 뭐 어때",
+            "내일은 내일이 알아서 해",
+            "한숨은 여기까지만",
+            "웃어 보자 지금은"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "아침에 걸려온 전화는",
+            "또 숫자 이야기였고",
+            "커피는 다 식어 갔지만",
+            "하루는 아직 남았어"
+          ]
+        },
+        {
+          "label": "Bridge",
+          "lines": [
+            "다들 빠르게 가는데",
+            "나만 느린 것 같아도",
+            "내 속도로 걸어가",
+            "그게 나니까"
+          ]
+        },
+        {
+          "label": "Final Chorus",
+          "lines": [
+            "뭐 어때 뭐 어때",
+            "라라라 뭐 어때",
+            "오늘도 잘 살았어",
+            "라라라 뭐 어때",
+            "뭐 어때 뭐 어때 (허밍, 페이드아웃)"
+          ]
+        }
+      ],
+      "lyricsNote": "킬링 후렴 '뭐 어때 뭐 어때'가 인트로에 한 번 미리 나오고, 1절 뒤·2절 뒤·브릿지 뒤·마지막까지 모두 네 번 반복됩니다.",
+      "seconds": 180.06,
+      "duration": "3:00",
+      "bytes": 4329258,
+      "kbps": 192
+    },
+    {
+      "no": 11,
+      "id": "track-11",
+      "title": "점프 점프",
+      "titleEn": "Jump Jump",
+      "genre": "업비트 댄스팝",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "신남 · 경쾌 · 에너지",
+      "use": "제품 소개·정보 쇼츠 BGM · 빠른 컷",
+      "tags": [
+        "킬링 훅 BGM",
+        "쇼츠 업비트"
+      ],
+      "file": "tracks/track-11.mp3",
+      "cover": "assets/covers/track-11.jpg",
+      "downloadName": "사운드랩-11-점프-점프.mp3",
+      "highlight": {
+        "start": 112,
+        "end": 132,
+        "note": "마지막 훅 드롭 — 같은 8마디 훅이 다시 돌아오는 20초"
+      },
+      "credit": "Music: 사운드랩 – 점프 점프 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 같은 8마디 훅 멜로디가 네 번 반복되어, 쇼츠 어느 구간을 잘라 써도 훅이 들립니다.",
+      "seconds": 166.64,
+      "duration": "2:47",
+      "bytes": 4007011,
+      "kbps": 192
+    },
+    {
+      "no": 12,
+      "id": "track-12",
+      "title": "한 줄의 위로",
+      "titleEn": "A Line of Comfort",
+      "genre": "로파이 어쿠스틱 팝",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "포근함 · 여운 · 위로",
+      "use": "책·명언 릴스 · 스토리텔링 쇼츠 BGM",
+      "tags": [
+        "명언 릴스 BGM",
+        "감성 로파이"
+      ],
+      "file": "tracks/track-12.mp3",
+      "cover": "assets/covers/track-12.jpg",
+      "downloadName": "사운드랩-12-한-줄의-위로.mp3",
+      "highlight": {
+        "start": 142,
+        "end": 162,
+        "note": "마지막 고조 훅 — 스트링까지 더해지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 한 줄의 위로 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 메인 훅이 세 번 반복되며 고조되고, 중역이 비어 있어 명언 자막·나레이션을 가리지 않습니다.",
+      "seconds": 178.44,
+      "duration": "2:58",
+      "bytes": 4290387,
+      "kbps": 192
     }
   ]
 }
