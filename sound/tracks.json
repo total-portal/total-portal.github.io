@@ -3,9 +3,9 @@
   "owner": "MOA LAB",
   "updated": "2026-12-15",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 12,
-  "totalSeconds": 1608.2,
-  "totalLabel": "26분 48초",
+  "count": 15,
+  "totalSeconds": 1990.16,
+  "totalLabel": "33분 10초",
   "tracks": [
     {
       "no": 1,
@@ -61,7 +61,24 @@
           ]
         }
       ],
-      "lyricsNote": "후렴은 두 번 반복됩니다."
+      "lyricsNote": "후렴은 두 번 반복됩니다.",
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 116,
+          "end": 136,
+          "note": "후반부 클라이맥스 — 감정이 가장 올라오는 24초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 36,
+          "end": 56
+        }
+      ],
+      "hookRepeat": 2,
+      "hookLabel": "후렴"
     },
     {
       "no": 2,
@@ -115,7 +132,29 @@
           ]
         }
       ],
-      "lyricsNote": "후렴은 두 번 반복됩니다."
+      "lyricsNote": "후렴은 두 번 반복됩니다.",
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 56,
+          "end": 76,
+          "note": "첫 후렴 — 가장 따뜻하게 올라오는 22초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 14,
+          "end": 34
+        },
+        {
+          "label": "후렴 2",
+          "start": 85,
+          "end": 105
+        }
+      ],
+      "hookRepeat": 2,
+      "hookLabel": "후렴"
     },
     {
       "no": 3,
@@ -144,7 +183,34 @@
       },
       "credit": "Music: 사운드랩 – 시티 산책 (AI 오리지널)",
       "lyrics": null,
-      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 말소리·효과음과 겹쳐도 깔끔합니다."
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 말소리·효과음과 겹쳐도 깔끔합니다.",
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 78,
+          "end": 98,
+          "note": "후반 그루브 — 리듬이 가장 산뜻한 22초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 5,
+          "end": 25
+        },
+        {
+          "label": "훅 2",
+          "start": 38,
+          "end": 58
+        },
+        {
+          "label": "훅 3",
+          "start": 71,
+          "end": 91
+        }
+      ],
+      "hookRepeat": 3,
+      "hookLabel": "훅"
     },
     {
       "no": 4,
@@ -200,7 +266,24 @@
           ]
         }
       ],
-      "lyricsNote": "후렴은 두 번 반복됩니다."
+      "lyricsNote": "후렴은 두 번 반복됩니다.",
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 74,
+          "end": 94,
+          "note": "마지막 후렴 — 가장 따뜻하게 올라오는 20초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 38,
+          "end": 58
+        }
+      ],
+      "hookRepeat": 2,
+      "hookLabel": "후렴"
     },
     {
       "no": 5,
@@ -252,7 +335,24 @@
           ]
         }
       ],
-      "lyricsNote": "후렴은 두 번 반복됩니다."
+      "lyricsNote": "후렴은 두 번 반복됩니다.",
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 92,
+          "end": 112,
+          "note": "마지막 후렴 — 리듬이 가장 탄력 있는 20초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 45,
+          "end": 65
+        }
+      ],
+      "hookRepeat": 2,
+      "hookLabel": "후렴"
     },
     {
       "no": 6,
@@ -281,7 +381,29 @@
       },
       "credit": "Music: 사운드랩 – 머니 그루브 (AI 오리지널)",
       "lyrics": null,
-      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 빠른 정보 자막과 겹쳐도 시끄럽지 않습니다."
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 빠른 정보 자막과 겹쳐도 시끄럽지 않습니다.",
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 45,
+          "end": 65,
+          "note": "메인 그루브 — 자막·숫자 올리기 좋은 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 10,
+          "end": 30
+        },
+        {
+          "label": "훅 2",
+          "start": 75,
+          "end": 95
+        }
+      ],
+      "hookRepeat": 1,
+      "hookLabel": "훅"
     },
     {
       "no": 7,
@@ -310,7 +432,24 @@
       },
       "credit": "Music: 사운드랩 – 새벽 피아노 (AI 오리지널)",
       "lyrics": null,
-      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 나레이션·자막 감정선과 잘 맞습니다."
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 나레이션·자막 감정선과 잘 맞습니다.",
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 77,
+          "end": 97,
+          "note": "후반 피아노 — 이야기가 가장 깊어지는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 15,
+          "end": 35
+        }
+      ],
+      "hookRepeat": 3,
+      "hookLabel": "훅"
     },
     {
       "no": 8,
@@ -374,7 +513,29 @@
           ]
         }
       ],
-      "lyricsNote": "후렴은 세 번 반복되고, 마지막에 '우리 영원히' 애드리브가 붙습니다."
+      "lyricsNote": "후렴은 세 번 반복되고, 마지막에 '우리 영원히' 애드리브가 붙습니다.",
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 104,
+          "end": 124,
+          "note": "마지막 후렴 — 가장 따뜻하게 터지는 20초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 28,
+          "end": 48
+        },
+        {
+          "label": "후렴 2",
+          "start": 58,
+          "end": 78
+        }
+      ],
+      "hookRepeat": 2,
+      "hookLabel": "후렴"
     },
     {
       "no": 9,
@@ -403,7 +564,29 @@
       },
       "credit": "Music: 사운드랩 – 산타의 산책 (AI 오리지널)",
       "lyrics": null,
-      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 종소리·슬레이벨이 앞에서 반짝이니 자막·나레이션 위에 그대로 깔아도 시끄럽지 않습니다."
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 종소리·슬레이벨이 앞에서 반짝이니 자막·나레이션 위에 그대로 깔아도 시끄럽지 않습니다.",
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 86,
+          "end": 106,
+          "note": "후반 그루브 — 에너지가 가장 올라가는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 22,
+          "end": 42
+        },
+        {
+          "label": "훅 2",
+          "start": 54,
+          "end": 74
+        }
+      ],
+      "hookRepeat": 3,
+      "hookLabel": "훅"
     },
     {
       "no": 10,
@@ -494,7 +677,29 @@
       "seconds": 180.06,
       "duration": "3:00",
       "bytes": 4329258,
-      "kbps": 192
+      "kbps": 192,
+      "kind": "vocal",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 137,
+          "end": 157,
+          "note": "마지막 킬링 후렴 — '뭐 어때 뭐 어때'가 가장 크게 터지는 20초",
+          "rec": true
+        },
+        {
+          "label": "후렴 1",
+          "start": 45,
+          "end": 65
+        },
+        {
+          "label": "후렴 2",
+          "start": 99,
+          "end": 119
+        }
+      ],
+      "hookRepeat": 3,
+      "hookLabel": "후렴"
     },
     {
       "no": 11,
@@ -523,7 +728,39 @@
       "seconds": 166.64,
       "duration": "2:47",
       "bytes": 4007011,
-      "kbps": 192
+      "kbps": 192,
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 112,
+          "end": 132,
+          "note": "마지막 훅 드롭 — 같은 8마디 훅이 다시 돌아오는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 12,
+          "end": 32
+        },
+        {
+          "label": "훅 2",
+          "start": 73,
+          "end": 93
+        },
+        {
+          "label": "훅 3",
+          "start": 100,
+          "end": 120
+        },
+        {
+          "label": "훅 4",
+          "start": 134,
+          "end": 154
+        }
+      ],
+      "hookRepeat": 19,
+      "hookLabel": "훅"
     },
     {
       "no": 12,
@@ -552,7 +789,192 @@
       "seconds": 178.44,
       "duration": "2:58",
       "bytes": 4290387,
-      "kbps": 192
+      "kbps": 192,
+      "kind": "bgm",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 141,
+          "end": 161,
+          "note": "마지막 고조 훅 — 스트링까지 더해지는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 12,
+          "end": 32
+        },
+        {
+          "label": "훅 2",
+          "start": 71,
+          "end": 91
+        },
+        {
+          "label": "훅 3",
+          "start": 106,
+          "end": 126
+        }
+      ],
+      "hookRepeat": 8,
+      "hookLabel": "훅"
+    },
+    {
+      "no": 13,
+      "id": "track-13",
+      "title": "긴급 속보",
+      "titleEn": "Breaking Now",
+      "genre": "시네마틱 뉴스 비트",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "긴장 · 속도 · 집중",
+      "use": "속보·경제 뉴스 쇼츠 BGM",
+      "tags": [
+        "속보·뉴스 BGM",
+        "긴장감 훅"
+      ],
+      "kind": "bgm",
+      "seconds": 130.04,
+      "duration": "2:10",
+      "file": "tracks/track-13.mp3",
+      "cover": "assets/covers/track-13.jpg",
+      "bytes": 3128670,
+      "kbps": 192,
+      "downloadName": "사운드랩-13-긴급-속보.mp3",
+      "highlight": {
+        "start": 68,
+        "end": 88,
+        "note": "마지막 훅 — 긴장이 가장 몰아치는 20초"
+      },
+      "credit": "Music: 사운드랩 – 긴급 속보 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 같은 4마디 훅이 반복되는 루프형이라, 속보 자막이 바뀌는 지점마다 같은 훅으로 맞춰 쓸 수 있습니다.",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 68,
+          "end": 88,
+          "note": "마지막 훅 — 긴장이 가장 몰아치는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 9,
+          "end": 29
+        },
+        {
+          "label": "훅 2",
+          "start": 38,
+          "end": 58
+        }
+      ],
+      "hookRepeat": 8,
+      "hookLabel": "훅"
+    },
+    {
+      "no": 14,
+      "id": "track-14",
+      "title": "오늘의 꿀팁",
+      "titleEn": "Daily Tips",
+      "genre": "밝은 마림바 팝",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "발랄함 · 산뜻함 · 리듬",
+      "use": "생활꿀팁·정보 쇼츠 BGM",
+      "tags": [
+        "꿀팁 쇼츠 BGM",
+        "밝은 훅"
+      ],
+      "kind": "bgm",
+      "seconds": 113.97,
+      "duration": "1:54",
+      "file": "tracks/track-14.mp3",
+      "cover": "assets/covers/track-14.jpg",
+      "bytes": 2743102,
+      "kbps": 192,
+      "downloadName": "사운드랩-14-오늘의-꿀팁.mp3",
+      "highlight": {
+        "start": 88,
+        "end": 108,
+        "note": "마지막 훅 — 가장 밝게 터지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 오늘의 꿀팁 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 4마디 훅이 곡 내내 반복되는 밝은 루프형으로, 꿀팁·정보 자막 위에 그대로 깔기 좋습니다.",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 88,
+          "end": 108,
+          "note": "마지막 훅 — 가장 밝게 터지는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 25,
+          "end": 45
+        },
+        {
+          "label": "훅 2",
+          "start": 60,
+          "end": 80
+        }
+      ],
+      "hookRepeat": 10,
+      "hookLabel": "훅"
+    },
+    {
+      "no": 15,
+      "id": "track-15",
+      "title": "조용한 이야기",
+      "titleEn": "Quiet Story",
+      "genre": "따뜻한 로파이 피아노",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "포근함 · 여운 · 차분함",
+      "use": "책·명언·감동 스토리 쇼츠 BGM",
+      "tags": [
+        "감성 스토리 BGM",
+        "따뜻한 로파이"
+      ],
+      "kind": "bgm",
+      "seconds": 137.95,
+      "duration": "2:18",
+      "file": "tracks/track-15.mp3",
+      "cover": "assets/covers/track-15.jpg",
+      "bytes": 3318632,
+      "kbps": 192,
+      "downloadName": "사운드랩-15-조용한-이야기.mp3",
+      "highlight": {
+        "start": 94,
+        "end": 114,
+        "note": "마지막 반복 — 스트링이 더해져 고조되는 20초"
+      },
+      "credit": "Music: 사운드랩 – 조용한 이야기 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 같은 8마디 피아노 테마가 세 번 이상 반복되고 마지막에 스트링이 더해집니다. 나레이션·명언 자막을 가리지 않습니다.",
+      "highlights": [
+        {
+          "label": "추천",
+          "start": 94,
+          "end": 114,
+          "note": "마지막 반복 — 스트링이 더해져 고조되는 20초",
+          "rec": true
+        },
+        {
+          "label": "훅 1",
+          "start": 3,
+          "end": 23
+        },
+        {
+          "label": "훅 2",
+          "start": 42,
+          "end": 62
+        },
+        {
+          "label": "훅 3",
+          "start": 68,
+          "end": 88
+        }
+      ],
+      "hookRepeat": 8,
+      "hookLabel": "훅"
     }
   ]
 }
