@@ -3,9 +3,9 @@
   "owner": "MOA LAB",
   "updated": "2026-12-15",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 15,
-  "totalSeconds": 1990.16,
-  "totalLabel": "33분 10초",
+  "count": 17,
+  "totalSeconds": 2253.5,
+  "totalLabel": "37분 34초",
   "tracks": [
     {
       "no": 1,
@@ -965,6 +965,108 @@
       ],
       "hookRepeat": 8,
       "hookLabel": "킬링파트"
+    },
+    {
+      "no": 16,
+      "id": "track-16",
+      "title": "바람이 머무는 언덕",
+      "titleEn": "The Hill Where the Wind Rests",
+      "genre": "피아노·현악 오케스트라 왈츠",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "따뜻함 · 그리움 · 서정",
+      "use": "감성 스토리·브이로그 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "따뜻한 피아노 왈츠"
+      ],
+      "kind": "bgm",
+      "seconds": 131.84,
+      "duration": "2:12",
+      "file": "tracks/track-16.mp3",
+      "cover": "assets/covers/track-16.jpg",
+      "bytes": 3171929,
+      "kbps": 192,
+      "downloadName": "사운드랩-16-바람이-머무는-언덕.mp3",
+      "highlight": {
+        "start": 82,
+        "end": 102,
+        "note": "마지막 테마 — 같은 멜로디가 스트링과 함께 가장 따뜻하게 돌아오는 20초"
+      },
+      "credit": "Music: 사운드랩 – 바람이 머무는 언덕 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 피아노 시그니처 멜로디로 시작해 같은 8마디 테마가 네 번 반복되고, 그 위에 스트링이 계속 깔립니다. 여행·산책·감성 스토리 영상에 그대로 얹기 좋습니다.",
+      "hookRepeat": 3,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 9,
+          "end": 29,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 34,
+          "end": 54,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 82,
+          "end": 102,
+          "label": "킬링파트 3",
+          "rec": true,
+          "note": "마지막 테마 — 같은 멜로디가 스트링과 함께 다시 도는 20초"
+        }
+      ]
+    },
+    {
+      "no": 17,
+      "id": "track-17",
+      "title": "오후 네 시의 산책",
+      "titleEn": "A Walk at Four",
+      "genre": "목관 모험 왈츠",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "발랄함 · 설렘 · 산책",
+      "use": "일상·여행·브이로그 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "발랄한 왈츠"
+      ],
+      "kind": "bgm",
+      "seconds": 131.5,
+      "duration": "2:12",
+      "file": "tracks/track-17.mp3",
+      "cover": "assets/covers/track-17.jpg",
+      "bytes": 3163778,
+      "kbps": 192,
+      "downloadName": "사운드랩-17-오후-네-시의-산책.mp3",
+      "highlight": {
+        "start": 100,
+        "end": 120,
+        "note": "마지막 테마 — 목관이 가장 신나게 도는 20초"
+      },
+      "credit": "Music: 사운드랩 – 오후 네 시의 산책 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 오보에 시그니처 멜로디로 시작해 같은 8마디 테마가 네 번 반복되는 발랄한 왈츠입니다. 일상·여행 브이로그와 밝은 정보 쇼츠 BGM에 어울립니다.",
+      "hookRepeat": 3,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 22,
+          "end": 42,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 50,
+          "end": 70,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 100,
+          "end": 120,
+          "label": "킬링파트 3",
+          "rec": true,
+          "note": "마지막 테마 — 같은 목관 멜로디가 한 번 더 도는 20초"
+        }
+      ]
     }
   ]
 }
