@@ -67,18 +67,18 @@
         {
           "start": 36,
           "end": 56,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 116,
           "end": 136,
-          "label": "후렴 2",
+          "label": "킬링파트 2",
           "rec": true,
           "note": "후반부 클라이맥스 — 감정이 가장 올라오는 24초"
         }
       ],
       "hookRepeat": 2,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 2,
@@ -138,23 +138,23 @@
         {
           "start": 14,
           "end": 34,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 56,
           "end": 76,
-          "label": "후렴 2",
+          "label": "킬링파트 2",
           "rec": true,
-          "note": "첫 후렴 — 가장 따뜻하게 올라오는 22초"
+          "note": "첫 킬링파트 — 가장 따뜻하게 올라오는 22초"
         },
         {
           "start": 85,
           "end": 105,
-          "label": "후렴 3"
+          "label": "킬링파트 3"
         }
       ],
       "hookRepeat": 2,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 3,
@@ -189,23 +189,23 @@
         {
           "start": 5,
           "end": 25,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 38,
           "end": 58,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 78,
           "end": 98,
-          "label": "훅 3",
+          "label": "킬링파트 3",
           "rec": true,
           "note": "후반 그루브 — 리듬이 가장 산뜻한 22초"
         }
       ],
       "hookRepeat": 3,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 4,
@@ -267,18 +267,18 @@
         {
           "start": 38,
           "end": 58,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 76,
           "end": 96,
-          "label": "후렴 2",
+          "label": "킬링파트 2",
           "rec": true,
-          "note": "마지막 후렴 — 가장 따뜻하게 올라오는 20초"
+          "note": "마지막 킬링파트 — 가장 따뜻하게 올라오는 20초"
         }
       ],
       "hookRepeat": 2,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 5,
@@ -336,18 +336,18 @@
         {
           "start": 45,
           "end": 65,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 90,
           "end": 110,
-          "label": "후렴 2",
+          "label": "킬링파트 2",
           "rec": true,
-          "note": "마지막 후렴 — 리듬이 가장 탄력 있는 20초"
+          "note": "마지막 킬링파트 — 리듬이 가장 탄력 있는 20초"
         }
       ],
       "hookRepeat": 2,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 6,
@@ -382,18 +382,18 @@
         {
           "start": 48,
           "end": 68,
-          "label": "훅 1",
+          "label": "킬링파트 1",
           "rec": true,
           "note": "메인 그루브 — 자막·숫자 올리기 좋은 20초"
         },
         {
           "start": 75,
           "end": 95,
-          "label": "구간 1"
+          "label": "킬링파트 2"
         }
       ],
       "hookRepeat": 1,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 7,
@@ -428,18 +428,18 @@
         {
           "start": 15,
           "end": 35,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 78,
           "end": 98,
-          "label": "훅 2",
+          "label": "킬링파트 2",
           "rec": true,
           "note": "후반 피아노 — 이야기가 가장 깊어지는 20초"
         }
       ],
       "hookRepeat": 3,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 8,
@@ -509,23 +509,23 @@
         {
           "start": 28,
           "end": 48,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 58,
           "end": 78,
-          "label": "후렴 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 104,
           "end": 124,
-          "label": "후렴 3",
+          "label": "킬링파트 3",
           "rec": true,
-          "note": "마지막 후렴 — 가장 따뜻하게 터지는 20초"
+          "note": "마지막 킬링파트 — 가장 따뜻하게 터지는 20초"
         }
       ],
       "hookRepeat": 2,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 9,
@@ -560,23 +560,23 @@
         {
           "start": 22,
           "end": 42,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 54,
           "end": 74,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 84,
           "end": 104,
-          "label": "훅 3",
+          "label": "킬링파트 3",
           "rec": true,
           "note": "후반 그루브 — 에너지가 가장 올라가는 20초"
         }
       ],
       "hookRepeat": 3,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 10,
@@ -588,7 +588,7 @@
       "mood": "밝음 · 위트 · 다독임",
       "use": "일상·위로 쇼츠 · 밴드 감성 브이로그",
       "tags": [
-        "킬링 후렴 보컬",
+        "킬링파트 보컬",
         "밴드팝"
       ],
       "file": "tracks/track-10.mp3",
@@ -663,7 +663,7 @@
           ]
         }
       ],
-      "lyricsNote": "킬링 후렴 '뭐 어때 뭐 어때'가 인트로에 한 번 미리 나오고, 1절 뒤·2절 뒤·브릿지 뒤·마지막까지 모두 네 번 반복됩니다.",
+      "lyricsNote": "킬링파트 '뭐 어때 뭐 어때'가 인트로에 한 번 미리 나오고, 1절 뒤·2절 뒤·브릿지 뒤·마지막까지 모두 네 번 반복됩니다.",
       "seconds": 180.06,
       "duration": "3:00",
       "bytes": 4329258,
@@ -673,23 +673,23 @@
         {
           "start": 45,
           "end": 65,
-          "label": "후렴 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 99,
           "end": 119,
-          "label": "후렴 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 140,
           "end": 160,
-          "label": "후렴 3",
+          "label": "킬링파트 3",
           "rec": true,
-          "note": "마지막 킬링 후렴 — '뭐 어때 뭐 어때'가 가장 크게 터지는 20초"
+          "note": "마지막 킬링파트 — '뭐 어때 뭐 어때'가 가장 크게 터지는 20초"
         }
       ],
       "hookRepeat": 3,
-      "hookLabel": "후렴"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 11,
@@ -701,7 +701,7 @@
       "mood": "신남 · 경쾌 · 에너지",
       "use": "제품 소개·정보 쇼츠 BGM · 빠른 컷",
       "tags": [
-        "킬링 훅 BGM",
+        "킬링파트 BGM",
         "쇼츠 업비트"
       ],
       "file": "tracks/track-11.mp3",
@@ -724,33 +724,33 @@
         {
           "start": 12,
           "end": 32,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 73,
           "end": 93,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 100,
           "end": 120,
-          "label": "훅 3"
+          "label": "킬링파트 3"
         },
         {
           "start": 112,
           "end": 132,
-          "label": "훅 4",
+          "label": "킬링파트 4",
           "rec": true,
-          "note": "마지막 훅 드롭 — 같은 8마디 훅이 다시 돌아오는 20초"
+          "note": "마지막 킬링파트 — 같은 8마디 멜로디가 다시 돌아오는 20초"
         },
         {
           "start": 134,
           "end": 154,
-          "label": "훅 5"
+          "label": "킬링파트 5"
         }
       ],
       "hookRepeat": 19,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 12,
@@ -783,30 +783,30 @@
       "kind": "bgm",
       "highlights": [
         {
-          "start": 12,
-          "end": 32,
-          "label": "훅 1"
+          "start": 18,
+          "end": 38,
+          "label": "킬링파트 1"
         },
         {
           "start": 71,
           "end": 91,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
-          "start": 106,
-          "end": 126,
-          "label": "훅 3"
+          "start": 117,
+          "end": 137,
+          "label": "킬링파트 3"
         },
         {
           "start": 142,
           "end": 162,
-          "label": "훅 4",
+          "label": "킬링파트 4",
           "rec": true,
-          "note": "마지막 고조 훅 — 스트링까지 더해지는 20초"
+          "note": "마지막 킬링파트 — 스트링까지 더해지는 20초"
         }
       ],
       "hookRepeat": 8,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 13,
@@ -841,23 +841,23 @@
         {
           "start": 9,
           "end": 29,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 38,
           "end": 58,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 68,
           "end": 88,
-          "label": "훅 3",
+          "label": "킬링파트 3",
           "rec": true,
-          "note": "마지막 훅 — 긴장이 가장 몰아치는 20초"
+          "note": "마지막 킬링파트 — 긴장이 가장 몰아치는 20초"
         }
       ],
       "hookRepeat": 8,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 14,
@@ -892,23 +892,23 @@
         {
           "start": 25,
           "end": 45,
-          "label": "훅 1"
+          "label": "킬링파트 1"
         },
         {
           "start": 60,
           "end": 80,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 88,
           "end": 108,
-          "label": "훅 3",
+          "label": "킬링파트 3",
           "rec": true,
-          "note": "마지막 훅 — 가장 밝게 터지는 20초"
+          "note": "마지막 킬링파트 — 가장 밝게 터지는 20초"
         }
       ],
       "hookRepeat": 10,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     },
     {
       "no": 15,
@@ -941,30 +941,30 @@
       "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 같은 8마디 피아노 테마가 세 번 이상 반복되고 마지막에 스트링이 더해집니다. 나레이션·명언 자막을 가리지 않습니다.",
       "highlights": [
         {
-          "start": 3,
-          "end": 23,
-          "label": "훅 1"
+          "start": 15,
+          "end": 35,
+          "label": "킬링파트 1"
         },
         {
           "start": 42,
           "end": 62,
-          "label": "훅 2"
+          "label": "킬링파트 2"
         },
         {
           "start": 68,
           "end": 88,
-          "label": "훅 3"
+          "label": "킬링파트 3"
         },
         {
           "start": 94,
           "end": 114,
-          "label": "훅 4",
+          "label": "킬링파트 4",
           "rec": true,
           "note": "마지막 반복 — 스트링이 더해져 고조되는 20초"
         }
       ],
       "hookRepeat": 8,
-      "hookLabel": "훅"
+      "hookLabel": "킬링파트"
     }
   ]
 }
