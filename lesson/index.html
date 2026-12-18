@@ -3,71 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>레슨캘린더 — 모임 공용 레슨 시간표</title>
-<meta name="description" content="모임원이 함께 보고 고치는 시간대별 레슨 달력. 누가 언제 고쳤는지 이름과 시각이 그대로 남고, 실수는 이력에서 되돌립니다. 카톡 내용을 붙여넣으면 시간 변경만 추려서 반영합니다.">
+<title>클럽 레슨 일정 — 월간 레슨 시간표</title>
+<meta name="description" content="월 4회(주 1회 / 30분) 클럽 레슨 일정표. 한 달 치를 한눈에 보고, 이름·회차·시간을 고치고 맞교환하며, 누가 언제 고쳤는지 이력으로 남깁니다.">
 <meta name="theme-color" content="#123028">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="모아랩 MOA LAB">
-<meta property="og:title" content="레슨캘린더 — 모임 공용 레슨 시간표">
-<meta property="og:description" content="시간대별 레슨 달력, 수정자 이름과 변경 이력, 되돌리기, 카톡 자동 정리.">
+<meta property="og:title" content="클럽 레슨 일정 — 월간 레슨 시간표">
+<meta property="og:description" content="월간 클럽 레슨 표, 시간 맞교환, 수정자·이력·되돌리기, 한 달 치 일괄 입력.">
 <meta property="og:url" content="https://total-portal.github.io/lesson/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://total-portal.github.io/lesson/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123028'/%3E%3Crect x='6' y='9' width='20' height='3' rx='1.5' fill='%23d9bb7d'/%3E%3Crect x='6' y='20' width='20' height='3' rx='1.5' fill='%23f6f1e5'/%3E%3Crect x='9' y='13.5' width='4' height='4' rx='1' fill='%23f6f1e5'/%3E%3Crect x='19' y='13.5' width='4' height='4' rx='1' fill='%23d9bb7d'/%3E%3C/svg%3E">
-<script>try{if(sessionStorage.getItem("lc.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
-<link rel="stylesheet" href="assets/style.css?v=20261218a">
+<link rel="stylesheet" href="assets/style.css?v=20261218c">
 </head>
 <body>
 
-<!-- 입장 게이트 -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-card">
-    <p class="gate-cap">LESSON CAL · MOA LAB</p>
-    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
-    <p class="gate-sub">모임원에게 공유받은 입장 비밀번호를 넣어 주세요.</p>
-    <form class="gate-form" id="gateForm" autocomplete="off">
-      <input type="password" id="gatePw" placeholder="입장 비밀번호" aria-label="입장 비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="btn btn-gold" type="submit" id="gateGo">입장하기</button>
-    </form>
-    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
-    <p class="gate-foot">MADE BY JDG</p>
-  </div>
-</div>
-
-<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
-  <p>선택받은 용사님<br><b>환영합니다</b></p>
-</div>
-
-<!-- 로그인 / 회원가입 -->
+<!-- 로그인 / 간단 가입 (이름 + 비밀번호 4자리) -->
 <div class="auth-wrap" id="authScreen" hidden>
   <div class="auth-card">
-    <p class="auth-cap">LESSON CAL</p>
-    <h2 id="authTitle">모임원 로그인</h2>
-    <p class="auth-sub" id="authSub">이름이 그대로 수정자로 남습니다. 10초면 됩니다.</p>
+    <p class="auth-cap">CLUB LESSON</p>
+    <h2 id="authTitle">이름·비밀번호·가입코드로 시작하기</h2>
+    <p class="auth-sub" id="authSub">처음이면 관리자에게 받은 1회용 가입코드로 가입됩니다. 이 이름이 달력의 수정자로 남습니다.</p>
 
-    <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
-      <button type="button" class="auth-tab is-on" data-auth="login" role="tab" aria-selected="true">로그인</button>
-      <button type="button" class="auth-tab" data-auth="signup" role="tab" aria-selected="false">회원가입</button>
-    </div>
-
-    <form id="authForm" autocomplete="on">
+    <form id="authForm" autocomplete="off">
       <label class="fld">
-        <span>아이디 또는 이메일</span>
-        <input type="text" id="auId" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: cheolsu 또는 cheolsu@mail.com">
-      </label>
-      <label class="fld" id="auNameFld" hidden>
-        <span>표시 이름 <em>(달력에 이 이름이 뜹니다)</em></span>
-        <input type="text" id="auName" name="nickname" autocomplete="nickname" maxlength="12" placeholder="예: 김철수">
+        <span>이름</span>
+        <input type="text" id="auName" name="nickname" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 오유선">
       </label>
       <label class="fld">
-        <span>비밀번호</span>
-        <input type="password" id="auPw" name="password" autocomplete="current-password" placeholder="6자 이상">
+        <span>비밀번호 <em>(4자리 이상)</em></span>
+        <input type="password" id="auPw" name="password" autocomplete="off" placeholder="예: 1234">
+      </label>
+      <label class="fld">
+        <span>가입코드 <em>(처음 가입할 때만 · 관리자에게 받은 1회용 코드)</em></span>
+        <input type="text" id="auCode" name="invite" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AB3K7Q">
       </label>
       <p class="auth-err" id="authErr" role="alert" hidden></p>
-      <button class="btn btn-gold btn-wide" type="submit" id="authGo">로그인</button>
+      <div class="auth-confirm" id="authConfirm" hidden>
+        <p id="authConfirmMsg"></p>
+        <button type="button" class="btn btn-gold btn-wide" id="authSignupGo">이 이름으로 가입하기</button>
+      </div>
+      <button class="btn btn-gold btn-wide" type="submit" id="authGo">시작하기</button>
     </form>
 
+    <p class="auth-hint" id="authHint">처음 가입할 때는 이름·비밀번호와 함께 관리자에게 받은 <b>1회용 가입코드</b>가 필요합니다. 이미 가입한 이름이면 비밀번호만으로 로그인됩니다.</p>
     <button type="button" class="linkish" id="authLook">로그인 없이 구경하기 (읽기 전용)</button>
     <p class="auth-foot">MADE BY JDG</p>
   </div>
@@ -76,11 +56,11 @@
 <!-- 본문 -->
 <div class="app" id="app" hidden>
   <header class="top">
-    <a class="brand" href="./" aria-label="레슨캘린더">
+    <a class="brand" href="./" aria-label="클럽 레슨 일정">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="currentColor"/><rect x="6" y="9" width="20" height="3" rx="1.5" fill="#d9bb7d"/><rect x="6" y="20" width="20" height="3" rx="1.5" fill="#f6f1e5"/><rect x="9" y="13.5" width="4" height="4" rx="1" fill="#f6f1e5"/><rect x="19" y="13.5" width="4" height="4" rx="1" fill="#d9bb7d"/></svg>
       </span>
-      <span class="brand-text"><strong>레슨캘린더</strong><em>LESSON CAL</em></span>
+      <span class="brand-text"><strong>클럽 레슨 일정</strong><em>LESSON CAL</em></span>
     </a>
     <div class="who" id="who">
       <span class="who-name" id="whoName">읽기 전용</span>
@@ -91,6 +71,7 @@
   <nav class="tabs" id="tabs" role="tablist" aria-label="화면 전환">
     <button type="button" class="tab is-on" data-tab="cal" role="tab" aria-selected="true">일정</button>
     <button type="button" class="tab" data-tab="history" role="tab" aria-selected="false">변경 이력</button>
+    <button type="button" class="tab" data-tab="bulk" role="tab" aria-selected="false">일괄 입력</button>
     <button type="button" class="tab" data-tab="kakao" role="tab" aria-selected="false">카톡 정리</button>
     <button type="button" class="tab" data-tab="members" role="tab" aria-selected="false">모임원</button>
     <button type="button" class="tab" data-tab="setup" role="tab" aria-selected="false">설정</button>
@@ -103,30 +84,29 @@
         <button type="button" class="mbtn" id="prevMonth" aria-label="이전 달">‹</button>
         <div class="mlabel"><b id="monthLabel">2026년 12월</b><span id="monthSub"></span></div>
         <button type="button" class="mbtn" id="nextMonth" aria-label="다음 달">›</button>
+        <button type="button" class="chip todaychip" id="todayBtn">오늘</button>
       </div>
-      <div class="cal-tools">
-        <button type="button" class="chip" id="todayBtn">오늘</button>
-        <div class="seg" role="group" aria-label="시간 단위">
-          <button type="button" class="seg-btn is-on" data-step="60">1시간</button>
-          <button type="button" class="seg-btn" data-step="30">30분</button>
-        </div>
-        <span class="cal-legend"><i class="dot"></i>숫자는 그날 레슨 수</span>
-      </div>
-      <div class="cal" id="calGrid" aria-label="월간 달력"></div>
 
-      <div class="dayhead">
-        <h2 id="dayTitle">—</h2>
-        <span class="daycount" id="dayCount"></span>
+      <div class="cal-card">
+        <div class="cal-head">
+          <h1 id="calTitle">12월 클럽 레슨 일정</h1>
+          <p id="calSub">월 4회 (주 1회 / 30분)</p>
+        </div>
+        <div class="mcal-scroll">
+          <div class="mcal" id="calGrid" aria-label="월간 클럽 레슨 표"></div>
+        </div>
+        <p class="cal-foot">
+          <span>날짜 칸을 누르면 그 날 일정을 크게 보고, 이름을 누르면 바로 수정합니다.</span>
+          <span class="cal-key"><i class="ml-ed">✎</i> 수정된 항목</span>
+        </p>
       </div>
-      <div class="timeline" id="timeline"></div>
-      <p class="daynote" id="dayNote" hidden></p>
     </section>
 
     <!-- 이력 -->
     <section class="panel" data-panel="history">
       <div class="phead">
         <h2>변경 이력</h2>
-        <p>누가 언제 무엇을 바꿨는지 전부 남습니다. 잘못 바뀌었으면 <b>되돌리기</b>로 그 전 상태로 돌립니다.</p>
+        <p>누가 언제 무엇을 바꿨는지 전부 남습니다. 잘못 바뀌었으면 <b>이 상태로 되돌리기</b>로 그 전 상태로 돌립니다.</p>
       </div>
       <div class="hist-tools">
         <button type="button" class="chip is-on" data-hfilter="all">전체</button>
@@ -139,13 +119,44 @@
       <p class="empty" id="histEmpty" hidden>아직 기록이 없습니다.</p>
     </section>
 
+    <!-- 일괄 입력 -->
+    <section class="panel" data-panel="bulk">
+      <div class="phead">
+        <h2>일괄 입력</h2>
+        <p>달력 표 글을 그대로 붙여넣으면 <b>날짜·순번·시간·이름·회차</b>를 읽어 한 달 치를 한 번에 채웁니다. 사진 속 표를 글로 옮기거나, 구구에게 사진을 보내 대신 채우게 해도 됩니다.</p>
+      </div>
+      <textarea id="bulkText" class="kk-text" rows="10" spellcheck="false" placeholder="예)&#10;11/30 (월)&#10;1. 6:20 오유선 1&#10;2. 6:50 심선영 1&#10;12/2 (수) 1. 6:20 손희정 1, 2. 6:50 김유나 1&#10;12/3 1. 7:20 고순화 1 / 2. 7:50 김유경 1"></textarea>
+      <div class="kk-bar">
+        <button type="button" class="btn btn-gold" id="bulkParse">미리보기</button>
+        <button type="button" class="chip" id="bulkSample">예시 넣기</button>
+        <button type="button" class="chip" id="bulkClear">비우기</button>
+      </div>
+      <label class="bulk-opt">
+        <input type="checkbox" id="bulkReset">
+        <span>이 달의 기존 일정은 <b>취소</b>하고 붙여넣은 내용으로 새로 채우기</span>
+      </label>
+      <div class="kk-out" id="bulkOut" hidden>
+        <div class="kk-out-head">
+          <b>반영할 내용</b>
+          <span id="bulkHint"></span>
+        </div>
+        <div class="bulk-list" id="bulkList"></div>
+        <div class="bulk-bad" id="bulkBad"></div>
+        <div class="kk-apply">
+          <button type="button" class="btn btn-gold" id="bulkApply">반영하기</button>
+          <button type="button" class="btn btn-ghost" id="bulkClose">닫기</button>
+        </div>
+      </div>
+      <p class="hint">형식: <b>날짜(12/2 또는 12월 2일)</b> 아래에 <b>순번. 시간 이름 회차</b> — 예) <b>1. 6:20 손희정 1</b>. 시간은 6:20~8:50(30분 단위)이 기본이고, 적힌 시간 그대로 들어갑니다. 같은 날짜·시간에 이미 일정이 있으면 덮어씁니다.</p>
+    </section>
+
     <!-- 카톡 정리 -->
     <section class="panel" data-panel="kakao">
       <div class="phead">
         <h2>카톡 정리</h2>
-        <p>카톡 대화를 그대로 붙여넣으면 <b>시간 변경·추가·취소</b>만 추려서 보여 줍니다. 확인하고 누르면 한 번에 반영되고, 수정자 이름과 이력도 같이 남습니다.</p>
+        <p>카톡 대화를 그대로 붙여넣으면 <b>시간 변경·추가·취소</b>만 추려서 보여 줍니다. 6:20, 7:50 같은 30분 단위 시각도 그대로 읽습니다. 확인하고 누르면 한 번에 반영되고, 수정자 이름과 이력도 같이 남습니다.</p>
       </div>
-      <textarea id="kkText" class="kk-text" rows="8" placeholder="예)&#10;12/20 김철수 14시 -> 16시 변경&#10;내일 11시 이영희 취소&#10;모레 오후 3시 박영수 추가"></textarea>
+      <textarea id="kkText" class="kk-text" rows="8" placeholder="예)&#10;12/18 6:20 손희정 6:50로 변경&#10;12/21 7:20 박은미 4회차 추가&#10;오늘 8:50 김주연 취소"></textarea>
       <div class="kk-bar">
         <button type="button" class="btn btn-gold" id="kkParse">추려 보기</button>
         <button type="button" class="chip" id="kkSample">예시 넣기</button>
@@ -185,7 +196,7 @@
         <p class="me-line" id="meLine">로그인하지 않았습니다. (읽기 전용)</p>
         <div class="me-btns">
           <button type="button" class="btn btn-ghost" id="meLogout" hidden>로그아웃</button>
-          <button type="button" class="btn btn-gold" id="meLogin">로그인 / 회원가입</button>
+          <button type="button" class="btn btn-gold" id="meLogin">로그인 / 간단 가입</button>
         </div>
       </div>
 
@@ -211,9 +222,22 @@
         <p class="mini" id="admMsg" hidden></p>
       </div>
 
+      <div class="card" id="inviteCard" hidden>
+        <h3>가입코드 관리 <em class="adm-only-tag">관리자 전용</em></h3>
+        <p class="card-sub">회원 이름을 한 줄에 하나씩 붙여넣고 <b>코드 발급</b>을 누르면 이름마다 <b>1회용 6자리 가입코드</b>가 만들어집니다. 그 회원은 <b>이름 + 비밀번호 + 그 코드</b>로만 가입할 수 있어 남의 이름으로 먼저 가입할 수 없습니다. 코드는 한 번 쓰면 끝납니다.</p>
+        <textarea id="invNames" class="kk-text inv-text" rows="4" spellcheck="false" placeholder="한 줄에 한 명씩&#10;장대겸"></textarea>
+        <div class="kk-bar">
+          <button type="button" class="btn btn-gold" id="invIssue">코드 발급</button>
+          <button type="button" class="chip" id="invCopyAll">개인별 코드 목록 한 번에 복사</button>
+        </div>
+        <p class="inv-sum" id="invSum"></p>
+        <ul class="inv-list" id="invList"></ul>
+        <p class="mini" id="invMsg" hidden></p>
+      </div>
+
       <div class="card">
         <h3>모임 공유</h3>
-        <p class="card-sub">링크를 모임원에게 보내면 각자 폰에서 같은 달력을 봅니다. 입장 비밀번호는 따로 알려 주세요.</p>
+        <p class="card-sub">링크를 모임원에게 보내면 각자 폰에서 같은 달력을 봅니다. 이름과 비밀번호(4자리 이상)만 넣으면 바로 수정할 수 있습니다.</p>
         <div class="share-row">
           <input type="text" id="shareUrl" readonly aria-label="공유 링크">
           <button type="button" class="btn btn-ghost" id="shareCopy">복사</button>
@@ -229,27 +253,45 @@
   </main>
 
   <footer class="foot">
-    <span>모임 공용 레슨 시간표 · 수정자와 이력이 남는 달력</span>
+    <span>클럽 레슨 월간 일정표 · 수정자와 이력이 남는 달력</span>
     <b>MADE BY JDG</b>
   </footer>
+</div>
+
+<!-- 날짜 확대 모달 -->
+<div class="sheet" id="dayModal" hidden role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="dayModalTitle">—</h2>
+      <button type="button" class="sheet-x" id="dayClose" aria-label="닫기">✕</button>
+    </div>
+    <ul class="day-list" id="dayList"></ul>
+    <div class="sheet-btns">
+      <button type="button" class="btn btn-gold" id="dayAdd">+ 레슨 추가</button>
+      <button type="button" class="btn btn-ghost" id="dayCancel">닫기</button>
+    </div>
+  </div>
 </div>
 
 <!-- 일정 편집 시트 -->
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-card">
     <div class="sheet-head">
-      <h2 id="sheetTitle">레슨 추가</h2>
+      <h2 id="sheetTitle">레슨 수정</h2>
       <button type="button" class="sheet-x" id="sheetClose" aria-label="닫기">✕</button>
     </div>
     <form id="evForm">
       <div class="grid2">
         <label class="fld"><span>날짜</span><input type="date" id="evDate" required></label>
-        <label class="fld"><span>시작</span><input type="time" id="evStart" step="1800" required></label>
-        <label class="fld"><span>종료 <em>(비우면 1시간)</em></span><input type="time" id="evEnd" step="1800"></label>
-        <label class="fld"><span>회원 / 강사</span><input type="text" id="evMember" maxlength="20" placeholder="예: 김철수"></label>
+        <label class="fld"><span>시간 <em>(30분 슬롯)</em></span><select id="evSlot"></select></label>
+        <label class="fld"><span>이름</span><input type="text" id="evMember" maxlength="12" placeholder="예: 오유선" required></label>
+        <label class="fld"><span>회차</span><input type="number" id="evRound" min="1" max="30" step="1" inputmode="numeric" placeholder="예: 1"></label>
       </div>
-      <label class="fld"><span>레슨명</span><input type="text" id="evTitle" maxlength="40" placeholder="예: 수영 초급" required></label>
-      <label class="fld"><span>메모</span><input type="text" id="evNote" maxlength="80" placeholder="예: 3번 레인"></label>
+      <label class="fld"><span>메모 <em>(선택)</em></span><input type="text" id="evNote" maxlength="80" placeholder="예: 보강"></label>
+      <div class="swap-box" id="evSwapBox" hidden>
+        <label class="fld"><span>같은 날 다른 레슨과 시간 맞교환</span><select id="evSwapWith"></select></label>
+        <button type="button" class="btn btn-ghost" id="evSwapBtn">맞교환</button>
+      </div>
       <p class="sheet-meta" id="evMeta"></p>
       <p class="sheet-err" id="evErr" role="alert" hidden></p>
       <div class="sheet-btns">
@@ -266,7 +308,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="assets/app.min.js?v=20261218a"></script>
-<script src="assets/counter.min.js?v=20261218a"></script>
+<script src="assets/app.min.js?v=20261218c"></script>
+<script src="assets/counter.min.js?v=20261218c"></script>
 </body>
 </html>
