@@ -136,6 +136,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
   background: var(--paper); color: var(--deep); font-size: 19px; line-height: 1; cursor: pointer;
 }
 .todaychip { margin-left: 2px; }
+.sharechip { border-color: #c9a96b; background: #fbf3dd; color: #5c4a1e; }
 
 .cal-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--r);
@@ -404,13 +405,20 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 760px) {
-  main { padding: 12px 8px 40px; }
-  .cal-card { padding: 12px 6px 10px; border-radius: 12px; }
+  main { padding: 12px 6px 40px; }
+  .cal-card { padding: 12px 4px 10px; border-radius: 12px; }
   .cal-head { padding: 0 4px; margin-bottom: 9px; }
   .cal-head h1 { padding: 0 6px 4px; }
-  .mcell { min-height: 92px; padding: 17px 3px 4px; }
+  .monthbar { gap: 8px; }
+  .mcell { min-height: 92px; padding: 17px 1.5px 4px; }
   .mdate { right: 3px; top: 1px; }
-  .ml { padding: 0.5px 0; line-height: 1.32; }
+  .ml {
+    padding: 0.5px 0; line-height: 1.3;
+    white-space: nowrap; word-break: normal; overflow-wrap: normal;
+    font-size: clamp(7.3px, 1.82vw, 12.5px); letter-spacing: -0.03em;
+  }
+  .ml-ed { display: none; }
+  .ml.ml-edited { background: #fbf1d6; box-shadow: inset 0 0 0 1px #e0c57e; }
   .tabs { padding: 8px 9px; }
   .grid2 { grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .swap-box { flex-direction: column; align-items: stretch; }
@@ -418,8 +426,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 @media (max-width: 400px) {
   .brand-text strong { font-size: 15px; }
   .cal-foot { font-size: 10.5px; }
-  .ml { font-size: clamp(7.6px, 2vw, 9.2px); }
-  .mdate { font-size: 11px; }
-  .mcell.prev .mdate { font-size: 10px; }
+  main { padding: 10px 5px 40px; }
+  .cal-card { padding: 10px 3px 9px; }
+  .monthbar { gap: 7px; }
+  .mbtn { width: 34px; height: 34px; font-size: 17px; }
+  .mlabel { min-width: 112px; }
+  .mcell { padding: 16px 1px 4px; }
+  .ml { font-size: clamp(6.8px, 1.87vw, 7.3px); letter-spacing: -0.035em; }
+  .mdate { font-size: 10.5px; }
+  .mcell.prev .mdate { font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
