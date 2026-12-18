@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://total-portal.github.io/lesson/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123028'/%3E%3Crect x='6' y='9' width='20' height='3' rx='1.5' fill='%23d9bb7d'/%3E%3Crect x='6' y='20' width='20' height='3' rx='1.5' fill='%23f6f1e5'/%3E%3Crect x='9' y='13.5' width='4' height='4' rx='1' fill='%23f6f1e5'/%3E%3Crect x='19' y='13.5' width='4' height='4' rx='1' fill='%23d9bb7d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261218i">
+<link rel="stylesheet" href="assets/style.css?v=20261218j">
 </head>
 <body>
 
@@ -96,7 +96,7 @@
           <div class="mcal" id="calGrid" aria-label="월간 클럽 레슨 표"></div>
         </div>
         <p class="cal-foot">
-          <span>날짜 칸을 누르면 그 날 일정을 크게 보고, 이름을 누르면 바로 수정합니다. PC에서는 <b>일정을 끌어다 다른 일정 위에 놓으면 맞교환</b>, <b>빈 날짜 칸에 놓으면 그 날로 이동</b>하고 <b>Ctrl+C / Ctrl+V</b>로 일정이나 날짜 전체를 복사해 붙여넣을 수 있습니다. 바꾼 내용은 아래 <b>[저장]</b>을 눌러야 반영됩니다. <b>공유</b>를 누르면 이 달 달력이 사진(PNG) 한 장으로 만들어집니다.</span>
+          <span>날짜 칸을 누르면 그 날 일정을 크게 보고, 이름을 누르면 바로 수정합니다. PC에서는 <b>일정을 끌어다 다른 일정 위에 놓으면 맞교환</b>, <b>빈 날짜 칸에 놓으면 그 날로 이동</b>하고 <b>Ctrl+C / Ctrl+V</b>로 일정이나 날짜 전체를 복사해 붙여넣을 수 있습니다. 선택한 <b>일정 하나</b>나 <b>날짜 칸 하나</b>는 <b>Delete 키</b>로 지울 수 있습니다(입력창에 글을 쓸 때는 그대로 텍스트 편집). 바꾼 내용은 아래 <b>[저장]</b>을 눌러야 반영됩니다. <b>공유</b>를 누르면 이 달 달력이 사진(PNG) 한 장으로 만들어집니다.</span>
           <span class="cal-key"><i class="ml-ed">✎</i> 수정된 항목</span>
         </p>
       </div>
@@ -299,10 +299,32 @@
   </div>
 </div>
 
+<!-- 변경 이력 달력 이미지 크게 보기 (라이트박스) -->
+<div class="lb" id="histLb" hidden role="dialog" aria-modal="true" aria-labelledby="histLbTitle">
+  <div class="lb-card">
+    <div class="lb-head">
+      <div class="lb-title-wrap">
+        <h2 id="histLbTitle">변경 달력 크게 보기</h2>
+        <p class="lb-sub" id="histLbSub"></p>
+      </div>
+      <button type="button" class="sheet-x" id="histLbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-tools">
+      <div class="lb-seg" role="tablist" aria-label="변경 전후 전환">
+        <button type="button" class="lb-segbtn is-on" id="histLbB" role="tab" aria-selected="true">변경 전</button>
+        <button type="button" class="lb-segbtn" id="histLbA" role="tab" aria-selected="false">변경 후</button>
+      </div>
+      <span class="lb-hint">이미지를 눌러도 전↔후 전환 · ← → 키 · Esc 닫기</span>
+    </div>
+    <div class="lb-stage" id="histLbStage"></div>
+    <p class="lb-foot" id="histLbFoot"></p>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="assets/app.min.js?v=20261218i"></script>
-<script src="assets/counter.min.js?v=20261218i"></script>
+<script src="assets/app.min.js?v=20261218j"></script>
+<script src="assets/counter.min.js?v=20261218j"></script>
 </body>
 </html>

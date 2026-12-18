@@ -211,6 +211,11 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
   content: "여기로 옮기기"; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
   font-size: 9.5px; font-weight: 800; color: #fff; background: var(--deep2); border-radius: 20px; padding: 1px 7px; white-space: nowrap;
 }
+/* 선택(클릭)된 일정 1건 또는 날짜 칸 1개 — Delete 키로 지울 대상 */
+.ml.is-sel { outline: 2.5px solid #b98a2e; outline-offset: -1px; background: #fff0c9; box-shadow: 0 0 0 2px rgba(185, 138, 46, .25); }
+.mcell.is-sel { box-shadow: inset 0 0 0 2.5px #b98a2e, inset 0 0 0 5px rgba(217, 187, 125, .25); background: #fffaf0; }
+.mcell.is-sel .mdate { background: #b98a2e; color: #fffdf8 !important; border-radius: 5px; }
+
 .drag-card { max-width: 420px; }
 .drag-msg { font-size: 15px; font-weight: 700; line-height: 1.55; margin: 4px 0 6px; }
 .drag-sub { font-size: 12.5px; color: #6d7367; line-height: 1.6; margin: 0 0 12px; }
@@ -356,9 +361,18 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 
 /* ---------- 시트 ---------- */
 .sheet { position: fixed; inset: 0; display: grid; align-items: end; background: rgba(18, 32, 26, .45); }
-#dayModal { z-index: 58; }
+/* 미저장 변경 바(60)보다 위 — 바가 떠 있어도 날짜 모달의 ‘+ 레슨 추가’ 버튼이 가려지지 않게 */
+#dayModal { z-index: 61; }
 #sheet { z-index: 62; }
 #dragModal { z-index: 66; }
+#histLb { z-index: 68; }
+/* 날짜 모달·편집 시트가 열려 있으면 토스트가 아래 버튼 줄을 덮지 않도록 위로 */
+#dayModal:not([hidden]) ~ .toast, #sheet:not([hidden]) ~ .toast { top: 16px; bottom: auto; }
+/* 목록이 길어 모달 안을 스크롤해도 버튼 줄(+ 레슨 추가·닫기)은 아래에 붙어 보이게 */
+#dayModal .sheet-btns, #sheet .sheet-btns {
+  position: sticky; bottom: 0; z-index: 1;
+  background: var(--paper); padding: 8px 0 4px; margin-top: 2px;
+}
 .sheet[hidden] { display: none; }
 .sheet-card {
   width: min(560px, 100%); margin: 0 auto; background: var(--paper);
@@ -481,7 +495,61 @@ body.has-draft .toast { bottom: 84px; }
 .ml.is-tmp { outline: 2px dashed #26a269; outline-offset: -1px; background: #eaf7ee; }
 .ml.is-moved { outline: 2px dashed #c9a441; outline-offset: -1px; background: #fff9e4; }
 
-/* ---------- 이력 미니 달력 칸 ---------- */
+/* ---------- 이력 달력 이미지(변경 전 ↔ 변경 후) · 크게 보기 ---------- */
+.h-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 6px; }
+.h-thumb {
+  display: block; min-width: 0; text-align: left; cursor: zoom-in;
+  border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px; background: #fffefa;
+}
+.h-thumb.before { border-color: #e7c8c2; background: #fff8f6; }
+.h-thumb.after { border-color: #d7e3d2; background: #f8fdf7; }
+.h-thumb:hover { filter: brightness(.985); }
+.h-thumb:focus-visible { outline: 2px solid #c9a441; outline-offset: 2px; }
+.h-thumb-cap { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 10px; color: #8b9086; margin-bottom: 4px; padding: 0 2px; }
+.h-thumb-cap em {
+  font-style: normal; font-weight: 800; font-size: 9.5px; letter-spacing: .02em;
+  padding: 0 5px; border-radius: 20px; background: #eee8d8; color: #5c665e;
+}
+.h-thumb.before .h-thumb-cap em { background: #f6dcd7; color: #9b3d3d; }
+.h-thumb.after .h-thumb-cap em { background: #d9ecd9; color: #27623f; }
+.h-thumb-cap b { font-size: 11px; color: #24352e; font-variant-numeric: tabular-nums; margin-left: auto; }
+.h-thumb-img { display: block; border-radius: 8px; overflow: hidden; background: #f2ecdd; border: 1px solid rgba(0, 0, 0, .05); }
+.h-thumb-img img { display: block; width: 100%; height: auto; }
+.h-thumb-img img[hidden] { display: none; }
+.h-thumb-ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 1600 / 1700; font-size: 11px; color: #9aa094; }
+.h-thumb.is-ready .h-thumb-ph { display: none; }
+.h-thumb.is-err .h-thumb-ph { aspect-ratio: 1600 / 1700; }
+.h-thumb.is-err .h-thumb-ph::after { content: "불러오지 못했습니다"; }
+.h-thumb.is-err .h-thumb-ph { font-size: 0; }
+.h-thumb.is-err .h-thumb-ph::after { font-size: 11px; }
+
+.lb { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(10, 20, 16, .8); }
+.lb[hidden] { display: none; }
+.lb-card {
+  width: min(1400px, 100%); max-height: 95vh; overflow-y: auto;
+  background: #fffdf8; border-radius: 16px; padding: 12px 14px 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+.lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.lb-head h2 { font-size: 16px; line-height: 1.4; }
+.lb-sub { margin: 3px 0 0; font-size: 12px; color: #6d7367; line-height: 1.5; }
+.lb-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.lb-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #f3eee0; }
+.lb-segbtn { border: 0; background: transparent; padding: 7px 16px; font-size: 13px; font-weight: 800; color: #5d6559; cursor: pointer; }
+.lb-segbtn.is-on { background: var(--deep); color: #f6f1e5; }
+.lb-hint { font-size: 11.5px; color: #8b9086; }
+.lb-stage { background: #f2ecdd; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.lb-stage canvas { display: block; width: 100%; height: auto; cursor: zoom-out; }
+.lb-foot { margin: 8px 2px 0; font-size: 11.5px; color: #7b8175; }
+body.has-lb { overflow: hidden; }
+
+@media (max-width: 560px) {
+  .h-thumbs { grid-template-columns: 1fr; }
+  .lb { padding: 6px; }
+  .lb-card { padding: 10px 10px 10px; max-height: 97vh; }
+  .lb-hint { display: none; }
+}
+
+/* ---------- 이력 미니 달력 칸 (구 버전 — 사용 안 함) ---------- */
 .h-mini { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 6px; }
 .h-cell { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 6px 7px 7px; background: #fffefa; }
 .h-cell.before { border-color: #e7c8c2; background: #fff8f6; }
