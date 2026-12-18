@@ -201,6 +201,20 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .ml-name { font-weight: 800; }
 .ml-r { font-weight: 700; color: #6b5a2d; }
 .ml-ed { font-style: normal; font-weight: 700; color: var(--gold-d); font-size: .92em; }
+/* 끌어다 놓기 */
+.ml[draggable="true"] { cursor: grab; }
+.ml[draggable="true"]:active { cursor: grabbing; }
+.ml.is-drag { opacity: .45; outline: 2px dashed var(--gold-d); outline-offset: -1px; background: #fff5d9; }
+.ml.is-over { background: #e4f3e6; outline: 2.5px solid var(--deep2); outline-offset: -1px; box-shadow: 0 0 0 2px rgba(18, 48, 40, .18); }
+.mcell.is-over-day { background: #eaf5ec; box-shadow: inset 0 0 0 3px var(--deep2); }
+.mcell.is-over-day::after {
+  content: "여기로 옮기기"; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  font-size: 9.5px; font-weight: 800; color: #fff; background: var(--deep2); border-radius: 20px; padding: 1px 7px; white-space: nowrap;
+}
+.drag-card { max-width: 420px; }
+.drag-msg { font-size: 15px; font-weight: 700; line-height: 1.55; margin: 4px 0 6px; }
+.drag-sub { font-size: 12.5px; color: #6d7367; line-height: 1.6; margin: 0 0 12px; }
+.drag-sub .warn { color: var(--red); font-weight: 700; }
 .cal-foot {
   display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   margin: 10px 2px 0; font-size: 11.5px; color: #7b8175;
@@ -281,6 +295,11 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .kk-list .kk-sub { font-size: 12px; color: #6d7367; margin-top: 2px; }
 .kk-list .kk-raw { font-size: 11.5px; color: #9a9a8e; margin-top: 2px; }
 .kk-list .warn { color: var(--red); font-weight: 700; }
+.kk-list .kk-tg { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 2px; }
+.kk-list .kk-tg li { display: block; border: 0; padding: 0; font-size: 12px; color: #4c554d; background: #f6f2e8; border-radius: 6px; padding: 3px 7px; font-variant-numeric: tabular-nums; }
+.kk-list li.is-off { opacity: .55; }
+.kk-list li.kk-miss { background: #fbf6ea; }
+.kk-list li.kk-miss .kk-line { color: #8a6d2f; font-size: 12.5px; }
 .kk-flip { margin-left: 7px; font-size: 10.5px; padding: 2px 8px; vertical-align: 1px; }
 .kk-apply { display: flex; gap: 8px; padding: 10px 13px; border-top: 1px solid #efe9db; }
 .hint { font-size: 12px; color: #858b7f; margin: 10px 2px 0; line-height: 1.65; }
@@ -339,6 +358,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .sheet { position: fixed; inset: 0; display: grid; align-items: end; background: rgba(18, 32, 26, .45); }
 #dayModal { z-index: 58; }
 #sheet { z-index: 62; }
+#dragModal { z-index: 66; }
 .sheet[hidden] { display: none; }
 .sheet-card {
   width: min(560px, 100%); margin: 0 auto; background: var(--paper);
@@ -366,7 +386,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
   position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
   background: var(--deep); color: var(--cream); font-size: 13.5px; font-weight: 700;
   padding: 11px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
-  z-index: 70; max-width: calc(100% - 32px);
+  z-index: 70; max-width: calc(100% - 32px);  pointer-events: none;
 }
 .toast[hidden] { display: none; }
 
@@ -443,3 +463,43 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
   .mcell.prev .mdate { font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- 미저장 변경 바 ---------- */
+.draftbar {
+  position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+  background: #14302a; color: #f6f1e5; border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(10, 30, 24, .34), inset 0 0 0 1px rgba(217, 187, 125, .35);
+}
+.draftbar[hidden] { display: none; }
+.draftbar .draft-info { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.35; }
+.draftbar .draft-info b { color: #e9cf94; font-size: 13.5px; }
+.draftbar .draft-what { display: block; font-size: 11px; color: #b9c6bd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draftbar .chip { background: rgba(246, 241, 229, .12); color: #f6f1e5; border-color: rgba(246, 241, 229, .3); }
+.draftbar .btn { padding: 7px 14px; font-size: 13px; }
+body.has-draft .toast { bottom: 84px; }
+.ml.is-tmp { outline: 2px dashed #26a269; outline-offset: -1px; background: #eaf7ee; }
+.ml.is-moved { outline: 2px dashed #c9a441; outline-offset: -1px; background: #fff9e4; }
+
+/* ---------- 이력 미니 달력 칸 ---------- */
+.h-mini { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 6px; }
+.h-cell { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 6px 7px 7px; background: #fffefa; }
+.h-cell.before { border-color: #e7c8c2; background: #fff8f6; }
+.h-cell.after { border-color: #d7e3d2; background: #f8fdf7; }
+.h-cell-head { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 10px; color: #8b9086; margin-bottom: 3px; }
+.h-cell-head em { font-style: normal; font-weight: 800; font-size: 9.5px; letter-spacing: .02em; padding: 0 5px; border-radius: 20px; background: #eee8d8; color: #5c665e; }
+.h-cell.before .h-cell-head em { background: #f6dcd7; color: #9b3d3d; }
+.h-cell.after .h-cell-head em { background: #d9ecd9; color: #27623f; }
+.h-cell-head span { margin-left: auto; }
+.h-cell-head b { font-size: 11px; color: #24352e; font-variant-numeric: tabular-nums; }
+.h-cell ol { list-style: none; margin: 0; padding: 0; }
+.h-cell li { display: flex; gap: 3px; align-items: baseline; font-size: 11px; line-height: 1.55; padding: 0 2px; border-radius: 4px; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.h-cell li i { font-style: normal; font-weight: 800; color: #66736b; }
+.h-cell li b { font-weight: 800; color: #14302a; }
+.h-cell li .mc-r { color: #8a7333; font-weight: 700; }
+.h-cell li.mc-chg.mc-b { background: rgba(198, 84, 74, .13); box-shadow: inset 0 0 0 1px rgba(198, 84, 74, .4); }
+.h-cell li.mc-chg.mc-a { background: rgba(38, 122, 79, .14); box-shadow: inset 0 0 0 1px rgba(38, 122, 79, .4); }
+.h-cell li.mc-del { color: #b4525a; text-decoration: line-through; }
+.h-cell li .mc-x { font-size: 9.5px; font-weight: 800; color: #b4525a; text-decoration: none; }
+.h-cell li.mc-empty { color: #a2a79c; font-size: 10.5px; }
+.h-arrow { align-self: center; color: var(--gold-d); font-weight: 800; font-size: 14px; }

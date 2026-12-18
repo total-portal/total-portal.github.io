@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://total-portal.github.io/lesson/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123028'/%3E%3Crect x='6' y='9' width='20' height='3' rx='1.5' fill='%23d9bb7d'/%3E%3Crect x='6' y='20' width='20' height='3' rx='1.5' fill='%23f6f1e5'/%3E%3Crect x='9' y='13.5' width='4' height='4' rx='1' fill='%23f6f1e5'/%3E%3Crect x='19' y='13.5' width='4' height='4' rx='1' fill='%23d9bb7d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261218g">
+<link rel="stylesheet" href="assets/style.css?v=20261218h">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
 <div class="auth-wrap" id="authScreen" hidden>
   <div class="auth-card">
     <p class="auth-cap">CLUB LESSON</p>
-    <h2 id="authTitle">이름·비밀번호·가입코드로 시작하기</h2>
+    <h2 id="authTitle">이름·비밀번호로 가입 / 로그인</h2>
     <p class="auth-sub" id="authSub">처음이면 관리자에게 받은 1회용 가입코드로 가입됩니다. 이 이름이 달력의 수정자로 남습니다.</p>
 
     <form id="authForm" autocomplete="off">
@@ -44,7 +44,7 @@
         <p id="authConfirmMsg"></p>
         <button type="button" class="btn btn-gold btn-wide" id="authSignupGo">이 이름으로 가입하기</button>
       </div>
-      <button class="btn btn-gold btn-wide" type="submit" id="authGo">시작하기</button>
+      <button class="btn btn-gold btn-wide" type="submit" id="authGo">가입 / 로그인</button>
     </form>
 
     <p class="auth-hint" id="authHint">처음 가입할 때는 이름·비밀번호와 함께 관리자에게 받은 <b>1회용 가입코드</b>가 필요합니다. 이미 가입한 이름이면 비밀번호만으로 로그인됩니다.</p>
@@ -64,7 +64,7 @@
     </a>
     <div class="who" id="who">
       <span class="who-name" id="whoName">읽기 전용</span>
-      <button type="button" class="who-btn" id="whoBtn">로그인</button>
+      <button type="button" class="who-btn" id="whoBtn">가입 / 로그인</button>
     </div>
   </header>
 
@@ -96,7 +96,7 @@
           <div class="mcal" id="calGrid" aria-label="월간 클럽 레슨 표"></div>
         </div>
         <p class="cal-foot">
-          <span>날짜 칸을 누르면 그 날 일정을 크게 보고, 이름을 누르면 바로 수정합니다. <b>공유</b>를 누르면 이 달 달력이 사진(PNG) 한 장으로 만들어집니다.</span>
+          <span>날짜 칸을 누르면 그 날 일정을 크게 보고, 이름을 누르면 바로 수정합니다. PC에서는 <b>일정을 끌어다 다른 일정 위에 놓으면 맞교환</b>, <b>빈 날짜 칸에 놓으면 그 날로 이동</b>하고 <b>Ctrl+C / Ctrl+V</b>로 일정이나 날짜 전체를 복사해 붙여넣을 수 있습니다. 바꾼 내용은 아래 <b>[저장]</b>을 눌러야 반영됩니다. <b>공유</b>를 누르면 이 달 달력이 사진(PNG) 한 장으로 만들어집니다.</span>
           <span class="cal-key"><i class="ml-ed">✎</i> 수정된 항목</span>
         </p>
       </div>
@@ -123,9 +123,9 @@
     <section class="panel" data-panel="kakao">
       <div class="phead">
         <h2>일정 수정</h2>
-        <p>카톡 대화를 그대로 붙여넣으면 <b>시간 변경·추가·취소</b>만 추려서 보여 줍니다. 6:20, 7:50 같은 30분 단위 시각도 그대로 읽습니다. 확인하고 누르면 한 번에 반영되고, 수정자 이름과 이력도 같이 남습니다.</p>
+        <p>카톡 대화를 그대로 붙여넣으면 <b>시간 변경·추가·취소</b>, <b>날짜 통째 이동</b>(12일을 전부 20일로), <b>날짜 전체 휴강</b>(25일 전체 취소), <b>맞교환</b>(10일 1번이랑 12일 1번 바꿔)까지 추려서 보여 줍니다. 7시반·저녁 6시20분·19:20 같은 표기도 읽고, [이름] [오후 2:31] 말머리와 ----- 날짜 ----- 구분선은 자동으로 걸러 냅니다. 확인하고 누르면 한 번에 반영되고, 일정마다 이력이 남아 되돌릴 수 있습니다.</p>
       </div>
-      <textarea id="kkText" class="kk-text" rows="8" placeholder="예)&#10;12/18 6:20 손희정 6:50로 변경&#10;12/21 7:20 박은미 4회차 추가&#10;오늘 8:50 김주연 취소"></textarea>
+      <textarea id="kkText" class="kk-text" rows="8" placeholder="예)&#10;12/8(화)8:20 홍길동,&#10;12/11(금)6:20 동길홍 변경&#10;12일을 전부 20일로&#10;25일 전체 취소&#10;10일 1번이랑 12일 1번 바꿔줘&#10;21일 3번 7:50으로 변경&#10;오늘 손희정 패스"></textarea>
       <div class="kk-bar">
         <button type="button" class="btn btn-gold" id="kkParse">추려 보기</button>
         <button type="button" class="chip pastechip" id="kkPaste">붙여넣기</button>
@@ -273,12 +273,36 @@
   </div>
 </div>
 
+<!-- 미저장 변경 바 (달력에서 끌어놓기·복붙·수정하면 여기에 모였다가 [저장] 때 반영) -->
+<div class="draftbar" id="draftBar" hidden>
+  <div class="draft-info" id="draftN">미저장 변경 0건</div>
+  <button type="button" class="chip" id="draftCancel">되돌리기</button>
+  <button type="button" class="btn btn-gold" id="draftSave">저장</button>
+</div>
+
 <div class="toast" id="toast" hidden aria-live="polite"></div>
+
+<!-- 달력에서 끌어다 놓기 확인 -->
+<div class="sheet" id="dragModal" hidden role="dialog" aria-modal="true" aria-labelledby="dragTitle">
+  <div class="sheet-card drag-card">
+    <div class="sheet-head">
+      <h2 id="dragTitle">일정 바꾸기</h2>
+      <button type="button" class="sheet-x" id="dragX" aria-label="닫기">✕</button>
+    </div>
+    <p class="drag-msg" id="dragMsg"></p>
+    <p class="drag-sub" id="dragSub"></p>
+    <div class="sheet-btns">
+      <button type="button" class="btn btn-gold" id="dragOk">바꾸기</button>
+      <button type="button" class="btn btn-ghost" id="dragAlt" hidden>다른 선택</button>
+      <button type="button" class="btn btn-ghost" id="dragNo">취소</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="assets/app.min.js?v=20261218g"></script>
-<script src="assets/counter.min.js?v=20261218g"></script>
+<script src="assets/app.min.js?v=20261218h"></script>
+<script src="assets/counter.min.js?v=20261218h"></script>
 </body>
 </html>
