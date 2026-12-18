@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>피클볼 랩 — 영상 한 편으로 AI 피클볼 자세 분석 | 모아랩</title>
-<meta name="description" content="피클볼 플레이 영상을 올리면 브라우저 안에서 AI가 33개 관절을 추적해 준비 자세·스윙 팔꿈치·코어 회전·풋워크·시선 안정성 5대 지표를 분석합니다. 부족한 점 TOP 3와 그 순간의 타임스탬프, 맞춤 연습 드릴, 결과 PNG까지. 100% 무료, 영상은 기기 밖으로 나가지 않습니다.">
+<meta name="description" content="피클볼 플레이 영상을 올리면 브라우저 안에서 AI가 내 몸의 움직임을 따라가며 준비 자세·공 맞히기·몸통 회전·발놀림·공 보기 5가지를 초보자도 알아듣는 쉬운 말로 알려 줍니다. 고칠 곳 TOP 3와 그 순간의 타임스탬프, 움직이는 그림이 있는 맞춤 연습 드릴, 결과 PNG까지. 100% 무료, 영상은 기기 밖으로 나가지 않습니다.">
 <meta name="theme-color" content="#0b1f18">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://total-portal.github.io/pickleball/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f18'/%3E%3Ccircle cx='21' cy='11' r='4.2' fill='%23e9e23a'/%3E%3Ccircle cx='19.8' cy='10' r='.8' fill='%230b1f18'/%3E%3Ccircle cx='22.4' cy='11.8' r='.8' fill='%230b1f18'/%3E%3Cpath d='M8 24l8-8' stroke='%23f6f1e0' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='6.2' y='21.4' width='7' height='7' rx='2.2' transform='rotate(45 9.7 24.9)' fill='%23f6f1e0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261218f">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
 
@@ -33,8 +33,6 @@
       <a href="#analyze">분석실</a>
       <a href="#report" id="navReport" hidden>리포트</a>
       <a href="#history">기록</a>
-      <a href="#guide">지표 안내</a>
-      <a href="https://total-portal.github.io/" class="top-home">모아랩</a>
     </nav>
   </div>
 </header>
@@ -45,7 +43,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 07 · PICKLEBALL LAB</p>
         <h1>영상 한 편으로,<br><span class="hero-accent">피클볼 자세를 AI 코치가 봅니다.</span></h1>
-        <p class="lede">플레이 영상을 올리면 브라우저 안에서 도는 무료 AI가 <b>33개 관절</b>을 프레임마다 추적합니다. 준비 자세부터 스윙 팔꿈치, 코어 회전, 풋워크, 시선 안정성까지 <b>5대 지표를 수치로</b> 짚고, 부족한 점 TOP 3는 <b>그 순간의 타임스탬프</b>로 바로 되돌려 보여 드립니다. 마지막으로 오늘부터 할 수 있는 <b>맞춤 연습 드릴</b>까지 처방합니다.</p>
+        <p class="lede">플레이 영상을 올리면 브라우저 안에서 도는 무료 AI가 <b>내 몸의 움직임</b>을 프레임마다 따라가며 봅니다. 무릎을 얼마나 굽혔는지, 공을 어디서 맞히는지, 몸통을 잘 돌리는지, 발을 어떻게 옮기는지, 공을 끝까지 보는지를 <b>초보자도 바로 알아듣는 쉬운 말</b>로 짚어 주고, 고칠 곳 TOP 3와 <b>움직이는 그림으로 보여 주는 맞춤 연습 드릴</b>까지 알려 드립니다.</p>
         <div class="hero-actions">
           <a class="btn btn-yellow" href="#analyze">영상 분석 시작
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -141,11 +139,11 @@
       <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="분석 모드 선택">
         <button type="button" class="mode-tab is-on" data-mode="pose" role="tab" aria-selected="true">
           <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0l-4 4.5M12 13l4 4.5M8 10.5h8"/></svg></span>
-          <span class="mt-txt"><b>자세 분석</b><em>5대 지표 · 종합 등급 · TOP 3 · 맞춤 드릴</em></span>
+          <span class="mt-txt"><b>자세 분석</b><em>내 자세 점수 · 고칠 곳 TOP 3 · 연습 드릴</em></span>
         </button>
         <button type="button" class="mode-tab" data-mode="game" role="tab" aria-selected="false">
           <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M3 12h18"/><circle cx="7.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/></svg></span>
-          <span class="mt-txt"><b>게임(경기) 분석</b><em>게임 운영 3대 지표 · 2초 셀프 체크 · 전술 처방</em></span>
+          <span class="mt-txt"><b>게임(경기) 분석</b><em>경기 운영 3가지 · 2초 셀프 체크 · 쉬운 전술</em></span>
         </button>
       </div>
       <p class="mode-note" id="modeNote">영상 한 번만 올리면 <b>자세 분석</b>과 <b>게임 분석</b>을 한꺼번에 계산해 둡니다. 리포트에서 탭을 눌러 바로 전환할 수 있어요.</p>
@@ -207,8 +205,8 @@
         <ol class="progress-steps" id="progressSteps">
           <li data-step="load">영상 불러오기</li>
           <li data-step="model">AI 포즈 모델 준비</li>
-          <li data-step="detect">프레임별 33개 관절 추출</li>
-          <li data-step="calc">5대 지표 · 게임 운영 · 처방 계산</li>
+          <li data-step="detect">프레임별 몸동작 읽기</li>
+          <li data-step="calc">점수 · 쉬운 코칭 계산</li>
         </ol>
         <p class="progress-note" id="progressNote">첫 분석은 AI 모델을 내려받느라 10~20초 정도 걸릴 수 있습니다. 영상은 기기 밖으로 나가지 않습니다.</p>
       </div>
@@ -281,27 +279,27 @@
       <div class="guide-grid">
         <article class="guide-card">
           <span class="g-no">01</span>
-          <h3>준비 자세 <em>Ready Position</em></h3>
-          <p>스윙 전 스탠스 구간의 <b>무릎 굽힘 각도</b>와 <b>무게중심 높이</b>를 봅니다. 적정 무릎 각도는 110~140°, 섰을 때보다 무게중심을 10~15% 낮춘 자세가 이상적입니다.</p>
+          <h3>준비 자세 <em>무릎 굽혀 낮게 서기</em></h3>
+          <p><b>무릎을 살짝 굽히고 낮게 서고 있나요?</b> 공을 치기 전에 무릎이 거의 펴져 있으면 첫 발이 늦게 나옵니다. 무릎을 살짝 굽혀(약 110~140°) 선 자세보다 <b>무게중심을 조금 낮추면</b> 좋아요. 리포트에는 “무릎 더 굽히기”처럼 바로 할 행동으로 알려 드립니다.</p>
         </article>
         <article class="guide-card">
           <span class="g-no">02</span>
-          <h3>스윙 팔꿈치 · 임팩트 <em>Swing</em></h3>
-          <p>손목 속도가 가장 빨라지는 임팩트 순간의 <b>팔꿈치 각도(적정 125~165°)</b>와 <b>손목 높이</b>를 봅니다. 임팩트가 어깨선보다 높거나 골반 아래로 처지면 감점입니다.</p>
+          <h3>스윙 · 공 맞히기 <em>편하게 앞에서 맞히기</em></h3>
+          <p><b>공을 몸 앞 편한 높이에서 맞히고 있나요?</b> 팔을 너무 뻗거나 너무 접지 말고, 팔꿈치를 살짝 굽힌 편한 거리에서 배~가슴 높이로 맞히면 좋아요. 리포트에는 “팔을 조금만 접어 보세요”, “공을 배 높이에서 맞혀 보세요”처럼 알려 드립니다.</p>
         </article>
         <article class="guide-card">
           <span class="g-no">03</span>
-          <h3>어깨–골반 회전 <em>Core Rotation</em></h3>
-          <p>스윙 구간에서 <b>어깨선이 회전한 각도</b>와 <b>골반선 회전</b>을 비교합니다. 어깨가 18° 이상 회전하고, 골반도 함께 따라와 비율이 1.0~2.2면 코어를 잘 쓴 것입니다.</p>        </article>
+          <h3>몸통 회전 <em>어깨와 배를 함께 돌리기</em></h3>
+          <p><b>팔만 휘두르지 않고 몸통을 함께 돌리고 있나요?</b> 어깨를 먼저 돌리고 손목은 가볍게 따라오게 치면 공에 힘이 잘 실려요. 배꼽 쪽(골반)도 어깨를 따라 조금 함께 돌아가면 더 안정적입니다.</p>        </article>
         <article class="guide-card">
           <span class="g-no">04</span>
-          <h3>스플릿 스텝 · 풋워크 <em>Footwork</em></h3>
-          <p>좌우 이동 거리를 분당으로 환산하고, 발이 순간적으로 벌어졌다 좁혀지는 <b>스플릿 스텝</b>이 스윙 전에 나왔는지 셉니다. 신장 기준 추정치(어깨–골반 0.5m)로 미터를 계산합니다.</p>
+          <h3>발놀림 · 스플릿 스텝 <em>출발 전에 가볍게 한 번</em></h3>
+          <p><b>공이 오기 전에 두 발을 가볍게 벌렸다 좁히나요?</b> 이 동작을 ‘스플릿 스텝’이라고 해요. 상대가 공을 치는 순간 두 발로 폴짝 뛰어 착지하면 어느 쪽 공이든 빠르게 출발할 수 있어요. 좌우로도 미리미리 자리를 잡아요.</p>
         </article>
         <article class="guide-card">
           <span class="g-no">05</span>
-          <h3>머리 · 시선 안정성 <em>Head Stability</em></h3>
-          <p>타격 구간에서 <b>어깨 중심을 기준으로 머리(코)가 흔들린 범위</b>를 봅니다. 스윙 내내 4cm 안쪽이면 이상적이고, 흔들림이 클수록 공을 끝까지 보지 못한 것으로 봅니다.</p>
+          <h3>머리 · 공 끝까지 보기 <em>머리 고정 · 시선 안정</em></h3>
+          <p><b>공을 칠 때 머리가 먼저 들리지 않나요?</b> 공이 퍼들에 닿는 순간까지 머리를 고정하고 공을 끝까지 보면 공이 더 잘 맞아요. 머리가 많이 흔들리면 공을 끝까지 못 본 것으로 보고 “머리를 고정해 보세요”라고 알려 드려요.</p>
         </article>
         <article class="guide-card is-tip">
           <span class="g-no">중요</span>
@@ -331,7 +329,7 @@
   </div>
 </footer>
 
-<script src="assets/app.min.js?v=20261218g"></script>
+<script src="assets/app.min.js?v=20261219a"></script>
 <script src="assets/counter.min.js?v=20261218f"></script>
 </body>
 </html>
