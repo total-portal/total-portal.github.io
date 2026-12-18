@@ -43,7 +43,6 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-html.gate-locked body{overflow:hidden}
 img{max-width:100%}
 a{color:inherit}
 button{font-family:inherit}
@@ -69,57 +68,6 @@ button{font-family:inherit}
 .btn-line:hover{border-color:var(--yellow);color:var(--yellow)}
 .btn-ghost{background:transparent;color:var(--cream-dim);border:1px solid var(--line);padding:10px 18px;font-size:13px}
 .btn-ghost:hover{color:var(--cream);border-color:var(--line-2)}
-
-/* ---------------------------------------------------------------- 게이트 */
-.gate{display:none}
-.gate-locked .gate{
-  display:grid;place-items:center;
-  position:fixed;inset:0;z-index:900;
-  padding:24px;
-  background:
-    radial-gradient(700px 420px at 50% 30%, rgba(233,226,58,.12), transparent 65%),
-    rgba(5,12,9,.94);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-}
-.gate.is-out{opacity:0;transition:opacity .55s ease;pointer-events:none}
-.gate-card{
-  width:100%;max-width:400px;
-  background:linear-gradient(170deg,#f8f3e3,#eee5cf);
-  color:#12251d;
-  border-radius:24px;
-  padding:30px 30px 24px;
-  text-align:center;
-  box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(233,226,58,.4);
-  animation:gateIn .45s cubic-bezier(.2,.8,.2,1) both;
-}
-@keyframes gateIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.gate-art{display:flex;justify-content:center;margin-bottom:8px}
-.gate-cap{margin:0 0 6px;font-size:11px;letter-spacing:.18em;font-weight:800;color:#7b6d3e}
-.gate-card h2{margin:0 0 6px;font-size:22px;line-height:1.35;letter-spacing:-.02em}
-.gate-sub{margin:0 0 20px;font-size:13.5px;color:#5d6a60}
-.gate-form{display:flex;flex-direction:column;gap:10px}
-.gate-form input{
-  width:100%;padding:14px 16px;border-radius:12px;
-  border:1px solid #d8cdb0;background:#fffdf6;color:#12251d;
-  font-size:15px;
-}
-.gate-form input:focus{outline:none;border-color:#b3ad2a;box-shadow:0 0 0 3px rgba(180,175,40,.25)}
-.gate-form .btn{width:100%;padding:14px 20px;border-radius:12px}
-.gate-err{margin:12px 0 0;font-size:13px;font-weight:800;color:#b3261e}
-.gate-err.is-shake{animation:shake .32s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.gate-foot{margin:18px 0 0;font-size:10.5px;letter-spacing:.22em;color:#9a8d68;font-weight:800}
-
-.gate-welcome{
-  position:fixed;inset:0;z-index:910;display:grid;place-items:center;
-  background:rgba(5,12,9,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  opacity:0;transition:opacity .5s ease;pointer-events:none;
-}
-.gate-welcome.is-on{opacity:1}
-.gate-welcome.is-out{opacity:0}
-.gate-welcome p{margin:0;text-align:center;font-size:clamp(22px,5vw,34px);line-height:1.5;letter-spacing:-.02em;color:var(--cream)}
-.gate-welcome b{color:var(--yellow);font-size:1.25em}
 
 /* ---------------------------------------------------------------- 상단 */
 .top{position:sticky;top:0;z-index:60;background:rgba(8,23,18,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
