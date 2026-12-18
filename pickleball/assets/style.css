@@ -482,3 +482,80 @@ section{padding:46px 0}
 .tc-body b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
 .tc-body p{margin:4px 0 0;font-size:12.5px;line-height:1.62;color:var(--cream-dim);word-break:keep-all}
 @media (max-width:520px){.tactic-item{flex-direction:column;gap:6px}.tc-tag{align-self:flex-start}}
+
+/* ================================================================ 분석 모드 탭 (자세 분석 ↔ 게임 분석) */
+.mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.mode-tab{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:13px 15px;border-radius:16px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(246,241,224,.035);color:var(--cream-dim);text-align:left;
+  transition:border-color .15s,background .15s,color .15s,transform .1s;
+}
+.mode-tab:hover{border-color:var(--line-2);color:var(--cream)}
+.mode-tab:active{transform:translateY(1px)}
+.mode-tab .mt-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(233,226,58,.10);color:var(--cream-mute);border:1px solid var(--line)}
+.mode-tab[data-mode="game"] .mt-ico{background:rgba(143,211,182,.10)}
+.mode-tab .mt-txt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.3}
+.mode-tab .mt-txt b{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+.mode-tab .mt-txt em{font-style:normal;font-size:11px;font-weight:600;color:var(--cream-mute);line-height:1.4}
+.mode-tab.is-on[data-mode="pose"]{border-color:rgba(233,226,58,.7);background:linear-gradient(160deg,rgba(233,226,58,.16),rgba(18,50,39,.6));color:var(--cream);box-shadow:0 16px 34px -24px rgba(233,226,58,.85)}
+.mode-tab.is-on[data-mode="pose"] .mt-ico{background:var(--yellow);color:#12231a;border-color:var(--yellow)}
+.mode-tab.is-on[data-mode="pose"] .mt-txt em{color:rgba(246,241,224,.68)}
+.mode-tab.is-on[data-mode="game"]{border-color:rgba(143,211,182,.7);background:linear-gradient(160deg,rgba(143,211,182,.16),rgba(18,50,39,.6));color:var(--cream);box-shadow:0 16px 34px -24px rgba(143,211,182,.85)}
+.mode-tab.is-on[data-mode="game"] .mt-ico{background:var(--mint);color:#08231a;border-color:var(--mint)}
+.mode-tab.is-on[data-mode="game"] .mt-txt em{color:rgba(246,241,224,.68)}
+.mode-note{margin:0 0 14px;font-size:12px;color:var(--cream-mute);line-height:1.55}
+.mode-note b{color:var(--cream-dim)}
+@media (max-width:640px){.mode-tabs{grid-template-columns:1fr}}
+
+/* ================================================================ 리포트 모드 탭 */
+.report-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;margin:0 0 14px;border-radius:18px;background:rgba(8,23,18,.62);border:1px solid var(--line)}
+.rtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:10px 10px;border-radius:13px;border:1px solid transparent;background:transparent;color:var(--cream-dim);cursor:pointer;text-align:center;line-height:1.3;transition:background .15s,color .15s,border-color .15s}
+.rtab b{font-size:14px;font-weight:900;letter-spacing:-.02em}
+.rtab em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--cream-mute)}
+.rtab:hover{color:var(--cream);border-color:var(--line-2)}
+.rtab.is-on[data-rmode="pose"]{background:var(--yellow);color:#12231a;border-color:var(--yellow);box-shadow:0 12px 24px -16px rgba(233,226,58,.8)}
+.rtab.is-on[data-rmode="pose"] em{color:rgba(18,35,26,.7)}
+.rtab.is-on[data-rmode="game"]{background:var(--mint);color:#08231a;border-color:var(--mint);box-shadow:0 12px 24px -16px rgba(143,211,182,.8)}
+.rtab.is-on[data-rmode="game"] em{color:rgba(8,35,26,.7)}
+@media (max-width:520px){.rtab em{display:none}.rtab b{font-size:13px}}
+
+/* ================================================================ 선수 선택 칩 */
+.player-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px}
+.pc-cap{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--cream-mute);margin-right:2px}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:rgba(246,241,224,.04);color:var(--cream-dim);font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.2;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
+.pchip:hover{border-color:var(--pc);color:var(--cream)}
+.pchip .pdot{width:9px;height:9px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px var(--pc-soft);flex:none}
+.pchip em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--cream-mute);margin-left:1px}
+.pchip.is-on{border-color:var(--pc);background:var(--pc-soft);color:var(--cream);box-shadow:0 10px 22px -16px var(--pc)}
+.pchip.is-on em{color:rgba(246,241,224,.65)}
+
+/* ================================================================ 게임 분석 선수 비교 요약 */
+.game-summary{margin-bottom:16px}
+.gsum-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.gsum-head h3{margin:0;font-size:20px;letter-spacing:-.025em;font-weight:900}
+.gsum-sub{margin:4px 0 0;font-size:12px;color:var(--cream-mute);line-height:1.55}
+.gsum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.gsum-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 15px;border-radius:16px;border:1.5px solid var(--line);background:rgba(246,241,224,.035);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.gsum-card:hover{border-color:var(--pc);transform:translateY(-1px)}
+.gsum-card.is-on{border-color:var(--pc);background:linear-gradient(160deg,var(--pc-soft),rgba(246,241,224,.03));box-shadow:0 16px 34px -26px var(--pc)}
+.gs-top{display:flex;align-items:center;gap:9px;min-width:0}
+.gs-badge{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--pc);color:#10241b;font-size:15px;font-weight:900;line-height:1}
+.gs-name{font-size:13.5px;font-weight:900;letter-spacing:-.01em;min-width:0}
+.gs-name em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--cream-mute)}
+.gs-score{margin-left:auto;flex:none;font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--pc);font-variant-numeric:tabular-nums}
+.gs-score small{font-size:10.5px;font-weight:700;color:var(--cream-mute);margin-left:1px}
+.gs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gs-stat{min-width:0;padding:7px 8px;border-radius:10px;background:rgba(8,23,18,.42);border:1px solid var(--line)}
+.gs-stat span{display:block;font-size:9.5px;font-weight:800;color:var(--cream-mute);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-stat b{display:block;font-size:13px;font-weight:900;color:var(--cream);font-variant-numeric:tabular-nums;line-height:1.35}
+.gs-stat b small{font-size:9.5px;font-weight:700;color:var(--cream-mute);margin-left:1px}
+.gs-barrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--cream-mute)}
+.gs-bar{flex:1;height:5px;border-radius:999px;background:rgba(246,241,224,.1);overflow:hidden}
+.gs-bar i{display:block;height:100%;border-radius:999px;background:var(--pc)}
+.player-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.ptab{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line-2);background:rgba(246,241,224,.04);color:var(--cream-dim);font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.2;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
+.ptab:hover{border-color:var(--pc);color:var(--cream)}
+.ptab.is-on{border-color:var(--pc);background:var(--pc-soft);color:var(--cream);box-shadow:0 10px 22px -16px var(--pc)}
+.game-player-note{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font-size:11.5px;font-weight:700;color:var(--cream-mute)}
+.game-player-note .pdot{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
+@media (max-width:520px){.gsum-grid{grid-template-columns:1fr}.gs-stats{gap:5px}}
