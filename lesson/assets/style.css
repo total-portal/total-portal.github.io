@@ -30,6 +30,11 @@ body {
 h1, h2, h3 { margin: 0; letter-spacing: -.02em; }
 a { color: inherit; }
 button { font-family: inherit; }
+/* 입력·텍스트 영역은 선택·길게 누르기·붙여넣기를 항상 허용 */
+input, textarea, select, [contenteditable] {
+  -webkit-user-select: text; user-select: text;
+  -webkit-touch-callout: default;
+}
 ::selection { background: var(--gold); color: var(--deep); }
 
 .btn {
@@ -137,6 +142,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 }
 .todaychip { margin-left: 2px; }
 .sharechip { border-color: #c9a96b; background: #fbf3dd; color: #5c4a1e; }
+.pastechip { border-color: #c9a96b; background: #fbf3dd; color: #5c4a1e; }
 
 .cal-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--r);
