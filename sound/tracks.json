@@ -1,11 +1,11 @@
 {
   "site": "사운드랩 SOUND LAB",
   "owner": "MOA LAB",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "note": "쇼츠·영상에 쓰는 오리지널 AI 음원 창고. 모든 곡은 이 사이트를 위해 새로 생성한 곡이며 기성 음원 샘플을 쓰지 않았습니다.",
-  "count": 17,
-  "totalSeconds": 2253.5,
-  "totalLabel": "37분 34초",
+  "count": 23,
+  "totalSeconds": 3081.4,
+  "totalLabel": "51분 21초",
   "tracks": [
     {
       "no": 1,
@@ -1065,6 +1065,322 @@
           "label": "킬링파트 3",
           "rec": true,
           "note": "마지막 테마 — 같은 목관 멜로디가 한 번 더 도는 20초"
+        }
+      ]
+    },
+    {
+      "no": 18,
+      "id": "track-18",
+      "title": "구름 너머로 날아",
+      "titleEn": "Fly Beyond the Clouds",
+      "genre": "피아노·오케스트라 비행 모험곡",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "설렘 · 벅참 · 웅장함",
+      "use": "설렘·모험·비행 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "설렘·비행 오케스트라"
+      ],
+      "kind": "bgm",
+      "seconds": 132.26,
+      "duration": "2:12",
+      "file": "tracks/track-18.mp3",
+      "cover": "assets/covers/track-18.jpg",
+      "bytes": 3181960,
+      "kbps": 192,
+      "downloadName": "사운드랩-18-구름-너머로-날아.mp3",
+      "highlight": {
+        "start": 99,
+        "end": 119,
+        "note": "마지막 테마 — 오케스트라가 가장 웅장하게 차오르는 20초"
+      },
+      "credit": "Music: 사운드랩 – 구름 너머로 날아 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 피아노와 현악의 시그니처 멜로디로 시작해 같은 8마디 테마가 세 번 이상 반복되고, 회차마다 음량이 커지며 마지막에 가장 웅장하게 터집니다. 하늘과 구름을 가르는 비행·모험·설렘 영상에 그대로 얹기 좋습니다.",
+      "hookRepeat": 3,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 22,
+          "end": 42,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 73,
+          "end": 93,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 99,
+          "end": 119,
+          "label": "킬링파트 3",
+          "rec": true,
+          "note": "마지막 테마 — 오케스트라가 가장 웅장하게 차오르는 20초"
+        }
+      ]
+    },
+    {
+      "no": 19,
+      "id": "track-19",
+      "title": "햇살 가득 마을 길",
+      "titleEn": "Sunny Town Lane",
+      "genre": "목관·피치카토 흥겨운 랩소디",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "기쁨 · 밝음 · 경쾌함",
+      "use": "기쁠 때·축하·일상 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "기쁠 때 경쾌 랩소디"
+      ],
+      "kind": "bgm",
+      "seconds": 132.83,
+      "duration": "2:13",
+      "file": "tracks/track-19.mp3",
+      "cover": "assets/covers/track-19.jpg",
+      "bytes": 3195752,
+      "kbps": 192,
+      "downloadName": "사운드랩-19-햇살-가득-마을-길.mp3",
+      "highlight": {
+        "start": 107,
+        "end": 127,
+        "note": "마지막 반복 — 목관과 피치카토가 가장 신나게 터지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 햇살 가득 마을 길 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 오보에·플루트 시그니처 멜로디로 시작해 같은 8마디 테마가 네 번 반복되는 밝고 경쾌한 곡입니다. 햇살 아래 마을을 달리는 듯한 기분 좋은 소식·축하·일상 브이로그 쇼츠 BGM에 어울립니다.",
+      "hookRepeat": 4,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 1,
+          "end": 21,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 33,
+          "end": 53,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 81,
+          "end": 101,
+          "label": "킬링파트 3"
+        },
+        {
+          "start": 107,
+          "end": 127,
+          "label": "킬링파트 4",
+          "rec": true,
+          "note": "마지막 반복 — 목관과 피치카토가 가장 신나게 터지는 20초"
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "id": "track-20",
+      "title": "비 오는 창가의 편지",
+      "titleEn": "Letter by the Rainy Window",
+      "genre": "피아노·첼로 서정 발라드",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "슬픔 · 애틋함 · 아련함",
+      "use": "슬플 때·이별·감성 스토리 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "슬플 때 피아노·첼로"
+      ],
+      "kind": "bgm",
+      "seconds": 159.03,
+      "duration": "2:39",
+      "file": "tracks/track-20.mp3",
+      "cover": "assets/covers/track-20.jpg",
+      "bytes": 3824572,
+      "kbps": 192,
+      "downloadName": "사운드랩-20-비-오는-창가의-편지.mp3",
+      "highlight": {
+        "start": 123,
+        "end": 143,
+        "note": "마지막 테마 — 첼로와 피아노가 가장 애절하게 번지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 비 오는 창가의 편지 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 피아노 시그니처 멜로디로 시작해 같은 8마디 테마가 네 번 반복되고, 그 아래 애틋한 첼로 솔로와 스트링이 계속 깔립니다. 비 오는 날 창가·이별·슬픈 감성 스토리 영상에 어울립니다.",
+      "hookRepeat": 4,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 11,
+          "end": 31,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 48,
+          "end": 68,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 86,
+          "end": 106,
+          "label": "킬링파트 3"
+        },
+        {
+          "start": 123,
+          "end": 143,
+          "label": "킬링파트 4",
+          "rec": true,
+          "note": "마지막 테마 — 첼로와 피아노가 가장 애절하게 번지는 20초"
+        }
+      ]
+    },
+    {
+      "no": 21,
+      "id": "track-21",
+      "title": "초록 숲의 위로",
+      "titleEn": "Comfort of the Green Forest",
+      "genre": "피아노·플루트 포근한 노스탤지어",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "위로 · 평온 · 포근함",
+      "use": "위로·평온·힐링 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "위로·평온 피아노"
+      ],
+      "kind": "bgm",
+      "seconds": 131.66,
+      "duration": "2:12",
+      "file": "tracks/track-21.mp3",
+      "cover": "assets/covers/track-21.jpg",
+      "bytes": 3167540,
+      "kbps": 192,
+      "downloadName": "사운드랩-21-초록-숲의-위로.mp3",
+      "highlight": {
+        "start": 94,
+        "end": 114,
+        "note": "마지막 테마 — 플루트와 피아노가 가장 포근하게 어우러지는 20초"
+      },
+      "credit": "Music: 사운드랩 – 초록 숲의 위로 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 피아노 시그니처 멜로디로 시작해 같은 8마디 테마가 세 번 반복되고, 플루트가 그 위에 부드럽게 겹칩니다. 여름 시골길·초록 숲·산들바람처럼 잔잔히 마음을 어루만지는 위로·평온 영상에 어울립니다.",
+      "hookRepeat": 3,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 16,
+          "end": 36,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 55,
+          "end": 75,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 94,
+          "end": 114,
+          "label": "킬링파트 3",
+          "rec": true,
+          "note": "마지막 테마 — 플루트와 피아노가 가장 포근하게 어우러지는 20초"
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "id": "track-22",
+      "title": "별빛과 반딧불 왈츠",
+      "titleEn": "Starlight and Firefly Waltz",
+      "genre": "오르골·현악 몽환 왈츠",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "밤 · 신비 · 몽환",
+      "use": "밤·별빛·마법 감성 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "밤·신비 몽환 왈츠"
+      ],
+      "kind": "bgm",
+      "seconds": 136.39,
+      "duration": "2:16",
+      "file": "tracks/track-22.mp3",
+      "cover": "assets/covers/track-22.jpg",
+      "bytes": 3281016,
+      "kbps": 192,
+      "downloadName": "사운드랩-22-별빛과-반딧불-왈츠.mp3",
+      "highlight": {
+        "start": 96,
+        "end": 116,
+        "note": "마지막 왈츠 — 오르골이 가장 맑게 도는 20초"
+      },
+      "credit": "Music: 사운드랩 – 별빛과 반딧불 왈츠 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 오르골 같은 첼레스타 시그니처 멜로디로 시작해 같은 8마디 왈츠 테마가 세 번 반복됩니다. 별빛과 반딧불이가 흐르는 밤·신비·마법 감성 영상에 어울립니다.",
+      "hookRepeat": 3,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 24,
+          "end": 44,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 72,
+          "end": 92,
+          "label": "킬링파트 2"
+        },
+        {
+          "start": 96,
+          "end": 116,
+          "label": "킬링파트 3",
+          "rec": true,
+          "note": "마지막 왈츠 — 오르골이 가장 맑게 도는 20초"
+        }
+      ]
+    },
+    {
+      "no": 23,
+      "id": "track-23",
+      "title": "노을 지는 집으로",
+      "titleEn": "Homeward at Sunset",
+      "genre": "오케스트라 엔딩 발라드",
+      "vocal": "인스트루멘털 (보컬 없음)",
+      "mood": "노을 · 엔딩 · 여운",
+      "use": "노을·엔딩·회고 쇼츠 BGM",
+      "tags": [
+        "지브리 감성 BGM",
+        "노을·엔딩 오케스트라"
+      ],
+      "kind": "bgm",
+      "seconds": 135.76,
+      "duration": "2:16",
+      "file": "tracks/track-23.mp3",
+      "cover": "assets/covers/track-23.jpg",
+      "bytes": 3265969,
+      "kbps": 192,
+      "downloadName": "사운드랩-23-노을-지는-집으로.mp3",
+      "highlight": {
+        "start": 80,
+        "end": 100,
+        "note": "마지막 반복 테마 — 오케스트라가 가장 따뜻하게 차오르는 20초"
+      },
+      "credit": "Music: 사운드랩 – 노을 지는 집으로 (AI 오리지널)",
+      "lyrics": null,
+      "lyricsNote": "보컬이 없는 인스트루멘털 곡입니다. 전주 없이 0초부터 피아노와 현악의 시그니처 멜로디로 시작해 같은 8마디 테마가 두 번 크게 반복되고, 마지막에는 오케스트라가 가장 크게 차오르며 마무리됩니다. 노을·하루의 끝·엔딩 크레딧·회고 영상에 어울립니다.",
+      "hookRepeat": 2,
+      "hookLabel": "킬링파트",
+      "highlights": [
+        {
+          "start": 29,
+          "end": 49,
+          "label": "킬링파트 1"
+        },
+        {
+          "start": 80,
+          "end": 100,
+          "label": "킬링파트 2",
+          "rec": true,
+          "note": "마지막 반복 테마 — 오케스트라가 가장 따뜻하게 차오르는 20초"
+        },
+        {
+          "start": 116,
+          "end": 136,
+          "label": "킬링파트 3"
         }
       ]
     }
