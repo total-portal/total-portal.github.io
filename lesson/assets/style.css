@@ -163,7 +163,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .mwd.sun { color: var(--red); }
 .mwd.sat { color: var(--blue); }
 .mcell {
-  position: relative; min-height: 104px; padding: 21px 5px 5px; background: #fff;
+  position: relative; min-height: 112px; padding: 22px 5px 5px; background: #fff;
   border-right: 1px solid #dcd5c4; border-bottom: 1px solid #dcd5c4;
   display: flex; flex-direction: column; gap: 1px; cursor: pointer;
 }
@@ -185,12 +185,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .ml {
   display: block; width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer;
   padding: 1px 1px; border-radius: 4px; color: #14231e;
-  font-size: clamp(8.4px, 1.12vw, 12px); line-height: 1.38; letter-spacing: -.02em;
-  font-variant-numeric: tabular-nums;
+  font-size: clamp(8.4px, 1.25vw, 13px); line-height: 1.38; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: normal;
 }
 .ml:hover { background: #efe6cf; }
 .ml-i { font-weight: 800; color: #39473f; }
-.ml-time { font-weight: 700; color: #0f2a22; }
+.ml-time { font-weight: 700; color: #0f2a22; white-space: nowrap; }
 .ml-name { font-weight: 800; }
 .ml-r { font-weight: 700; color: #6b5a2d; }
 .ml-ed { font-style: normal; font-weight: 700; color: var(--gold-d); font-size: .92em; }
