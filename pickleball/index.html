@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피클볼 랩 — 영상 한 편으로 AI 피클볼 자세 분석 | 모아랩</title>
+<meta name="description" content="피클볼 플레이 영상을 올리면 브라우저 안에서 AI가 33개 관절을 추적해 준비 자세·스윙 팔꿈치·코어 회전·풋워크·시선 안정성 5대 지표를 분석합니다. 부족한 점 TOP 3와 그 순간의 타임스탬프, 맞춤 연습 드릴, 결과 PNG까지. 100% 무료, 영상은 기기 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#0b1f18">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="피클볼 랩 — 영상 한 편으로 내 피클볼 자세를 AI 코치가 봅니다">
+<meta property="og:description" content="영상을 올리면 브라우저 안에서 돌아가는 무료 AI가 5대 지표를 수치로 분석하고, 부족한 점 TOP 3 · 그 순간 타임스탬프 · 맞춤 연습 드릴까지 처방합니다.">
+<meta property="og:url" content="https://total-portal.github.io/pickleball/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://total-portal.github.io/pickleball/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f18'/%3E%3Ccircle cx='21' cy='11' r='4.2' fill='%23e9e23a'/%3E%3Ccircle cx='19.8' cy='10' r='.8' fill='%230b1f18'/%3E%3Ccircle cx='22.4' cy='11.8' r='.8' fill='%230b1f18'/%3E%3Cpath d='M8 24l8-8' stroke='%23f6f1e0' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='6.2' y='21.4' width='7' height='7' rx='2.2' transform='rotate(45 9.7 24.9)' fill='%23f6f1e0'/%3E%3C/svg%3E">
+<script>try{if(sessionStorage.getItem("pb.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}</script>
+<link rel="stylesheet" href="assets/style.css?v=20261218a">
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-art" aria-hidden="true">
+      <svg viewBox="0 0 64 48" width="76" height="57"><circle cx="46" cy="14" r="9" fill="#d9d321"/><circle cx="43" cy="12" r="1.4" fill="#14231d"/><circle cx="48" cy="13" r="1.4" fill="#14231d"/><circle cx="46" cy="17" r="1.4" fill="#14231d"/><circle cx="50" cy="18" r="1.4" fill="#14231d"/><rect x="8" y="34" width="14" height="14" rx="4" transform="rotate(-38 15 41)" fill="#14231d"/><rect x="16" y="27" width="4.6" height="13" rx="2" transform="rotate(-38 18.3 33.5)" fill="#8a7a4f"/></svg>
+    </span>
+    <p class="gate-cap">PICKLEBALL LAB · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 피클볼 분석실입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-yellow" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
+<a class="skip" href="#analyze">분석실로 바로가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://total-portal.github.io/" aria-label="모아랩으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><circle cx="21.5" cy="10.5" r="4" fill="#0b1f18"/><path d="M8.5 23.5l7-7" stroke="#0b1f18" stroke-width="2.6" stroke-linecap="round"/><rect x="6.8" y="21.3" width="6.2" height="6.2" rx="2" transform="rotate(45 9.9 24.4)" fill="#0b1f18"/></svg>
+      </span>
+      <span class="brand-txt"><strong>피클볼 랩</strong><em>PICKLEBALL LAB</em></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#analyze">분석실</a>
+      <a href="#report" id="navReport" hidden>리포트</a>
+      <a href="#history">기록</a>
+      <a href="#guide">지표 안내</a>
+      <a href="https://total-portal.github.io/" class="top-home">모아랩</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 07 · PICKLEBALL LAB</p>
+        <h1>영상 한 편으로,<br><span class="hero-accent">피클볼 자세를 AI 코치가 봅니다.</span></h1>
+        <p class="lede">플레이 영상을 올리면 브라우저 안에서 도는 무료 AI가 <b>33개 관절</b>을 프레임마다 추적합니다. 준비 자세부터 스윙 팔꿈치, 코어 회전, 풋워크, 시선 안정성까지 <b>5대 지표를 수치로</b> 짚고, 부족한 점 TOP 3는 <b>그 순간의 타임스탬프</b>로 바로 되돌려 보여 드립니다. 마지막으로 오늘부터 할 수 있는 <b>맞춤 연습 드릴</b>까지 처방합니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#analyze">영상 분석 시작
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-line" type="button" id="heroDemo">샘플 데모 체험</button>
+        </div>
+        <ul class="hero-stats">
+          <li><b>33</b><span>관절 추적</span></li>
+          <li><b>5</b><span>핵심 지표</span></li>
+          <li><b>0원</b><span>100% 무료</span></li>
+          <li><b>기기 내</b><span>영상 유출 없음</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 380" class="court-svg" role="presentation">
+          <defs>
+            <linearGradient id="courtBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#14503f"/><stop offset="1" stop-color="#0e3a2d"/>
+            </linearGradient>
+            <radialGradient id="ballGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#e9e23a" stop-opacity=".45"/><stop offset="1" stop-color="#e9e23a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="14" y="14" width="412" height="352" rx="26" fill="#0b2119" stroke="rgba(246,241,224,.12)"/>
+          <rect x="64" y="34" width="312" height="312" rx="8" fill="url(#courtBg)" stroke="rgba(246,241,224,.7)" stroke-width="2.2"/>
+          <line x1="64" y1="112" x2="376" y2="112" stroke="rgba(246,241,224,.75)" stroke-width="2"/>
+          <line x1="64" y1="268" x2="376" y2="268" stroke="rgba(246,241,224,.75)" stroke-width="2"/>
+          <line x1="64" y1="190" x2="376" y2="190" stroke="#e9e23a" stroke-width="3" stroke-dasharray="9 7"/>
+          <line x1="220" y1="112" x2="220" y2="190" stroke="rgba(246,241,224,.75)" stroke-width="2"/>
+          <line x1="220" y1="268" x2="220" y2="346" stroke="rgba(246,241,224,.75)" stroke-width="2"/>
+          <!-- 근접 선수 스켈레톤 -->
+          <g stroke="#e9e23a" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M222 300 L222 268"/>
+            <path d="M222 268 L198 248 L192 276"/>
+            <path d="M222 268 L248 250 L262 262"/>
+            <path d="M210 268 L200 250 L212 240 L222 268"/>
+            <path d="M234 268 L244 250 L238 228 L222 268"/>
+            <path d="M222 300 L198 322 L196 342"/>
+            <path d="M222 300 L248 320 L252 342"/>
+          </g>
+          <g fill="#f6f1e0">
+            <circle cx="222" cy="252" r="7"/>
+            <circle cx="222" cy="268" r="4"/><circle cx="210" cy="268" r="4"/><circle cx="234" cy="268" r="4"/>
+            <circle cx="200" cy="250" r="4"/><circle cx="244" cy="250" r="4"/>
+            <circle cx="198" cy="322" r="4"/><circle cx="248" cy="320" r="4"/>
+          </g>
+          <circle cx="268" cy="232" r="8" fill="#e9e23a" stroke="#0b1f18" stroke-width="2"/>
+          <!-- 상대 선수 -->
+          <g stroke="rgba(143,211,182,.85)" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M196 128 L196 150 L180 138"/>
+            <path d="M196 150 L212 138"/>
+            <path d="M196 128 L184 102 L180 82"/>
+            <path d="M196 128 L208 104 L206 84"/>
+          </g>
+          <g fill="#8fd3b6"><circle cx="196" cy="118" r="5"/></g>
+          <!-- 공 궤적 -->
+          <circle cx="318" cy="92" r="46" fill="url(#ballGlow)"/>
+          <circle cx="318" cy="92" r="13" fill="#e9e23a"/>
+          <g fill="#0e3a2d"><circle cx="314" cy="88" r="1.8"/><circle cx="321" cy="89" r="1.8"/><circle cx="316" cy="95" r="1.8"/><circle cx="323" cy="96" r="1.8"/><circle cx="319" cy="99" r="1.8"/></g>
+          <path d="M262 232 Q292 170 304 108" fill="none" stroke="rgba(233,226,58,.6)" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
+          <g class="hero-tag"><rect x="78" y="46" width="106" height="26" rx="13" fill="rgba(11,31,24,.72)" stroke="rgba(233,226,58,.55)"/><text x="131" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e9e23a" letter-spacing="1">AI POSE · 33</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab" id="analyze">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">ANALYZE · STEP 01</p>
+          <h2>플레이 영상을 올려 주세요</h2>
+        </div>
+        <p class="sec-side">영상은 <b>이 브라우저 안에서만</b> 분석됩니다.<br>서버로 올라가거나 저장되지 않습니다.</p>
+      </header>
+
+      <div class="upload-grid">
+        <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="피클볼 플레이 영상 선택">
+          <span class="drop-ico" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="M20 19.5l9 4.5-9 4.5z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <strong>영상을 여기로 끌어다 놓거나 눌러서 선택</strong>
+          <span class="drop-sub">MP4 · MOV · WebM &nbsp;·&nbsp; 10~60초 영상이 가장 빠르고 정확합니다</span>
+          <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/*" hidden>
+        </div>
+        <aside class="upload-side">
+          <button type="button" class="btn btn-line" id="btnDemo">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.4.5-1.1 0-1.4L7.9 3.5c-.6-.4-1.4 0-1.4.7z" fill="currentColor"/></svg>
+            샘플 데모로 먼저 체험하기
+          </button>
+          <ul class="mini-tips">
+            <li><b>촬영 팁</b> 머리부터 발끝까지 전신이 화면에 크게 잡히게</li>
+            <li><b>카메라</b> 정면 또는 후면 고정 · 흔들림 없이</li>
+            <li><b>길이</b> 10~60초면 5대 지표가 충분히 잡힙니다</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="progress-panel" id="progressPanel" hidden>
+        <div class="progress-top"><b id="progressTitle">분석 준비 중…</b><span id="progressPct">0%</span></div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <ol class="progress-steps" id="progressSteps">
+          <li data-step="load">영상 불러오기</li>
+          <li data-step="model">AI 포즈 모델 준비</li>
+          <li data-step="detect">프레임별 33개 관절 추출</li>
+          <li data-step="calc">5대 지표 · 처방 계산</li>
+        </ol>
+        <p class="progress-note" id="progressNote">첫 분석은 AI 모델을 내려받느라 10~20초 정도 걸릴 수 있습니다. 영상은 기기 밖으로 나가지 않습니다.</p>
+      </div>
+
+      <div class="error-box" id="errorBox" role="alert" hidden></div>
+
+      <div class="stage-panel" id="stagePanel" hidden>
+        <div class="stage-head">
+          <div>
+            <p class="stage-eyebrow" id="stageEyebrow">REPLAY · 자세 오버레이</p>
+            <h3 id="stageTitle">분석 영상</h3>
+          </div>
+          <div class="stage-chips">
+            <span class="chip" id="chipFrames">프레임 0</span>
+            <span class="chip" id="chipConf">포즈 인식률 —</span>
+            <span class="chip chip-demo" id="chipDemo" hidden>샘플 데모 · 가상 수치</span>
+          </div>
+        </div>
+        <div class="video-shell" id="videoShell">
+          <video id="video" playsinline muted preload="auto" hidden></video>
+          <canvas id="overlay" aria-label="관절 스켈레톤 오버레이"></canvas>
+          <div class="stage-hud" id="stageHud" hidden></div>
+        </div>
+        <div class="player-bar">
+          <button class="pbtn" id="playBtn" type="button" aria-label="재생"><span class="p-ico">▶</span><span class="p-txt">재생</span></button>
+          <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+          <span class="ptime" id="timeLabel">0:00 / 0:00</span>
+          <label class="skel-toggle"><input type="checkbox" id="chkSkel" checked> <span>스켈레톤</span></label>
+        </div>
+        <p class="stage-note" id="stageNote">재생하면 분석된 프레임의 33개 관절이 영상 위에 겹쳐 보입니다. 리포트의 타임스탬프 버튼을 누르면 그 순간으로 바로 이동합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="report-sec" id="report" hidden>
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">COACH REPORT · STEP 02</p>
+          <h2>AI 코치 리포트</h2>
+        </div>
+        <p class="sec-side" id="reportMeta">—</p>
+      </header>
+      <div id="reportMount"></div>
+    </div>
+  </section>
+
+  <section class="history" id="history">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">MY LOG</p>
+          <h2>내 분석 기록</h2>
+        </div>
+        <p class="sec-side">같은 기기·브라우저에 날짜별로 쌓입니다.<br>최근 20건까지 보관합니다.</p>
+      </header>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">SCORING GUIDE</p>
+          <h2>무엇을 어떻게 보나요?</h2>
+        </div>
+        <p class="sec-side">모든 수치는 영상에서 추출한 33개 관절 좌표로<br>직접 계산합니다. 참고·연습용 지표입니다.</p>
+      </header>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="g-no">01</span>
+          <h3>준비 자세 <em>Ready Position</em></h3>
+          <p>스윙 전 스탠스 구간의 <b>무릎 굽힘 각도</b>와 <b>무게중심 높이</b>를 봅니다. 적정 무릎 각도는 110~140°, 섰을 때보다 무게중심을 10~15% 낮춘 자세가 이상적입니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="g-no">02</span>
+          <h3>스윙 팔꿈치 · 임팩트 <em>Swing</em></h3>
+          <p>손목 속도가 가장 빨라지는 임팩트 순간의 <b>팔꿈치 각도(적정 125~165°)</b>와 <b>손목 높이</b>를 봅니다. 임팩트가 어깨선보다 높거나 골반 아래로 처지면 감점입니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="g-no">03</span>
+          <h3>어깨–골반 회전 <em>Core Rotation</em></h3>
+          <p>스윙 구간에서 <b>어깨선이 회전한 각도</b>와 <b>골반선 회전</b>을 비교합니다. 어깨가 18° 이상 회전하고, 골반도 함께 따라와 비율이 1.0~2.2면 코어를 잘 쓴 것입니다.</p>        </article>
+        <article class="guide-card">
+          <span class="g-no">04</span>
+          <h3>스플릿 스텝 · 풋워크 <em>Footwork</em></h3>
+          <p>좌우 이동 거리를 분당으로 환산하고, 발이 순간적으로 벌어졌다 좁혀지는 <b>스플릿 스텝</b>이 스윙 전에 나왔는지 셉니다. 신장 기준 추정치(어깨–골반 0.5m)로 미터를 계산합니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="g-no">05</span>
+          <h3>머리 · 시선 안정성 <em>Head Stability</em></h3>
+          <p>타격 구간에서 <b>어깨 중심을 기준으로 머리(코)가 흔들린 범위</b>를 봅니다. 스윙 내내 4cm 안쪽이면 이상적이고, 흔들림이 클수록 공을 끝까지 보지 못한 것으로 봅니다.</p>
+        </article>
+        <article class="guide-card is-tip">
+          <span class="g-no">중요</span>
+          <h3>분석 한계와 개인정보</h3>
+          <p>2D 영상 한 각도에서 추정한 값이라 카메라 위치·가림·코덱에 따라 정확도가 달라집니다. 부상 진단이 아닌 연습 참고용입니다. 영상과 관절 좌표는 <b>어떤 서버로도 전송되지 않으며</b>, AI 모델(MediaPipe)만 공식 CDN에서 내려받습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="https://total-portal.github.io/" aria-label="모아랩으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="currentColor"/><circle cx="21.5" cy="10.5" r="4" fill="#0b1f18"/><path d="M8.5 23.5l7-7" stroke="#0b1f18" stroke-width="2.6" stroke-linecap="round"/><rect x="6.8" y="21.3" width="6.2" height="6.2" rx="2" transform="rotate(45 9.9 24.4)" fill="#0b1f18"/></svg>
+        </span>
+        <span class="brand-txt"><strong>피클볼 랩</strong><em>PICKLEBALL LAB</em></span>
+      </a>
+      <p>영상 한 편으로 보는 내 피클볼 자세.</p>
+    </div>
+    <div class="foot-meta">
+      <p>© <span id="year">2026</span> MOA LAB <span class="made-by">MADE BY JDG</span></p>
+      <p><a href="https://total-portal.github.io/">모아랩 서비스 목록으로</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.min.js?v=20261218a"></script>
+<script src="assets/counter.min.js?v=20261218a"></script>
+</body>
+</html>
