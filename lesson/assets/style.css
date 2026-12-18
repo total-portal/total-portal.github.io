@@ -124,7 +124,7 @@ input, textarea, select, [contenteditable] {
 main { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; }
 .panel { display: none; }
 .panel.is-on { display: block; }
-.panel[data-panel="history"], .panel[data-panel="bulk"], .panel[data-panel="kakao"],
+.panel[data-panel="history"], .panel[data-panel="kakao"],
 .panel[data-panel="members"], .panel[data-panel="setup"] { max-width: 760px; margin: 0 auto; }
 .phead { margin: 4px 0 12px; }
 .phead h2 { font-size: 19px; }
