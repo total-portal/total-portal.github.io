@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://total-portal.github.io/pickleball/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f18'/%3E%3Ccircle cx='21' cy='11' r='4.2' fill='%23e9e23a'/%3E%3Ccircle cx='19.8' cy='10' r='.8' fill='%230b1f18'/%3E%3Ccircle cx='22.4' cy='11.8' r='.8' fill='%230b1f18'/%3E%3Cpath d='M8 24l8-8' stroke='%23f6f1e0' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='6.2' y='21.4' width='7' height='7' rx='2.2' transform='rotate(45 9.7 24.9)' fill='%23f6f1e0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261219b">
+<link rel="stylesheet" href="assets/style.css?v=20261219d">
 </head>
 <body>
 
@@ -228,6 +228,13 @@
         <div class="video-shell" id="videoShell">
           <video id="video" playsinline muted preload="auto" hidden></video>
           <canvas id="overlay" aria-label="관절 스켈레톤 오버레이"></canvas>
+          <div class="pick-layer" id="pickLayer" hidden role="button" aria-label="분석할 선수 1명 누르기">
+            <div class="pick-banner" id="pickBanner">
+              <p class="pick-cap">STEP 1 · 내 선수 지정</p>
+              <p class="pick-main">분석할 선수 <b>1명</b>을 화면에서 콕 눌러 주세요</p>
+              <p class="pick-sub">누른 그 선수만 영상 끝까지 따라가며 자세와 경기 운영을 분석해요. 재생 바로 내가 잘 보이는 순간을 골라도 됩니다.</p>
+            </div>
+          </div>
           <div class="stage-hud" id="stageHud" hidden></div>
         </div>
         <div class="player-bar">
@@ -236,7 +243,13 @@
           <span class="ptime" id="timeLabel">0:00 / 0:00</span>
           <label class="skel-toggle"><input type="checkbox" id="chkSkel" checked> <span>스켈레톤</span></label>
         </div>
-        <p class="stage-note" id="stageNote">재생하면 분석된 프레임의 33개 관절이 영상 위에 겹쳐 보입니다. 여러 명이 나오면 <b>선수 A(노랑) · B(하늘) · C(민트) · D(코랄)</b> 색과 이름 배지로 구분합니다. 리포트의 타임스탬프 버튼을 누르면 그 순간으로 바로 이동합니다.</p>
+        <div class="pick-bar" id="pickBar" hidden>
+          <p class="pick-bar-txt" id="pickBarTxt">위 영상에서 <b>분석할 선수 1명</b>을 손가락으로 톡 눌러 주세요.</p>
+          <button class="btn btn-yellow pick-btn is-dim" id="btnPickStart" type="button">이 선수로 분석 시작</button>
+          <button class="btn btn-line pick-btn" id="btnPickReset" type="button">다시 찍기</button>
+          <label class="pick-auto"><input type="checkbox" id="chkAutoPick"> <span>자동으로 1명 잡기</span></label>
+        </div>
+        <p class="stage-note" id="stageNote">영상에서 <b>내가 뛰는 선수 1명</b>을 콕 누르면 그 선수만 영상 끝까지 따라가며 <b>33개 관절</b>을 겹쳐 보여 줍니다. 리포트의 타임스탬프 버튼을 누르면 그 순간으로 바로 이동합니다.</p>
       </div>
     </div>
   </section>
@@ -329,7 +342,7 @@
   </div>
 </footer>
 
-<script src="assets/app.min.js?v=20261219c"></script>
+<script src="assets/app.min.js?v=20261219d"></script>
 <script src="assets/counter.min.js?v=20261218f"></script>
 </body>
 </html>
