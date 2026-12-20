@@ -583,6 +583,12 @@ section{position:relative}
 .g-why{margin:8px 0 0;font-size:11.5px;color:var(--ink-mute);line-height:1.5}
 .shared-view{padding:18px 0 0}
 .shared-card{padding:22px 24px}
+body.shared-mode .hero,body.shared-mode .steps,body.shared-mode #inputCard,body.shared-mode #selectCard{display:none!important}
+body.shared-mode .shared-view{padding-top:22px}
+.shared-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.shared-banner .sh-banner-txt{min-width:0;flex:1 1 240px}
+.shared-banner .sh-title{margin-bottom:4px}
+.shared-banner .rc-sub{margin:0}
 .sh-title{margin:0;font-size:clamp(19px,2.4vw,24px);letter-spacing:-.03em}
 .sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .sh-person{padding:14px;border-radius:15px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
