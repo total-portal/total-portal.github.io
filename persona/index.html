@@ -19,10 +19,14 @@
 <link rel="canonical" href="https://total-portal.github.io/persona/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23140e2c'/%3E%3Cpath d='M16 5.5l2.2 5.9 5.9 2.2-5.9 2.2L16 21.7l-2.2-5.9-5.9-2.2 5.9-2.2z' fill='%23ff8fc7'/%3E%3Cpath d='M23.2 20.4v5.2M20.6 23h5.2' stroke='%238ee6d4' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
-(function(){try{var t=localStorage.getItem("personalab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
-try{if(sessionStorage.getItem("pl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
+/* 입장 게이트 스위치 — true: agumon 게이트 사용 / false: 게이트 없이 바로 입장 (2026-12-20 오늘만 해제, 복구 시 true) */
+window.PL_GATE_ENABLED = false;
 </script>
-<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<script>
+(function(){try{var t=localStorage.getItem("personalab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+try{if(window.PL_GATE_ENABLED!==false&&sessionStorage.getItem("pl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){if(window.PL_GATE_ENABLED!==false){document.documentElement.className+=" gate-locked";}}
+</script>
+<link rel="stylesheet" href="assets/style.css?v=20261220b">
 </head>
 <body>
 
@@ -295,7 +299,7 @@ try{if(sessionStorage.getItem("pl.gate")!=="1"){document.documentElement.classNa
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/counter.min.js?v=20261220a" defer></script>
-<script src="assets/app.min.js?v=20261220a"></script>
+<script src="assets/counter.min.js?v=20261220b" defer></script>
+<script src="assets/app.min.js?v=20261220b"></script>
 </body>
 </html>
