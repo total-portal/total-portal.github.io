@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>톡랩 — 카톡 대화 상대 판별·인물 프로필 분석 | 모아랩</title>
+<meta name="description" content="카카오톡 대화 내보내기 .txt 파일을 올리거나 붙여넣기만 하면, 대화 속 말투로 상대의 성품·인격·센스·추정 나이대·관계 온도를 한눈에 판별해 주는 무료 인물 프로필 분석기. 100% 브라우저 안에서만 분석하고 결과 리포트 PNG로 저장합니다.">
+<meta name="theme-color" content="#0d0f16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="톡랩 — 그 사람, 대화 속에 다 있어요">
+<meta property="og:description" content="카톡 대화 .txt 업로드·붙여넣기로 성품·인격·센스·추정 나이대·관계 온도·대화 유형 판별. 100% 브라우저 로컬 분석, 결과 PNG 저장.">
+<meta property="og:url" content="https://total-portal.github.io/talk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://total-portal.github.io/talk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fee500'/%3E%3Cpath d='M16 7c-5.2 0-9.4 3.4-9.4 7.6 0 2.4 1.4 4.6 3.6 6l-.9 3.4 3.9-2c.9.2 1.8.3 2.8.3 5.2 0 9.4-3.4 9.4-7.7S21.2 7 16 7z' fill='%2314151c'/%3E%3Ccircle cx='12.3' cy='14.8' r='1.15' fill='%23fee500'/%3E%3Ccircle cx='16' cy='14.8' r='1.15' fill='%23fee500'/%3E%3Ccircle cx='19.7' cy='14.8' r='1.15' fill='%23fee500'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem("talklab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
+</script>
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+</head>
+<body>
+
+<!-- 입장 게이트 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-bubble" aria-hidden="true">
+      <svg viewBox="0 0 64 54" width="58" height="50"><rect x="2" y="2" width="60" height="50" rx="16" fill="#fee500"/><path d="M18 50l4-9h10z" fill="#fee500"/><circle cx="21" cy="27" r="4" fill="#14151c"/><circle cx="32" cy="27" r="4" fill="#14151c"/><circle cx="43" cy="27" r="4" fill="#14151c"/></svg>
+    </span>
+    <p class="gate-cap">TALK LAB · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 톡 분석실입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-primary" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
+<a class="skip" href="#lab">대화 분석으로 바로가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="톡랩 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 7c-5.2 0-9.4 3.4-9.4 7.6 0 2.4 1.4 4.6 3.6 6l-.9 3.4 3.9-2c.9.2 1.8.3 2.8.3 5.2 0 9.4-3.4 9.4-7.7S21.2 7 16 7z" fill="#14151c"/><circle cx="12.3" cy="14.8" r="1.15" fill="currentColor"/><circle cx="16" cy="14.8" r="1.15" fill="currentColor"/><circle cx="19.7" cy="14.8" r="1.15" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-txt"><strong>톡랩</strong><em>TALK LAB</em></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#lab">대화 분석</a>
+      <a href="#guide">이용 안내</a>
+      <a href="https://total-portal.github.io/" class="top-home">모아랩</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="라이트/다크 테마 전환" title="테마 바꾸기">
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 09 · TALK LAB</p>
+        <h1>그 사람,<br><span class="hero-accent">대화 속에 다 있어요.</span></h1>
+        <p class="lede">카톡 대화 <b>.txt 파일을 올리거나 붙여넣기만</b> 하면 말투를 읽어 <b>성품·인격·센스·추정 나이대·관계 온도</b>까지 한 장의 인물 프로필로 정리해 드립니다. 상대가 나에게 어떤 마음인지, 어떤 사람인지 한눈에.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lab">내 대화 분석하기
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-line" type="button" id="heroDemo">데모로 먼저 보기</button>
+        </div>
+        <ul class="hero-stats">
+          <li><b>100%</b><span>브라우저 로컬 분석</span></li>
+          <li><b>3종</b><span>데모 예시</span></li>
+          <li><b>5관점</b><span>성품·예의·센스·나이·관계</span></li>
+          <li><b>PNG</b><span>결과 리포트 저장</span></li>
+        </ul>
+        <p class="hero-privacy"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 대화 내용은 <b>서버로 전송·저장되지 않습니다</b> — 전부 이 브라우저 안에서만 계산해요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 372" class="hero-svg" role="presentation">
+          <defs>
+            <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fee500"/><stop offset="1" stop-color="#ff9d5c"/>
+            </linearGradient>
+            <radialGradient id="tglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#fee500" stop-opacity=".22"/><stop offset="1" stop-color="#fee500" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="340" cy="70" r="130" fill="url(#tglow)"/>
+          <rect x="22" y="18" width="396" height="336" rx="26" fill="#161925" stroke="rgba(245,246,250,.12)"/>
+          <rect x="44" y="40" width="126" height="24" rx="12" fill="rgba(254,229,0,.14)" stroke="rgba(254,229,0,.5)"/>
+          <text x="107" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fee500" letter-spacing="1.2">TALK REPORT</text>
+          <text x="44" y="94" font-size="17" font-weight="800" fill="#f5f6fa">하은님 인물 프로필</text>
+          <text x="44" y="113" font-size="11" fill="rgba(245,246,250,.52)">다정·공감 직진형 · 추정 2030 직장인</text>
+          <g transform="translate(336 84)">
+            <circle r="42" fill="none" stroke="rgba(245,246,250,.12)" stroke-width="9"/>
+            <circle r="42" fill="none" stroke="url(#tg1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="215 264" transform="rotate(-90)"/>
+            <text y="3" text-anchor="middle" font-size="26" font-weight="900" fill="#f5f6fa">82</text>
+            <text y="19" text-anchor="middle" font-size="9" fill="rgba(245,246,250,.5)">관계 온도</text>
+          </g>
+          <g transform="translate(44 130)">
+            <rect x="0" y="0" width="82" height="54" rx="13" fill="#1d2131" stroke="rgba(75,224,176,.45)"/>
+            <text x="11" y="20" font-size="9" font-weight="700" fill="rgba(245,246,250,.5)">성품</text>
+            <text x="11" y="43" font-size="18" font-weight="900" fill="#4be0b0">A</text>
+            <text x="33" y="43" font-size="8.5" fill="rgba(245,246,250,.62)">배려·감사</text>
+            <rect x="90" y="0" width="82" height="54" rx="13" fill="#1d2131" stroke="rgba(124,196,255,.45)"/>
+            <text x="101" y="20" font-size="9" font-weight="700" fill="rgba(245,246,250,.5)">인격·예의</text>
+            <text x="101" y="43" font-size="18" font-weight="900" fill="#7cc4ff">A</text>
+            <text x="123" y="43" font-size="8.5" fill="rgba(245,246,250,.62)">존댓말</text>
+            <rect x="180" y="0" width="82" height="54" rx="13" fill="#1d2131" stroke="rgba(254,229,0,.45)"/>
+            <text x="191" y="20" font-size="9" font-weight="700" fill="rgba(245,246,250,.5)">센스</text>
+            <text x="191" y="43" font-size="18" font-weight="900" fill="#fee500">84</text>
+            <text x="219" y="43" font-size="8.5" fill="rgba(245,246,250,.62)">재치</text>
+            <rect x="270" y="0" width="82" height="54" rx="13" fill="#1d2131" stroke="rgba(255,157,92,.45)"/>
+            <text x="281" y="20" font-size="9" font-weight="700" fill="rgba(245,246,250,.5)">나이대</text>
+            <text x="281" y="43" font-size="15" font-weight="900" fill="#ff9d5c">2030</text>
+          </g>
+          <g transform="translate(44 200)">
+            <rect x="0" y="0" width="168" height="54" rx="15" fill="#fee500"/>
+            <path d="M0 8c0-4.4 3.6-8 8-8h20v54h-20c-4.4 0-8-3.6-8-8z" fill="#fee500"/>
+            <text x="16" y="23" font-size="10" font-weight="800" fill="#14151c">하은</text>
+            <text x="16" y="40" font-size="10.5" font-weight="700" fill="#14151c">오늘 뭐했어? 보고 싶었어 ㅋㅋ</text>
+            <rect x="176" y="0" width="176" height="54" rx="15" fill="#222739" stroke="rgba(245,246,250,.14)"/>
+            <text x="192" y="23" font-size="10" font-weight="800" fill="#7cc4ff">나</text>
+            <text x="192" y="40" font-size="10.5" font-weight="600" fill="rgba(245,246,250,.86)">그냥 집에 있었지 ㅋㅋ</text>
+          </g>
+          <g transform="translate(44 266)">
+            <rect x="0" y="0" width="352" height="66" rx="14" fill="#1d2131" stroke="rgba(245,246,250,.08)"/>
+            <text x="16" y="22" font-size="10" font-weight="800" fill="#fee500">한눈에 보는 요약</text>
+            <rect x="16" y="34" width="64" height="20" rx="10" fill="rgba(75,224,176,.16)"/><text x="48" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4be0b0">성품 A</text>
+            <rect x="86" y="34" width="70" height="20" rx="10" fill="rgba(124,196,255,.16)"/><text x="121" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7cc4ff">예의 A</text>
+            <rect x="162" y="34" width="58" height="20" rx="10" fill="rgba(254,229,0,.16)"/><text x="191" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fee500">센스 84</text>
+            <rect x="226" y="34" width="60" height="20" rx="10" fill="rgba(255,157,92,.16)"/><text x="256" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ff9d5c">2030</text>
+            <rect x="292" y="34" width="44" height="20" rx="10" fill="rgba(255,138,122,.18)"/><text x="314" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ff8a7a">82</text>
+          </g>
+          <rect x="22" y="18" width="396" height="336" rx="26" fill="none" stroke="rgba(245,246,250,.16)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 분석실 -->
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <div class="steps" aria-hidden="true">
+        <span class="step is-on"><em>01</em> 대화 넣기</span>
+        <i></i>
+        <span class="step"><em>02</em> 상대 선택</span>
+        <i></i>
+        <span class="step"><em>03</em> 인물 리포트</span>
+      </div>
+
+      <!-- STEP 01 -->
+      <div class="card input-card" id="inputCard">
+        <div class="input-head">
+          <div>
+            <p class="sec-eyebrow">STEP 01 · 대화 넣기</p>
+            <h2>카톡 대화를 넣어 주세요</h2>
+          </div>
+          <p class="sec-side">내보내기 <b>.txt 파일</b>을 올리거나, 카톡 대화를 <b>그대로 붙여넣기</b>만 하면 됩니다. 카톡이 아니어도 <b>이름 : 내용</b> 형식이면 읽어요.</p>
+        </div>
+
+        <div class="input-tabs" role="tablist" aria-label="입력 방식">
+          <button type="button" class="in-tab is-on" id="tabUpload" data-imode="upload" role="tab" aria-selected="true">📄 .txt 파일 업로드</button>
+          <button type="button" class="in-tab" id="tabPaste" data-imode="paste" role="tab" aria-selected="false">⌨️ 대화 텍스트 붙여넣기</button>
+        </div>
+
+        <div class="in-panel is-on" id="panelUpload" data-panel="upload">
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="5" width="32" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="35" r="9" fill="var(--panel)" stroke="currentColor" stroke-width="2.2"/><path d="M34 31v8M30 35h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <strong>카카오톡 대화 내보내기 .txt 파일을 여기로</strong>
+            <span>끌어다 놓거나 눌러서 고르세요 · Android · iOS · PC 내보내기 모두 지원</span>
+            <span class="drop-file" id="fileName">아직 선택된 파일이 없어요</span>
+            <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+          </label>
+          <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → 텍스트(.txt) 파일로 저장한 뒤 올려 주세요.</p>
+        </div>
+
+        <div class="in-panel" id="panelPaste" data-panel="paste" hidden>
+          <label class="field" for="kakaoText">
+            <span class="sr-only">카톡 대화 붙여넣기</span>
+            <textarea id="kakaoText" rows="9" spellcheck="false" placeholder="카톡 대화 내용을 그대로 붙여넣어 주세요.&#10;&#10;예)&#10;2026년 12월 18일 목요일&#10;하은 : 2026년 12월 18일 오후 8:12&#10;오늘 진짜 춥더라 ㅠㅠ&#10;&#10;또는 [이름] [오후 8:12] 내용 형식, 2026년 12월 18일 오후 8:12, 이름 : 내용 형식도 모두 인식합니다."></textarea>
+          </label>
+          <p class="in-hint"><span id="charCount">0자</span> · 메시지는 2개 이상 있어야 분석할 수 있어요. 시스템 메시지(입장·퇴장 안내)는 자동으로 빼고 읽습니다.</p>
+        </div>
+
+        <div class="demo-row">
+          <span class="demo-label">데모 예시로 바로 체험</span>
+          <div class="demo-btns">
+            <button type="button" class="demo-btn demo-crush" data-demo="crush">💕 썸 · 호감</button>
+            <button type="button" class="demo-btn demo-best" data-demo="best">😆 찐친 · 티키타카</button>
+            <button type="button" class="demo-btn demo-cold" data-demo="cold">🧊 거리감 · 단답형</button>
+          </div>
+        </div>
+
+        <div class="form-err" id="parseErr" role="alert" hidden></div>
+
+        <div class="input-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="analyzeBtn">대화 분석하기</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">지우기</button>
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span><b>100% 브라우저 로컬 분석</b> — 대화 내용은 어떤 서버로도 전송·저장되지 않고, 이 기기 브라우저 메모리 안에서만 읽고 버립니다.</span>
+        </p>
+      </div>
+
+      <!-- STEP 02 -->
+      <div class="card select-card" id="selectCard" hidden>
+        <div class="select-head">
+          <div>
+            <p class="sec-eyebrow">STEP 02 · 분석 대상 선택</p>
+            <h3>누구를 분석할까요?</h3>
+          </div>
+          <p class="parse-summary" id="parseSummary"></p>
+        </div>
+        <div class="p-chips" id="participantChips" role="radiogroup" aria-label="분석 대상 선택"></div>
+        <p class="select-hint" id="selectHint"></p>
+      </div>
+
+      <!-- STEP 03 REPORT -->
+      <div id="report" hidden>
+        <div class="card summary-card" id="summaryCard" aria-live="polite"></div>
+
+        <div class="report-toolbar">
+          <button type="button" class="btn btn-primary" id="savePngBtn">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            결과 리포트 PNG 저장
+          </button>
+          <button type="button" class="btn btn-ghost" id="againBtn">다른 대화 분석하기</button>
+          <span class="toolbar-note">리포트에는 <b>성품 · 인격/예의 · 센스 · 추정 나이대 · 관계 온도</b>가 모두 담겨요.</span>
+        </div>
+
+        <div class="report-grid two">
+          <div class="card rc" id="relationCard"></div>
+          <div class="card rc" id="typeCard"></div>
+        </div>
+
+        <div class="report-grid two">
+          <div class="card rc" id="characterCard"></div>
+          <div class="card rc" id="senseCard"></div>
+        </div>
+
+        <div class="report-grid two">
+          <div class="card rc" id="ageCard"></div>
+          <div class="card rc" id="statsCard"></div>
+        </div>
+
+        <div class="report-grid two">
+          <div class="card rc" id="warnCard"></div>
+          <div class="card rc" id="tipsCard"></div>
+        </div>
+
+        <div class="card rc" id="compareCard" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용 안내 -->
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">HOW IT WORKS</p>
+          <h2>읽는 방식과 믿을 수 있는 선</h2>
+        </div>
+      </header>
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <span class="guide-no">01</span>
+          <h3>100% 브라우저 로컬 분석</h3>
+          <p>업로드한 .txt 파일과 붙여넣은 대화는 인터넷으로 나가지 않습니다. 서버도, 데이터베이스도 없이 이 브라우저 안에서만 읽고 분석한 뒤 사라집니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-no">02</span>
+          <h3>카톡 내보내기 형식 최대한 인식</h3>
+          <p>Android 내보내기(<code>이름 : 2026년 … 오후 8:30</code> + 다음 줄 내용), iOS(<code>2026년 …, 이름 : 내용</code>), PC 대화 복사(<code>[이름] [오후 2:30] 내용</code>), 날짜 구분선, 여러 줄 메시지까지 읽고 입·퇴장 같은 시스템 메시지는 제외합니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-no">03</span>
+          <h3>말투 기반 추정, 참고용</h3>
+          <p>성품·인격·센스·나이대·관계 온도는 대화 속 표현(질문·리액션·존댓말·이모지·ㅋㅋ 습관·답장 간격 등)을 규칙으로 계산한 <b>추정치</b>입니다. 실제 사람의 성격이나 나이를 단정하지 않으며, 재미와 대화의 실마리로 써 주세요.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-no">04</span>
+          <h3>결과는 이미지로 저장</h3>
+          <p>리포트는 1080px 폭의 PNG 카드로 저장됩니다. 성품·예의·센스·추정 나이대·관계 온도 요약과 5대 대화 지표, 주의 신호, 맞춤 대화 팁 3가지가 한 장에 담깁니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <strong>톡랩</strong><em>TALK LAB</em>
+      <span class="foot-note">카톡 대화 상대 판별 · 인물 프로필</span>
+      <span class="made">MADE BY JDG</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://total-portal.github.io/">모아랩 MOA LAB</a>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.min.js?v=20261220a"></script>
+<script src="assets/counter.min.js?v=20261220a"></script>
+</body>
+</html>
