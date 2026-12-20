@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>채널랩 — SNS 채널 병목·제목·대본 자가 진단 | 모아랩</title>
-<meta name="description" content="구독자·평균 조회수·주간 업로드 횟수만 넣으면 100점 만점으로 내 채널의 병목(노출·클릭률·초반 3초·콘셉트 분산)을 짚고 2주 실행 처방을 드립니다. 손실회피형 제목 5종과 0.0초 첫 컷 후킹, AI 티 나는 대본·캡션 감별까지. 가입 없이 무료, 모든 계산은 브라우저 안에서.">
+<meta name="description" content="유튜브 채널 주소나 @핸들만 넣으면 채널명·구독자·최근 조회수·제목을 자동으로 불러와 100점 만점 병목 진단과 약한 제목 개선안까지 보여 드립니다. 손실회피형 제목 5종과 0.0초 첫 컷 후킹, AI 티 나는 대본·캡션 감별까지. 가입 없이 무료.">
 <meta name="theme-color" content="#0b0f1e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -18,7 +18,7 @@
 <script>
 (function(){try{var t=localStorage.getItem("channellab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<link rel="stylesheet" href="assets/style.css?v=20261220b">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 08 · CHANNEL LAB</p>
         <h1>안 크는 채널엔<br><span class="hero-accent">이유가 있습니다.</span></h1>
-        <p class="lede">구독자·평균 조회수·주간 업로드 횟수만 넣으면 <b>100점 만점 병목 진단</b>과 2주 실행 처방을 바로 뽑아 주고, 클릭을 부르는 <b>제목 5종과 0.0초 첫 컷 후킹</b>, AI 티 나는 <b>대본·캡션 감별</b>까지 짚어 드립니다. 가입 없이, 브라우저 안에서만.</p>
+        <p class="lede"><b>유튜브 채널 주소만</b> 넣으면 구독자·조회수·최근 제목을 자동으로 불러와 <b>100점 만점 병목 진단</b>과 약한 제목 개선안까지 뽑아 주고, 숫자 3~4개만 직접 넣어도 됩니다. 클릭을 부르는 <b>제목 5종과 0.0초 첫 컷 후킹</b>, AI 티 나는 <b>대본·캡션 감별</b>까지. 가입 없이.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#diagnose">내 채널 진단하기
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -140,8 +140,28 @@
             <p class="sec-eyebrow">DIAGNOSE · STEP 01</p>
             <h2>내 채널의 병목은 어디인가요?</h2>
           </div>
-          <p class="sec-side">숫자 3~4개만 넣으면 <b>100점 진단</b>과 <b>2주 실행 처방 3가지</b>가 바로 나옵니다. 입력값은 서버로 보내지 않아요.</p>
+          <p class="sec-side"><b>채널 주소</b>만 넣으면 자동으로 불러와 <b>100점 진단</b>과 <b>제목 개선안</b>까지. 숫자 3~4개만 직접 넣어도 바로 나옵니다.</p>
         </header>
+
+        <!-- 유튜브 채널 주소 자동 분석 -->
+        <form class="card yt-auto" id="ytForm" novalidate>
+          <div class="yt-auto-head">
+            <span class="yt-new">AUTO</span>
+            <div>
+              <h3>유튜브 채널 주소 / @핸들만 넣으면 자동 분석</h3>
+              <p>채널명·구독자·최근 평균 조회수·주간 업로드를 자동으로 채우고, 최근 영상 제목까지 분석해 약한 제목 개선안까지 한 번에 보여 드려요.</p>
+            </div>
+          </div>
+          <div class="yt-row">
+            <label class="field yt-field" for="ytUrl">
+              <span class="sr-only">유튜브 채널 주소 또는 @핸들</span>
+              <input type="text" id="ytUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="유튜브 채널 주소 / @핸들  예: youtube.com/@YouTube 또는 @YouTube">
+            </label>
+            <button type="submit" class="btn btn-primary" id="ytRun">자동 분석하기</button>
+          </div>
+          <div class="yt-status" id="ytStatus" role="status" aria-live="polite" hidden></div>
+          <p class="yt-note">예: <code>youtube.com/@핸들</code> · <code>youtube.com/channel/UC…</code> · <code>@핸들</code>. 공개 YouTube 정보만 공개 API를 거쳐 불러오며, 입력한 주소는 외부 공개 API(cors.dev 등)로 전달됩니다.</p>
+        </form>
 
         <div class="diag-grid">
           <form class="card form-card" id="diagForm" novalidate>
@@ -213,6 +233,7 @@
               <li><b>4가지 병목 지표</b> — 노출 · 클릭률 · 초반 3초 · 콘셉트 분산</li>
               <li><b>병목 1순위</b>와 근거 숫자</li>
               <li><b>다음 2주 실행 처방 3가지</b> · 결과 리포트 PNG</li>
+              <li>위에 <b>유튜브 주소</b>를 넣으면 숫자도 자동으로 채워져요</li>
             </ul>
           </div>
 
@@ -379,7 +400,7 @@
         <article class="card guide-card">
           <span class="guide-no">02</span>
           <h3>브라우저 안에서만</h3>
-          <p>입력한 숫자도, 붙여넣은 대본도 서버로 전송하거나 저장하지 않습니다. 새로고침하면 모두 사라집니다.</p>
+          <p>입력한 숫자와 붙여넣은 대본은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 채널 주소 자동 분석은 공개 YouTube 정보만 공개 API를 거쳐 불러옵니다.</p>
         </article>
         <article class="card guide-card">
           <span class="guide-no">03</span>
@@ -407,7 +428,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.min.js?v=20261220b"></script>
+<script src="assets/app.min.js?v=20261220c"></script>
 <script src="assets/counter.min.js?v=20261220a"></script>
 </body>
 </html>
