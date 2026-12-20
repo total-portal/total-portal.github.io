@@ -19,7 +19,7 @@
 (function(){try{var t=localStorage.getItem("talklab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
 try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
 </script>
-<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<link rel="stylesheet" href="assets/style.css?v=20261220b">
 </head>
 <body>
 
@@ -184,19 +184,19 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
               <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="5" width="32" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="35" r="9" fill="var(--panel)" stroke="currentColor" stroke-width="2.2"/><path d="M34 31v8M30 35h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </span>
             <strong>카카오톡 대화 내보내기 .txt 파일을 여기로</strong>
-            <span>끌어다 놓거나 눌러서 고르세요 · Android · iOS · PC 내보내기 모두 지원</span>
+            <span>끌어다 놓거나 눌러서 고르세요 · 최대 100MB · Android · iOS · PC 내보내기 모두 지원</span>
             <span class="drop-file" id="fileName">아직 선택된 파일이 없어요</span>
             <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
           </label>
-          <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → 텍스트(.txt) 파일로 저장한 뒤 올려 주세요.</p>
+          <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → 텍스트(.txt) 파일로 저장한 뒤 올려 주세요. <b>5MB가 넘는 대용량 파일</b>은 가장 최근 대화 약 5MB를 자동으로 골라 분석해요.</p>
         </div>
 
         <div class="in-panel" id="panelPaste" data-panel="paste" hidden>
           <label class="field" for="kakaoText">
             <span class="sr-only">카톡 대화 붙여넣기</span>
-            <textarea id="kakaoText" rows="9" spellcheck="false" placeholder="카톡 대화 내용을 그대로 붙여넣어 주세요.&#10;&#10;예)&#10;2026년 12월 18일 목요일&#10;하은 : 2026년 12월 18일 오후 8:12&#10;오늘 진짜 춥더라 ㅠㅠ&#10;&#10;또는 [이름] [오후 8:12] 내용 형식, 2026년 12월 18일 오후 8:12, 이름 : 내용 형식도 모두 인식합니다."></textarea>
+            <textarea id="kakaoText" rows="9" maxlength="3000000" spellcheck="false" placeholder="카톡 대화 내용을 그대로 붙여넣어 주세요.&#10;&#10;예)&#10;2026년 12월 18일 목요일&#10;하은 : 2026년 12월 18일 오후 8:12&#10;오늘 진짜 춥더라 ㅠㅠ&#10;&#10;또는 [이름] [오후 8:12] 내용 형식, 2026년 12월 18일 오후 8:12, 이름 : 내용 형식도 모두 인식합니다."></textarea>
           </label>
-          <p class="in-hint"><span id="charCount">0자</span> · 메시지는 2개 이상 있어야 분석할 수 있어요. 시스템 메시지(입장·퇴장 안내)는 자동으로 빼고 읽습니다.</p>
+          <p class="in-hint"><span id="charCount">0자</span> · 최대 300만 자 · 메시지는 2개 이상 있어야 분석할 수 있어요. 시스템 메시지(입장·퇴장 안내)는 자동으로 빼고 읽습니다.</p>
         </div>
 
         <div class="demo-row">
@@ -230,6 +230,7 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
           </div>
           <p class="parse-summary" id="parseSummary"></p>
         </div>
+        <p class="size-note" id="sizeNote" hidden></p>
         <div class="p-chips" id="participantChips" role="radiogroup" aria-label="분석 대상 선택"></div>
         <p class="select-hint" id="selectHint"></p>
       </div>
@@ -323,7 +324,7 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.min.js?v=20261220a"></script>
-<script src="assets/counter.min.js?v=20261220a"></script>
+<script src="assets/app.min.js?v=20261220b"></script>
+<script src="assets/counter.min.js?v=20261220b"></script>
 </body>
 </html>
