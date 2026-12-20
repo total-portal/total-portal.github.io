@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>페르소나 랩 — 내 사주·MBTI에 딱 맞는 찰떡 상대 AI 프롬프트 | 모아랩</title>
+<meta name="description" content="내 사주 오행(부족한 기운)과 MBTI를 넣으면, 부족한 오행을 가득 채워 주는 찰떡 상대 AI 페르소나와 실전 프롬프트 3종(완벽 시스템 프롬프트 · 캐릭터챗 설정 · 첫 대화 시뮬레이션)을 만들어 주는 사이트. 100% 브라우저에서만 계산하고 결과 카드 PNG로 저장·공유합니다.">
+<meta name="theme-color" content="#0e0a1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="페르소나 랩 — 내 사주·MBTI에 딱 맞는 상대 AI 프롬프트">
+<meta property="og:description" content="부족한 오행을 가득 채운 상대 MBTI와 찰떡 케미, 복붙용 프롬프트 3종을 한 번에. 사주 사이트에서 결과를 그대로 불러오고, 공유 링크로 리포트 전체를 나눕니다.">
+<meta property="og:url" content="https://total-portal.github.io/persona/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://total-portal.github.io/persona/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23140e2c'/%3E%3Cpath d='M16 5.5l2.2 5.9 5.9 2.2-5.9 2.2L16 21.7l-2.2-5.9-5.9-2.2 5.9-2.2z' fill='%23ff8fc7'/%3E%3Cpath d='M23.2 20.4v5.2M20.6 23h5.2' stroke='%238ee6d4' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem("personalab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+try{if(sessionStorage.getItem("pl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
+</script>
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+</head>
+<body>
+
+<!-- 입장 게이트 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="gate-bubble" aria-hidden="true">
+      <svg viewBox="0 0 64 56" width="60" height="52"><rect x="2" y="2" width="60" height="52" rx="16" fill="#1a1238"/><path d="M32 11l3.6 9.8 9.8 3.6-9.8 3.6L32 37.8l-3.6-9.8-9.8-3.6 9.8-3.6z" fill="#ff8fc7"/><path d="M49 36v9M44.5 40.5h9" stroke="#8ee6d4" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </span>
+    <p class="gate-cap">PERSONA LAB · MOA LAB</p>
+    <h2 id="gateTitle">비밀번호를 입력해 주세요</h2>
+    <p class="gate-sub">초대받은 분만 들어올 수 있는 페르소나 연구실입니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="비밀번호를 입력하세요" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn btn-primary" type="submit" id="gateGo">입장하기</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" hidden>비밀번호가 올바르지 않습니다</p>
+    <p class="gate-foot">MADE BY JDG</p>
+  </div>
+</div>
+
+<div class="gate-welcome" id="gateWelcome" hidden aria-live="polite">
+  <p>선택받은 용사님<br><b>환영합니다</b></p>
+</div>
+
+<a class="skip" href="#lab">페르소나 만들기로 바로가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="페르소나 랩 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 5.5l2.2 5.9 5.9 2.2-5.9 2.2L16 21.7l-2.2-5.9-5.9-2.2 5.9-2.2z" fill="#140e2c"/><path d="M23.2 20.4v5.2M20.6 23h5.2" stroke="#140e2c" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt"><strong>페르소나 랩</strong><em>PERSONA LAB</em></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#lab">만들기</a>
+      <a href="#guide">이용 안내</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="라이트/다크 테마 전환" title="테마 바꾸기">
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 10 · PERSONA LAB</p>
+        <h1>내 사주와 MBTI에<br><span class="hero-accent">딱 맞는 상대 AI</span>를<br>프롬프트로.</h1>
+        <p class="lede">사주에서 <b>부족한 오행</b>을 가득 채워 주고, 내 <b>MBTI</b>와 찰떡처럼 맞는 상대 AI의 <b>페르소나와 실전 프롬프트 3종</b>을 만들어 드립니다. 사주 사이트의 결과를 그대로 불러오거나, 여기서 직접 골라도 돼요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lab">내 찰떡 AI 만들기
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-line" type="button" id="heroDemo">예시로 먼저 보기</button>
+        </div>
+        <ul class="hero-stats">
+          <li><b>오행 × MBTI</b><span>이중 궁합 분석</span></li>
+          <li><b>프롬프트 3종</b><span>시스템 · 캐릭터 · 첫 대화</span></li>
+          <li><b>원클릭 복사</b><span>ChatGPT · Claude · Gemini</span></li>
+          <li><b>결과 카드 PNG</b><span>저장 · 공유</span></li>
+        </ul>
+        <p class="hero-privacy"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>입력한 정보는 <b>서버로 전송·저장되지 않습니다</b> — 전부 이 브라우저 안에서만 계산해요.</span></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 372" class="hero-svg" role="presentation">
+          <defs>
+            <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff8fc7"/><stop offset=".55" stop-color="#9b7cff"/><stop offset="1" stop-color="#5fe0ca"/>
+            </linearGradient>
+            <radialGradient id="pglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#9b7cff" stop-opacity=".32"/><stop offset="1" stop-color="#9b7cff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="330" cy="84" r="150" fill="url(#pglow)"/>
+          <rect x="22" y="18" width="396" height="336" rx="26" fill="#17122f" stroke="rgba(255,255,255,.12)"/>
+          <rect x="44" y="40" width="148" height="24" rx="12" fill="rgba(255,143,199,.14)" stroke="rgba(255,143,199,.5)"/>
+          <text x="118" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ff8fc7" letter-spacing="1.2">PERSONA REPORT</text>
+          <text x="44" y="96" font-size="19" font-weight="800" fill="#f7f3ff">「다온」 · 설레는 연인</text>
+          <text x="44" y="117" font-size="11" fill="rgba(247,243,255,.55)">ENFJ · 정의로운 사회운동가 · 🔥 화 속성 풀충전</text>
+          <g transform="translate(336 86)">
+            <circle r="42" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
+            <circle r="42" fill="none" stroke="url(#pg1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="230 264" transform="rotate(-90)"/>
+            <text y="3" text-anchor="middle" font-size="26" font-weight="900" fill="#f7f3ff">87</text>
+            <text y="19" text-anchor="middle" font-size="9" fill="rgba(247,243,255,.5)">케미 점수</text>
+          </g>
+          <g transform="translate(44 136)">
+            <rect x="0" y="0" width="96" height="54" rx="13" fill="#1e1940" stroke="rgba(255,143,199,.45)"/>
+            <text x="12" y="20" font-size="9" font-weight="700" fill="rgba(247,243,255,.5)">부족 오행</text>
+            <text x="12" y="42" font-size="16" font-weight="900" fill="#ff8fc7">🔥 화 0%</text>
+            <rect x="104" y="0" width="104" height="54" rx="13" fill="#1e1940" stroke="rgba(155,124,255,.45)"/>
+            <text x="116" y="20" font-size="9" font-weight="700" fill="rgba(247,243,255,.5)">내 MBTI</text>
+            <text x="116" y="42" font-size="16" font-weight="900" fill="#b7a2ff">INTP</text>
+            <rect x="216" y="0" width="132" height="54" rx="13" fill="#1e1940" stroke="rgba(95,224,202,.45)"/>
+            <text x="228" y="20" font-size="9" font-weight="700" fill="rgba(247,243,255,.5)">상대 MBTI</text>
+            <text x="228" y="42" font-size="16" font-weight="900" fill="#5fe0ca">ENFJ</text>
+          </g>
+          <g transform="translate(44 206)">
+            <rect x="0" y="0" width="352" height="62" rx="15" fill="#1b1638" stroke="rgba(255,255,255,.1)"/>
+            <text x="16" y="24" font-size="11" font-weight="800" fill="#f7f3ff">완벽 시스템 프롬프트</text>
+            <rect x="16" y="34" width="290" height="7" rx="3.5" fill="rgba(247,243,255,.18)"/>
+            <rect x="16" y="46" width="220" height="7" rx="3.5" fill="rgba(247,243,255,.1)"/>
+            <rect x="316" y="10" width="26" height="42" rx="9" fill="rgba(95,224,202,.18)" stroke="rgba(95,224,202,.5)"/>
+            <text x="329" y="36" text-anchor="middle" font-size="14" fill="#5fe0ca">복사</text>
+          </g>
+          <g transform="translate(44 282)">
+            <rect x="0" y="0" width="240" height="44" rx="15" fill="#ff8fc7"/>
+            <text x="16" y="19" font-size="10" font-weight="800" fill="#1a1030">다온</text>
+            <text x="16" y="34" font-size="10.5" font-weight="700" fill="#1a1030">오늘 하루 어땠어? 다 듣고 싶어 💛</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 입력 -->
+  <section class="section" id="lab">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-eyebrow">STEP 1 · 내 정보</p>
+        <h2>사주와 MBTI를 알려주세요</h2>
+        <p class="sec-sub">사주 사이트에서 결과를 그대로 불러오거나, 아래에서 직접 고르면 돼요. 모든 계산은 이 브라우저 안에서만 이뤄집니다.</p>
+      </header>
+
+      <div class="card lab-card" id="formCard">
+        <div class="lab-block">
+          <div class="lab-cap"><span class="no">1</span>내 사주 오행 <em>— 택 1</em></div>
+
+          <div class="in-tabs" role="tablist" aria-label="사주 정보 입력 방법">
+            <button type="button" class="in-tab" data-smode="text" id="tabText">① 사주 사이트 공유 텍스트 붙여넣기</button>
+            <button type="button" class="in-tab" data-smode="birth" id="tabBirth">② 생년월일로 계산</button>
+            <button type="button" class="in-tab" data-smode="manual" id="tabManual">③ 부족한 오행 직접 선택</button>
+          </div>
+
+          <!-- 텍스트 붙여넣기 -->
+          <div class="in-pane" id="paneText" data-pane="text">
+            <p class="pane-note">사주 사이트(<b>운세연구소</b>)의 결과 화면이나 공유하기로 복사한 문구를 그대로 붙여넣으세요. <b>일간·오행·부족 오행</b>을 자동으로 읽어냅니다.</p>
+            <textarea id="sajuText" class="textarea" rows="5" placeholder="예) 🔮 홍길동님의 사주 · 기본 사주&#10;▪ 일간 己土 (기토 · 논밭) · 중화 사주&#10;▪ 오행 목 29% · 화 0% · 토 42% · 금 29% · 수 0%&#10;▪ 보완 기운 화(火) — 빨강·주황 계열"></textarea>
+            <div class="paste-row">
+              <button type="button" class="btn btn-primary btn-sm" id="parseBtn">📖 사주 정보 읽어오기</button>
+              <button type="button" class="btn btn-line btn-sm" id="pasteExample">예시 문구 넣어보기</button>
+            </div>
+            <p class="msg" id="parseMsg" role="status"></p>
+          </div>
+
+          <!-- 생년월일 -->
+          <div class="in-pane" id="paneBirth" data-pane="birth" hidden>
+            <p class="pane-note">운세연구소와 같은 절기 데이터로 <b>일간·오행 분포·부족 오행</b>을 계산합니다.</p>
+            <div class="birth-row">
+              <label class="field-mini"><span>태어난 해</span><select id="birthY" aria-label="출생 연도"></select></label>
+              <label class="field-mini"><span>월</span><select id="birthM" aria-label="출생 월"></select></label>
+              <label class="field-mini"><span>일</span><select id="birthD" aria-label="출생 일"></select></label>
+              <label class="field-mini"><span>시간 (선택)</span><select id="hourSelect" aria-label="태어난 시간"></select></label>
+            </div>
+            <p class="calc-note" id="calcNote">생년월일을 고르면 오행 분포가 자동으로 계산돼요.</p>
+          </div>
+
+          <!-- 부족 오행 직접 선택 -->
+          <div class="in-pane" id="paneManual" data-pane="manual" hidden>
+            <p class="pane-note">사주를 몰라도 괜찮아요. 채워 주고 싶은 <b>부족한 오행</b>을 골라 주세요.</p>
+            <div class="lack-grid" id="lackGrid" role="radiogroup" aria-label="부족한 오행 선택">
+              <button type="button" class="lack-btn oh-mok" data-lack="0" role="radio" aria-checked="false"><span class="em">🌿</span><b>목</b><i>성장·기획</i></button>
+              <button type="button" class="lack-btn oh-hwa" data-lack="1" role="radio" aria-checked="false"><span class="em">🔥</span><b>화</b><i>열정·표현</i></button>
+              <button type="button" class="lack-btn oh-to" data-lack="2" role="radio" aria-checked="false"><span class="em">⛰️</span><b>토</b><i>안정·신뢰</i></button>
+              <button type="button" class="lack-btn oh-geum" data-lack="3" role="radio" aria-checked="false"><span class="em">⚔️</span><b>금</b><i>결단·원칙</i></button>
+              <button type="button" class="lack-btn oh-su" data-lack="4" role="radio" aria-checked="false"><span class="em">🌊</span><b>수</b><i>지혜·유연</i></button>
+            </div>
+          </div>
+
+          <!-- 불러온 사주 요약 -->
+          <div class="in-pane" id="paneFixed" data-pane="textinfo" hidden>
+            <div class="fixed-box" id="fixedBox"></div>
+          </div>
+        </div>
+
+        <div class="lab-block">
+          <div class="lab-cap"><span class="no">2</span>내 MBTI <em>— 16유형</em></div>
+          <div class="mbti-grid" id="mbtiGrid" role="radiogroup" aria-label="내 MBTI 선택"></div>
+          <div class="mbti-info" id="myMbtiInfo" aria-live="polite"></div>
+        </div>
+
+        <div class="lab-block">
+          <div class="lab-cap"><span class="no">3</span>원하는 상대 AI 관계</div>
+          <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="AI 관계 모드 선택">
+            <button type="button" class="opt-card" data-mode="secretary" role="radio" aria-checked="false"><span class="oc-em">🗂️</span><b>유능한 비서</b><i>보고·정리·일정을 척척</i></button>
+            <button type="button" class="opt-card" data-mode="lover" role="radio" aria-checked="false"><span class="oc-em">💕</span><b>설레는 연인·썸</b><i>두근거리는 다정함</i></button>
+            <button type="button" class="opt-card" data-mode="mentor" role="radio" aria-checked="false"><span class="oc-em">🧭</span><b>든든한 멘토</b><i>길을 밝혀 주는 조언</i></button>
+            <button type="button" class="opt-card" data-mode="friend" role="radio" aria-checked="false"><span class="oc-em">😆</span><b>유쾌한 찐친</b><i>티키타카 편한 수다</i></button>
+          </div>
+        </div>
+
+        <div class="lab-block">
+          <div class="lab-cap"><span class="no">4</span>말투 온도</div>
+          <div class="tone-grid" id="toneGrid" role="radiogroup" aria-label="말투 온도 선택">
+            <button type="button" class="opt-chip" data-tone="warm" role="radio" aria-checked="false"><b>다정·따뜻</b><i>부드러운 공감</i></button>
+            <button type="button" class="opt-chip" data-tone="cool" role="radio" aria-checked="false"><b>쿨·직진</b><i>핵심만 짧게</i></button>
+            <button type="button" class="opt-chip" data-tone="witty" role="radio" aria-checked="false"><b>재치·유머</b><i>웃음 포인트</i></button>
+            <button type="button" class="opt-chip" data-tone="calm" role="radio" aria-checked="false"><b>차분·지적</b><i>정돈된 통찰</i></button>
+          </div>
+        </div>
+
+        <div class="lab-block">
+          <div class="lab-cap"><span class="no">5</span>불리는 이름 <em>— 선택</em></div>
+          <div class="name-row">
+            <input type="text" id="name" class="input" placeholder="비워 두면 '보스 / 자기 / 친구' 같은 호칭으로 불러요" maxlength="20" autocomplete="off" aria-label="불리는 이름 또는 별칭">
+            <div class="sex-seg" role="radiogroup" aria-label="성별 (선택)">
+              <label><input type="radio" name="pgender" value="" checked><span>선택 안 함</span></label>
+              <label><input type="radio" name="pgender" value="M"><span>남</span></label>
+              <label><input type="radio" name="pgender" value="F"><span>여</span></label>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-msg" id="formMsg" role="alert" hidden></p>
+        <button type="button" class="btn btn-primary btn-xl" id="buildBtn">✨ 찰떡 AI 페르소나 · 프롬프트 만들기</button>
+        <p class="form-note">사주 사이트에서 오셨다면 결과 화면의 <b>「✨ 나만의 찰떡 AI 프롬프트 만들기」</b> 버튼으로 바로 불러올 수도 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 리포트 -->
+  <section class="section report-sec" id="reportSec" hidden aria-live="polite">
+    <div class="wrap">
+      <div id="reportBody"></div>
+    </div>
+  </section>
+
+  <!-- 이용 안내 -->
+  <section class="section guide-sec" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-eyebrow">GUIDE</p>
+        <h2>이렇게 쓰면 됩니다</h2>
+      </header>
+      <ol class="guide-list">
+        <li>
+          <span class="g-no">01</span>
+          <div><h3>사주 정보를 불러와요</h3><p>운세연구소 결과 화면의 <b>✨ 나만의 찰떡 AI 프롬프트 만들기</b> 버튼, 또는 공유 문구 붙여넣기·생년월일 계산·부족 오행 선택 중 편한 방법으로요.</p></div>
+        </li>
+        <li>
+          <span class="g-no">02</span>
+          <div><h3>상대 AI 프로필과 프롬프트 3종을 받아요</h3><p>부족한 오행을 가득 채운 찰떡 상대 MBTI와 케미 점수, 왜 최고인지 3가지 분석, 그리고 ChatGPT·Claude·Gemini에 그대로 붙여넣을 프롬프트를 만들어 드려요.</p></div>
+        </li>
+        <li>
+          <span class="g-no">03</span>
+          <div><h3>복사해서 쓰고, 저장하고, 공유해요</h3><p>프롬프트는 원클릭 복사, 결과는 카드 PNG로 저장, 공유 링크를 열면 방금 본 리포트 화면 전체가 그대로 다시 열려요.</p></div>
+        </li>
+      </ol>
+      <div class="guide-note">
+        <p><b>왜 이 조합이 잘 맞나요?</b> 사주에서 가장 적은 오행(부족한 기운)을 상대 MBTI가 가진 오행 성향으로 채워 주고, MBTI 기능(주기능·보조기능·서툰 기능)이 서로 빈틈을 메우는 조합을 계산했어요. 재미와 자기 이해를 위한 참고용이에요.</p>
+        <p><b>개인정보</b> — 이름·생년월일·MBTI는 이 브라우저 안에서만 계산되고 어떤 서버로도 전송되지 않아요. 공유 링크에는 입력값이 인코딩되어 담기니, 공개된 곳에 붙일 땐 이름을 빼고 공유해 주세요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <p class="foot-brand"><b>페르소나 랩</b> <em>PERSONA LAB</em></p>
+    <p class="foot-disc">이 서비스의 사주·MBTI 궁합 분석과 AI 페르소나 프롬프트는 재미와 자기 이해를 위한 참고용이며, 과학적·의학적·법적 효력을 보장하지 않습니다.</p>
+    <p class="foot-links"><a href="#top">맨 위로</a><span aria-hidden="true">·</span><a href="https://total-portal.github.io/" target="_blank" rel="noopener noreferrer">모아랩으로</a></p>
+    <p class="madeby">MADE BY JDG</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/counter.min.js?v=20261220a" defer></script>
+<script src="assets/app.min.js?v=20261220a"></script>
+</body>
+</html>
