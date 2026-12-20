@@ -251,7 +251,10 @@ section{position:relative}
 .drop-zone:hover,.drop-zone.is-over{border-color:var(--brand);background:var(--accent-soft)}
 .drop-icon{color:var(--accent-text);line-height:0}
 .drop-zone strong{font-size:15px;letter-spacing:-.01em}
-.drop-zone>span:not(.drop-icon):not(.drop-file){font-size:12.5px;color:var(--ink-mute)}
+.drop-zone>span:not(.drop-icon):not(.drop-file):not(.drop-cta){font-size:12.5px;color:var(--ink-mute)}
+.drop-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;padding:12px 22px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:15px;font-weight:900;letter-spacing:-.01em;box-shadow:0 8px 20px -10px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
+.drop-zone:hover .drop-cta{filter:brightness(1.05)}
+.drop-zone:active .drop-cta{transform:scale(.98)}
 .drop-file{margin-top:6px;font-size:12px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);padding:4px 12px;border-radius:999px;max-width:100%;overflow-wrap:anywhere}
 .field{display:block}
 .field textarea,.field input[type=text]{

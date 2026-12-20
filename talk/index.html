@@ -19,7 +19,7 @@
 (function(){try{var t=localStorage.getItem("talklab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
 try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
 </script>
-<link rel="stylesheet" href="assets/style.css?v=20261220b">
+<link rel="stylesheet" href="assets/style.css?v=20261220c">
 </head>
 <body>
 
@@ -174,7 +174,7 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
         </div>
 
         <div class="input-tabs" role="tablist" aria-label="입력 방식">
-          <button type="button" class="in-tab is-on" id="tabUpload" data-imode="upload" role="tab" aria-selected="true">📄 .txt 파일 업로드</button>
+          <button type="button" class="in-tab is-on" id="tabUpload" data-imode="upload" role="tab" aria-selected="true">📁 .txt 파일 고르기</button>
           <button type="button" class="in-tab" id="tabPaste" data-imode="paste" role="tab" aria-selected="false">⌨️ 대화 텍스트 붙여넣기</button>
         </div>
 
@@ -183,12 +183,14 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
             <span class="drop-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="5" width="32" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="35" r="9" fill="var(--panel)" stroke="currentColor" stroke-width="2.2"/><path d="M34 31v8M30 35h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </span>
-            <strong>카카오톡 대화 내보내기 .txt 파일을 여기로</strong>
-            <span>끌어다 놓거나 눌러서 고르세요 · 최대 100MB · Android · iOS · PC 내보내기 모두 지원</span>
+            <strong>카카오톡 대화 내보내기 .txt 파일</strong>
+            <span class="drop-cta" id="filePickCta">📁 내 파일에서 카톡 .txt 선택</span>
+            <span>사진첩이 아니라 휴대폰 <b>내 파일</b>(파일 관리자)에서 골라요 · PC에서는 여기로 끌어다 놓아도 돼요 · 최대 100MB · Android · iOS · PC 내보내기 모두 지원</span>
             <span class="drop-file" id="fileName">아직 선택된 파일이 없어요</span>
-            <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+            <!-- accept="*/*" — .txt,text/plain 을 지정하면 안드로이드 일부 기기에서 사진(갤러리) 피커로 열려 '내 파일'에서 고를 수 없음. 전체 허용으로 두어야 파일 관리자가 열리고, 텍스트 여부는 app.js 에서 검사한다. -->
+            <input type="file" id="fileInput" accept="*/*" hidden>
           </label>
-          <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → 텍스트(.txt) 파일로 저장한 뒤 올려 주세요. <b>5MB가 넘는 대용량 파일</b>은 가장 최근 대화 약 5MB를 자동으로 골라 분석해요.</p>
+          <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → <b>모든 메시지 내부저장소에 저장</b> → 휴대폰 <b>내 파일</b> 앱의 <b>Documents › KakaoTalk › Chats</b> 폴더에서 방금 저장한 <b>.txt</b>를 고르세요. <b>5MB가 넘는 대용량 파일</b>은 가장 최근 대화 약 5MB를 자동으로 골라 분석해요.</p>
         </div>
 
         <div class="in-panel" id="panelPaste" data-panel="paste" hidden>
@@ -324,7 +326,7 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.min.js?v=20261220b"></script>
-<script src="assets/counter.min.js?v=20261220b"></script>
+<script src="assets/app.min.js?v=20261220c"></script>
+<script src="assets/counter.min.js?v=20261220c"></script>
 </body>
 </html>
