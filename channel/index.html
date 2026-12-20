@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>채널랩 — SNS 채널 병목·제목·대본 자가 진단 | 모아랩</title>
+<meta name="description" content="구독자·평균 조회수·주간 업로드 횟수만 넣으면 100점 만점으로 내 채널의 병목(노출·클릭률·초반 3초·콘셉트 분산)을 짚고 2주 실행 처방을 드립니다. 손실회피형 제목 5종과 0.0초 첫 컷 후킹, AI 티 나는 대본·캡션 감별까지. 가입 없이 무료, 모든 계산은 브라우저 안에서.">
+<meta name="theme-color" content="#0b0f1e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모아랩 MOA LAB">
+<meta property="og:title" content="채널랩 — 안 크는 채널엔 이유가 있습니다">
+<meta property="og:description" content="100점 채널 병목 진단 · 손실회피형 제목 5종과 첫 3초 후킹 · AI 티 나는 대본 감별 · 결과 PNG 저장. 가입 없이 바로, 브라우저 안에서만.">
+<meta property="og:url" content="https://total-portal.github.io/channel/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://total-portal.github.io/channel/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f1e'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1.4' fill='%23a99bff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1.4' fill='%236b5cff'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1.4' fill='%233ee0b0'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem("channellab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+</head>
+<body>
+
+<a class="skip" href="#lab">진단 도구로 바로가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="채널랩 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><rect x="6.5" y="17" width="4.4" height="8" rx="1.5" fill="#0b0f1e"/><rect x="13.8" y="12" width="4.4" height="13" rx="1.5" fill="#0b0f1e"/><rect x="21.1" y="7" width="4.4" height="18" rx="1.5" fill="#0b0f1e" opacity=".55"/></svg>
+      </span>
+      <span class="brand-txt"><strong>채널랩</strong><em>CHANNEL LAB</em></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#diagnose" data-tab-link="diagnose">병목 진단</a>
+      <a href="#title" data-tab-link="title">제목 변환</a>
+      <a href="#script" data-tab-link="script">대본 감별</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="라이트/다크 테마 전환" title="테마 바꾸기">
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>MOA LAB · SERVICE 08 · CHANNEL LAB</p>
+        <h1>안 크는 채널엔<br><span class="hero-accent">이유가 있습니다.</span></h1>
+        <p class="lede">구독자·평균 조회수·주간 업로드 횟수만 넣으면 <b>100점 만점 병목 진단</b>과 2주 실행 처방을 바로 뽑아 주고, 클릭을 부르는 <b>제목 5종과 0.0초 첫 컷 후킹</b>, AI 티 나는 <b>대본·캡션 감별</b>까지 짚어 드립니다. 가입 없이, 브라우저 안에서만.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#diagnose">내 채널 진단하기
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-line" type="button" id="heroDemo">예시로 먼저 보기</button>
+        </div>
+        <ul class="hero-stats">
+          <li><b>3</b><span>진단 도구</span></li>
+          <li><b>100</b><span>점 병목 진단</span></li>
+          <li><b>5</b><span>제목 패턴</span></li>
+          <li><b>PNG</b><span>결과 저장</span></li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 360" class="hero-svg" role="presentation">
+          <defs>
+            <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6b5cff"/><stop offset="1" stop-color="#3ee0b0"/>
+            </linearGradient>
+            <linearGradient id="hg2" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#6b5cff" stop-opacity=".15"/><stop offset="1" stop-color="#a99bff"/>
+            </linearGradient>
+            <radialGradient id="hglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#6b5cff" stop-opacity=".38"/><stop offset="1" stop-color="#6b5cff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="330" cy="80" r="120" fill="url(#hglow)"/>
+          <rect x="26" y="20" width="388" height="320" rx="24" fill="#101731" stroke="rgba(243,245,251,.12)"/>
+          <rect x="46" y="42" width="132" height="24" rx="12" fill="rgba(169,155,255,.16)" stroke="rgba(169,155,255,.45)"/>
+          <text x="112" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#a99bff" letter-spacing="1.2">CHANNEL REPORT</text>
+          <text x="46" y="96" font-size="15" font-weight="800" fill="#f3f5fb">내 채널 병목 진단</text>
+          <text x="46" y="116" font-size="11" fill="rgba(243,245,251,.5)">유튜브 쇼츠 · 재테크/생활꿀팁</text>
+          <g transform="translate(328 82)">
+            <circle r="44" fill="none" stroke="rgba(243,245,251,.12)" stroke-width="9"/>
+            <circle r="44" fill="none" stroke="url(#hg1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="217 277" transform="rotate(-90)"/>
+            <text y="4" text-anchor="middle" font-size="27" font-weight="900" fill="#f3f5fb">78</text>
+            <text y="20" text-anchor="middle" font-size="9.5" fill="rgba(243,245,251,.5)">/ 100점</text>
+          </g>
+          <g transform="translate(46 142)">
+            <rect x="0" y="0" width="348" height="1" fill="rgba(243,245,251,.1)"/>
+            <text x="0" y="24" font-size="11" fill="rgba(243,245,251,.6)">주간 업로드</text>
+            <text x="348" y="24" text-anchor="end" font-size="11" font-weight="800" fill="#f3f5fb">3회 / 목표 4회</text>
+            <rect x="0" y="34" width="348" height="7" rx="3.5" fill="rgba(243,245,251,.1)"/>
+            <rect x="0" y="34" width="196" height="7" rx="3.5" fill="#ffc857"/>
+            <text x="0" y="66" font-size="11" fill="rgba(243,245,251,.6)">초반 3초 유지</text>
+            <text x="348" y="66" text-anchor="end" font-size="11" font-weight="800" fill="#ff7b7b">71점 · 병목</text>
+            <rect x="0" y="76" width="348" height="7" rx="3.5" fill="rgba(243,245,251,.1)"/>
+            <rect x="0" y="76" width="164" height="7" rx="3.5" fill="#ff7b7b"/>
+          </g>
+          <g transform="translate(46 252)">
+            <rect x="0" y="0" width="168" height="66" rx="14" fill="#18213f" stroke="rgba(62,224,176,.45)"/>
+            <text x="14" y="24" font-size="10" font-weight="800" fill="#3ee0b0" letter-spacing=".6">0.0초 후킹</text>
+            <text x="14" y="44" font-size="11.5" font-weight="700" fill="#f3f5fb">“모르면 손해 봅니다”</text>
+            <text x="14" y="58" font-size="9.5" fill="rgba(243,245,251,.45)">첫 컷 멘트 · 원클릭 복사</text>
+          </g>
+          <g transform="translate(228 252)">
+            <rect x="0" y="0" width="166" height="66" rx="14" fill="#18213f" stroke="rgba(255,200,87,.4)"/>
+            <text x="14" y="24" font-size="10" font-weight="800" fill="#ffc857" letter-spacing=".6">제목 5종</text>
+            <g transform="translate(14 34)">
+              <rect width="30" height="16" rx="8" fill="rgba(169,155,255,.2)"/><rect x="36" width="42" height="16" rx="8" fill="rgba(169,155,255,.2)"/><rect x="84" width="34" height="16" rx="8" fill="rgba(169,155,255,.2)"/><rect x="124" width="12" height="16" rx="8" fill="rgba(169,155,255,.2)"/>
+            </g>
+          </g>
+          <rect x="26" y="20" width="388" height="320" rx="24" fill="none" stroke="rgba(243,245,251,.16)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="진단 도구 선택">
+        <button type="button" class="mode-tab is-on" data-tab="diagnose" role="tab" aria-selected="true" id="tab-diagnose">
+          <em>01</em><span>채널 병목·방향 진단</span>
+        </button>
+        <button type="button" class="mode-tab" data-tab="title" role="tab" aria-selected="false" id="tab-title">
+          <em>02</em><span>제목·첫 3초 변환기</span>
+        </button>
+        <button type="button" class="mode-tab" data-tab="script" role="tab" aria-selected="false" id="tab-script">
+          <em>03</em><span>'사람 냄새' 감별기</span>
+        </button>
+      </div>
+
+      <!-- ============================================================ 01 병목 진단 -->
+      <section class="panel is-on" id="panel-diagnose" data-panel="diagnose" role="tabpanel" aria-labelledby="tab-diagnose">
+        <header class="panel-head">
+          <div>
+            <p class="sec-eyebrow">DIAGNOSE · STEP 01</p>
+            <h2>내 채널의 병목은 어디인가요?</h2>
+          </div>
+          <p class="sec-side">숫자 3~4개만 넣으면 <b>100점 진단</b>과 <b>2주 실행 처방 3가지</b>가 바로 나옵니다. 입력값은 서버로 보내지 않아요.</p>
+        </header>
+
+        <div class="diag-grid">
+          <form class="card form-card" id="diagForm" novalidate>
+            <div class="field">
+              <span class="field-lbl">플랫폼</span>
+              <div class="chips" role="radiogroup" aria-label="플랫폼 선택">
+                <label class="chip"><input type="radio" name="dPlatform" value="youtube_shorts" checked><span>유튜브 쇼츠</span></label>
+                <label class="chip"><input type="radio" name="dPlatform" value="youtube_longform"><span>유튜브 롱폼</span></label>
+                <label class="chip"><input type="radio" name="dPlatform" value="instagram_reels"><span>인스타 릴스</span></label>
+                <label class="chip"><input type="radio" name="dPlatform" value="blog"><span>블로그</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-lbl">분야</span>
+              <div class="chips" role="radiogroup" aria-label="채널 분야 선택">
+                <label class="chip"><input type="radio" name="dCategory" value="money" checked><span>재테크·생활꿀팁</span></label>
+                <label class="chip"><input type="radio" name="dCategory" value="story"><span>썰·스토리</span></label>
+                <label class="chip"><input type="radio" name="dCategory" value="tech"><span>게임·IT</span></label>
+                <label class="chip"><input type="radio" name="dCategory" value="daily"><span>일상·브이로그</span></label>
+                <label class="chip"><input type="radio" name="dCategory" value="review"><span>리뷰</span></label>
+              </div>
+            </div>
+
+            <div class="num-grid">
+              <label class="field" for="dFollowers">
+                <span class="field-lbl" id="lblFollowers">구독자 수</span>
+                <span class="num-wrap"><input type="number" id="dFollowers" min="0" step="1" inputmode="numeric" placeholder="예: 1200" autocomplete="off"><i>명</i></span>
+              </label>
+              <label class="field" for="dViews">
+                <span class="field-lbl">최근 평균 조회수</span>
+                <span class="num-wrap"><input type="number" id="dViews" min="0" step="1" inputmode="numeric" placeholder="예: 850" autocomplete="off"><i>회</i></span>
+              </label>
+              <label class="field" for="dUploads">
+                <span class="field-lbl">주간 업로드 횟수</span>
+                <span class="num-wrap"><input type="number" id="dUploads" min="0" step="0.5" inputmode="decimal" placeholder="예: 3" autocomplete="off"><i>회/주</i></span>
+              </label>
+              <label class="field" for="dRetention">
+                <span class="field-lbl" id="lblRetention">평균 시청 지속시간 <em>(선택)</em></span>
+                <span class="num-wrap"><input type="number" id="dRetention" min="0" max="100" step="1" inputmode="numeric" placeholder="예: 55" autocomplete="off"><i>%</i></span>
+              </label>
+            </div>
+            <p class="field-hint" id="diagHint">쇼츠는 평균 시청 지속시간 50~70%면 선방이에요. 모르면 비워 둬도 됩니다.</p>
+
+            <div class="form-err" id="diagErr" role="alert" hidden></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="diagRun">진단하기</button>
+              <button type="button" class="btn btn-ghost" id="diagDemo">예시 값 넣기</button>
+              <button type="button" class="btn btn-ghost" id="diagReset">비우기</button>
+            </div>
+          </form>
+
+          <div class="card result-placeholder" id="diagEmpty">
+            <div class="ph-art" aria-hidden="true">
+              <svg viewBox="0 0 220 150" width="220" height="150">
+                <rect x="10" y="12" width="200" height="126" rx="16" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="5 6"/>
+                <rect x="34" y="82" width="20" height="34" rx="6" fill="currentColor" opacity=".22"/>
+                <rect x="64" y="62" width="20" height="54" rx="6" fill="currentColor" opacity=".34"/>
+                <rect x="94" y="72" width="20" height="44" rx="6" fill="#ff7b7b" opacity=".85"/>
+                <rect x="124" y="42" width="20" height="74" rx="6" fill="currentColor" opacity=".5"/>
+                <rect x="154" y="28" width="20" height="88" rx="6" fill="currentColor" opacity=".7"/>
+                <circle cx="104" cy="60" r="15" fill="#ff7b7b" opacity=".2"/>
+                <path d="M104 53v8m0 5v.5" stroke="#ff7b7b" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>값을 넣고 <b>진단하기</b>를 누르면</h3>
+            <ul class="ph-list">
+              <li><b>100점 만점 종합 점수</b>와 등급</li>
+              <li><b>4가지 병목 지표</b> — 노출 · 클릭률 · 초반 3초 · 콘셉트 분산</li>
+              <li><b>병목 1순위</b>와 근거 숫자</li>
+              <li><b>다음 2주 실행 처방 3가지</b> · 결과 리포트 PNG</li>
+            </ul>
+          </div>
+
+          <div class="card result-card" id="diagResult" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ 02 제목 변환기 -->
+      <section class="panel" id="panel-title" data-panel="title" role="tabpanel" aria-labelledby="tab-title" hidden>
+        <header class="panel-head">
+          <div>
+            <p class="sec-eyebrow">TITLE &amp; HOOK · STEP 02</p>
+            <h2>같은 내용도 제목에서 갈립니다</h2>
+          </div>
+          <p class="sec-side">주제나 초안 제목 하나만 넣으면 <b>고클릭 패턴 5종</b> 제목과 <b>0.0초 첫 컷 후킹</b>, <b>썸네일 한 줄</b>까지. 전부 원클릭 복사.</p>
+        </header>
+
+        <div class="title-grid">
+          <form class="card form-card" id="titleForm" novalidate>
+            <label class="field" for="tTopic">
+              <span class="field-lbl">주제 또는 초안 제목</span>
+              <input type="text" id="tTopic" maxlength="70" placeholder="예: 다이어트할 때 꼭 피해야 할 음식" autocomplete="off">
+              <span class="field-hint">길게 쓰지 않아도 돼요. 핵심 주제 한 줄이면 충분합니다.</span>
+            </label>
+            <div class="two-col">
+              <label class="field" for="tCategory">
+                <span class="field-lbl">분야</span>
+                <select id="tCategory">
+                  <option value="money" selected>재테크·생활꿀팁</option>
+                  <option value="story">썰·스토리</option>
+                  <option value="tech">게임·IT</option>
+                  <option value="daily">일상·브이로그</option>
+                  <option value="review">리뷰</option>
+                </select>
+              </label>
+              <label class="field" for="tTarget">
+                <span class="field-lbl">타깃 <em>(선택)</em></span>
+                <input type="text" id="tTarget" maxlength="24" placeholder="예: 초보 직장인" autocomplete="off">
+              </label>
+            </div>
+            <div class="form-err" id="titleErr" role="alert" hidden></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="titleRun">제목 5종 + 첫 3초 만들기</button>
+              <button type="button" class="btn btn-ghost" id="titleSample">예시 넣기</button>
+            </div>
+          </form>
+
+          <div class="card result-placeholder" id="titleEmpty">
+            <div class="ph-art" aria-hidden="true">
+              <svg viewBox="0 0 220 150" width="220" height="150">
+                <rect x="24" y="28" width="172" height="30" rx="9" fill="currentColor" opacity=".1"/>
+                <rect x="24" y="66" width="140" height="30" rx="9" fill="currentColor" opacity=".16"/>
+                <rect x="24" y="104" width="104" height="22" rx="9" fill="currentColor" opacity=".1"/>
+                <circle cx="176" cy="114" r="16" fill="#3ee0b0" opacity=".18"/>
+                <path d="M169 114l5 5 9-10" fill="none" stroke="#3ee0b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>이런 걸 만들어 드려요</h3>
+            <ul class="ph-list">
+              <li><b>손실회피형</b> · <b>숫자 대비형</b> · <b>반전 호기심형</b> · <b>타깃 지목형</b> · <b>마감 긴급형</b> 제목</li>
+              <li>각 제목마다 <b>0.0초 첫 컷 후킹 멘트</b></li>
+              <li><b>썸네일 한 줄 문구</b></li>
+              <li>항목별 <b>원클릭 복사</b> · 전체 복사</li>
+            </ul>
+          </div>
+
+          <div class="title-out" id="titleOut" hidden aria-live="polite">
+            <div class="card hero-pick" id="titlePick"></div>
+            <ol class="pattern-list" id="patternList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ 03 사람 냄새 감별기 -->
+      <section class="panel" id="panel-script" data-panel="script" role="tabpanel" aria-labelledby="tab-script" hidden>
+        <header class="panel-head">
+          <div>
+            <p class="sec-eyebrow">HUMAN CHECK · STEP 03</p>
+            <h2>이 대본, AI가 쓴 티가 날까요?</h2>
+          </div>
+          <p class="sec-side">대본이나 캡션을 붙여넣으면 <b>흔한 AI 상투어</b>를 하이라이트하고 <b>구어체 리듬감 점수</b>와 고치기 팁을 드립니다. 글은 서버로 가지 않아요.</p>
+        </header>
+
+        <div class="script-grid">
+          <form class="card form-card" id="scriptForm" novalidate>
+            <label class="field" for="sType">
+              <span class="field-lbl">글 종류</span>
+              <select id="sType">
+                <option value="video" selected>유튜브 쇼츠·릴스 대본</option>
+                <option value="caption">인스타 캡션</option>
+                <option value="blog">블로그 도입부</option>
+              </select>
+            </label>
+            <label class="field" for="sText">
+              <span class="field-lbl">대본 · 캡션 붙여넣기</span>
+              <textarea id="sText" rows="9" placeholder="여기에 영상 대본이나 인스타 캡션을 붙여넣어 주세요.&#10;예: 안녕하세요 여러분, 오늘은 ~에 대해 알아보겠습니다..."></textarea>
+              <span class="field-hint"><span id="sCount">0자</span> · 10자 이상 넣어 주세요.</span>
+            </label>
+            <div class="form-err" id="scriptErr" role="alert" hidden></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="scriptRun">사람 냄새 검사하기</button>
+              <button type="button" class="btn btn-ghost" id="scriptSample">AI 티 예시 넣기</button>
+              <button type="button" class="btn btn-ghost" id="scriptClear">비우기</button>
+            </div>
+          </form>
+
+          <div class="card result-placeholder" id="scriptEmpty">
+            <div class="ph-art" aria-hidden="true">
+              <svg viewBox="0 0 220 150" width="220" height="150">
+                <rect x="26" y="22" width="168" height="106" rx="14" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="5 6"/>
+                <rect x="44" y="42" width="96" height="9" rx="4.5" fill="#ffc857" opacity=".8"/>
+                <rect x="44" y="60" width="130" height="9" rx="4.5" fill="currentColor" opacity=".22"/>
+                <rect x="44" y="78" width="72" height="9" rx="4.5" fill="#ff7b7b" opacity=".75"/>
+                <rect x="44" y="96" width="110" height="9" rx="4.5" fill="currentColor" opacity=".22"/>
+              </svg>
+            </div>
+            <h3>이런 걸 잡아 드려요</h3>
+            <ul class="ph-list">
+              <li>“알아보겠습니다”, “결론부터 말씀드리면”, “따라서/그러므로” 반복</li>
+              <li>딱딱한 서론 <b>“오늘은 ~에 대해”</b> · 마무리 <b>“도움이 되셨으면”</b></li>
+              <li><b>구어체 리듬감 점수</b>(0~100)와 등급</li>
+              <li>표시된 원문 · 고치기 팁 · <b>다듬은 버전</b> · 결과 PNG</li>
+            </ul>
+          </div>
+
+          <div class="script-result" id="scriptResult" hidden aria-live="polite">
+            <div class="card score-card" id="scriptScoreCard"></div>
+            <div class="card hl-card">
+              <h3>표시된 원문</h3>
+              <div class="hl-legend" id="hlLegend"></div>
+              <div class="hl-preview" id="hlPreview"></div>
+            </div>
+            <div class="card tips-card">
+              <h3>이렇게 고쳐 보세요</h3>
+              <ul class="tip-list" id="tipList"></ul>
+            </div>
+            <div class="card rewrite-card" id="rewriteCard" hidden>
+              <div class="rewrite-head">
+                <h3>다듬은 버전 <em>규칙 기반 초안</em></h3>
+                <button type="button" class="copy-btn" id="rewriteCopy">복사</button>
+              </div>
+              <p id="rewriteText"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-eyebrow">HOW IT WORKS</p>
+          <h2>믿고 쓸 수 있게, 계산은 투명하게</h2>
+        </div>
+      </header>
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <span class="guide-no">01</span>
+          <h3>입력값으로 계산하는 추정 진단</h3>
+          <p>플랫폼·분야별 기준(주간 업로드, 팔로워 대비 조회수, 시청 지속시간)과 비교해 0~100점을 계산합니다. 실제 채널 분석 도구의 수치와는 다를 수 있으니 방향 잡기용으로 써 주세요.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-no">02</span>
+          <h3>브라우저 안에서만</h3>
+          <p>입력한 숫자도, 붙여넣은 대본도 서버로 전송하거나 저장하지 않습니다. 새로고침하면 모두 사라집니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-no">03</span>
+          <h3>사람이 쓴 것처럼</h3>
+          <p>AI가 쓴 글의 가장 큰 약점은 '상투어와 딱딱한 리듬'입니다. 표시된 부분만 바꿔도 훨씬 말하듯 읽힙니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <strong>채널랩</strong><em>CHANNEL LAB</em>
+      <span class="foot-note">SNS 채널·제목 자가 진단</span>
+      <span class="made">MADE BY JDG</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://total-portal.github.io/">모아랩 MOA LAB</a>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.min.js?v=20261220a"></script>
+<script src="assets/counter.min.js?v=20261220a"></script>
+</body>
+</html>
