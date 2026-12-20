@@ -249,6 +249,7 @@ section{position:relative}
   padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;
 }
 .drop-zone:hover,.drop-zone.is-over{border-color:var(--brand);background:var(--accent-soft)}
+.drop-zone:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .drop-icon{color:var(--accent-text);line-height:0}
 .drop-zone strong{font-size:15px;letter-spacing:-.01em}
 .drop-zone>span:not(.drop-icon):not(.drop-file):not(.drop-cta){font-size:12.5px;color:var(--ink-mute)}
@@ -266,6 +267,7 @@ section{position:relative}
 .field textarea:focus,.field input:focus{outline:none;border-color:var(--accent-text);box-shadow:0 0 0 3px var(--accent-soft)}
 .in-hint{margin:8px 0 0;font-size:12px;color:var(--ink-mute);line-height:1.55}
 .in-hint b{color:var(--ink-dim)}
+.paste-tip{margin-top:4px}
 .demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .demo-label{font-size:12px;font-weight:800;color:var(--ink-mute);letter-spacing:.02em}
 .demo-btns{display:flex;gap:8px;flex-wrap:wrap}

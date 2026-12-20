@@ -19,7 +19,7 @@
 (function(){try{var t=localStorage.getItem("talklab_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
 try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.className+=" gate-locked";}}catch(e){document.documentElement.className+=" gate-locked";}
 </script>
-<link rel="stylesheet" href="assets/style.css?v=20261220c">
+<link rel="stylesheet" href="assets/style.css?v=20261220d">
 </head>
 <body>
 
@@ -175,22 +175,24 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
 
         <div class="input-tabs" role="tablist" aria-label="입력 방식">
           <button type="button" class="in-tab is-on" id="tabUpload" data-imode="upload" role="tab" aria-selected="true">📁 .txt 파일 고르기</button>
-          <button type="button" class="in-tab" id="tabPaste" data-imode="paste" role="tab" aria-selected="false">⌨️ 대화 텍스트 붙여넣기</button>
+          <button type="button" class="in-tab" id="tabPaste" data-imode="paste" role="tab" aria-selected="false">📋 대화 붙여넣기</button>
         </div>
 
         <div class="in-panel is-on" id="panelUpload" data-panel="upload">
-          <label class="drop-zone" id="dropZone" for="fileInput">
+          <!-- label 이 아닌 button 역할의 div: 클릭하면 app.js 의 openFilePicker() 가 showOpenFilePicker(문서 선택창)를 먼저 호출하고, 미지원/실패 때만 숨은 fileInput 을 연다. label 로 두면 브라우저 기본 동작과 JS 가 겹쳐 선택창이 두 번 뜬다. -->
+          <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="카카오톡 대화 .txt 파일 선택">
             <span class="drop-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="5" width="32" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="35" r="9" fill="var(--panel)" stroke="currentColor" stroke-width="2.2"/><path d="M34 31v8M30 35h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </span>
             <strong>카카오톡 대화 내보내기 .txt 파일</strong>
             <span class="drop-cta" id="filePickCta">📁 내 파일에서 카톡 .txt 선택</span>
-            <span>사진첩이 아니라 휴대폰 <b>내 파일</b>(파일 관리자)에서 골라요 · PC에서는 여기로 끌어다 놓아도 돼요 · 최대 100MB · Android · iOS · PC 내보내기 모두 지원</span>
+            <span>카메라·사진첩 없이 휴대폰 <b>내 파일</b>(문서) 선택창에서 골라요 · PC에서는 여기로 끌어다 놓아도 돼요 · 최대 100MB · Android · iOS · PC 내보내기 모두 지원</span>
             <span class="drop-file" id="fileName">아직 선택된 파일이 없어요</span>
-            <!-- accept="*/*" — .txt,text/plain 을 지정하면 안드로이드 일부 기기에서 사진(갤러리) 피커로 열려 '내 파일'에서 고를 수 없음. 전체 허용으로 두어야 파일 관리자가 열리고, 텍스트 여부는 app.js 에서 검사한다. -->
-            <input type="file" id="fileInput" accept="*/*" hidden>
-          </label>
+          </div>
+          <!-- fileInput 폴백: accept 는 문서/텍스트 전용(사진·동영상·녹음 MIME 없음, 카메라 속성 없음). app.js 의 FILE_ACCEPT 와 동일하게 유지할 것. -->
+          <input type="file" id="fileInput" accept=".txt,text/plain,application/octet-stream,application/txt" hidden>
           <p class="in-hint">카카오톡 → 대화방 → <b>⋮ / 설정</b> → <b>대화 내용 내보내기</b> → <b>모든 메시지 내부저장소에 저장</b> → 휴대폰 <b>내 파일</b> 앱의 <b>Documents › KakaoTalk › Chats</b> 폴더에서 방금 저장한 <b>.txt</b>를 고르세요. <b>5MB가 넘는 대용량 파일</b>은 가장 최근 대화 약 5MB를 자동으로 골라 분석해요.</p>
+          <p class="in-hint paste-tip" id="pasteTip">📋 <b>폰에서는 이게 더 빨라요</b> — 카톡 대화방에서 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 옆의 <b>📋 대화 붙여넣기</b> 탭에 붙여넣으면 파일 없이 바로 분석돼요.</p>
         </div>
 
         <div class="in-panel" id="panelPaste" data-panel="paste" hidden>
@@ -326,7 +328,7 @@ try{if(sessionStorage.getItem("tl.gate")!=="1"){document.documentElement.classNa
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/app.min.js?v=20261220c"></script>
-<script src="assets/counter.min.js?v=20261220c"></script>
+<script src="assets/app.min.js?v=20261220d"></script>
+<script src="assets/counter.min.js?v=20261220d"></script>
 </body>
 </html>
