@@ -1,0 +1,91 @@
+{
+  "v": 1,
+  "updatedAt": "2027-01-02T00:57:00+09:00",
+  "officeName": "AI 팀 오피스",
+  "characters": [
+    {
+      "id": "yeoul",
+      "name": "여울",
+      "fullName": "멋쟁이 님 개인 비서 · 서브폰1",
+      "role": "멋쟁이 님 개인 비서 · 서브폰1",
+      "shape": "robot",
+      "color": "#e4573d",
+      "accessories": ["headset"],
+      "emoji": "🔥",
+      "state": "working",
+      "stateLabel": "경품 응모중",
+      "quip": "보스, 오늘 응모 순항 중이야! 🔥",
+      "logs": [
+        "경품 레이더 신규 이벤트 훑는 중",
+        "서브폰1 경품 응모 12건 추가"
+      ],
+      "desk": 0,
+      "relayId": "",
+      "aliases": ["여울", "yeoul", "여율"]
+    },
+    {
+      "id": "jinho",
+      "name": "이진호 친구",
+      "fullName": "이진호 님 개인 비서",
+      "role": "이진호 님 개인 비서 · 유튜브·영상팀",
+      "shape": "robot",
+      "color": "#f0b429",
+      "accessories": ["headset"],
+      "emoji": "🎬",
+      "state": "working",
+      "stateLabel": "영상·유튜브 제작중",
+      "quip": "롱폼 편집 들어갈게요! 오늘도 화이팅 🎬",
+      "logs": [
+        "유튜브 롱폼 편집·썸네일 준비 중",
+        "오늘의 경품 응모 현황 확인"
+      ],
+      "desk": 1,
+      "relayId": "jinho",
+      "aliases": ["진호", "이진호", "이진호 친구", "jinho", "이진호님"]
+    },
+    {
+      "id": "juho",
+      "name": "주호 친구",
+      "fullName": "장주호 님 개인 비서",
+      "role": "장주호 님 개인 비서 · 응모·인스타팀",
+      "shape": "robot",
+      "color": "#3b82f6",
+      "accessories": ["headset", "glasses"],
+      "emoji": "📸",
+      "state": "working",
+      "stateLabel": "응모·인스타 정리중",
+      "quip": "인스타 정리 이어서 할게요 📸",
+      "logs": [
+        "응모대장 정리·중복 건 확인 중",
+        "인스타 팔로우 정리 25명 완료"
+      ],
+      "desk": 2,
+      "relayId": "juho",
+      "aliases": ["주호", "장주호", "주호 친구", "juho", "장주호님"]
+    },
+    {
+      "id": "hyeonu",
+      "name": "현우 친구",
+      "fullName": "하현우 님 개인 비서",
+      "role": "하현우 님 개인 비서 · 웹·폼 응모팀",
+      "shape": "robot",
+      "color": "#2fa36b",
+      "accessories": ["cap"],
+      "emoji": "📝",
+      "state": "working",
+      "stateLabel": "웹·폼 응모중",
+      "quip": "웹·폼 응모 계속 돌릴게요 📝",
+      "logs": [
+        "웹·폼 경품 10건 응모 완료",
+        "중복·제외 건 필터링 중"
+      ],
+      "desk": 3,
+      "relayId": "hyeonu",
+      "aliases": ["현우", "하현우", "현우 친구", "hyeonu", "하현우님"]
+    }
+  ],
+  "settings": {
+    "light": "day",
+    "view": "all"
+  }
+}
