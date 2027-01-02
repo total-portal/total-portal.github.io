@@ -493,3 +493,63 @@ body[data-light="night"] .toast{background:#eef3ff; color:#131c36}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s!important; transition-duration:.001s!important}
 }
+
+/* ================================================================ v2 additions */
+.team-bar{position:fixed; top:64px; left:50%; transform:translateX(-50%); z-index:39; display:flex; align-items:center; gap:6px; max-width:calc(100vw - 20px); pointer-events:none}
+.team-bar > *{pointer-events:auto}
+.team-toggle{display:none; align-items:center; gap:4px; padding:6px 11px; border-radius:999px; border:1px solid var(--glass-border); background:var(--glass); color:var(--ink); font-size:11px; font-weight:800; box-shadow:var(--shadow); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.team-actions{display:flex; align-items:center; gap:4px; padding:4px; border-radius:14px; background:var(--glass); border:1px solid var(--glass-border); box-shadow:var(--shadow); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); overflow-x:auto; scrollbar-width:none}
+.team-actions::-webkit-scrollbar{display:none}
+.team-actions button{flex:none; border:none; background:transparent; color:var(--ink); padding:6px 10px; border-radius:10px; font-size:11.5px; font-weight:800; white-space:nowrap; letter-spacing:-.02em; transition:background .2s, color .2s}
+.team-actions button:hover{background:var(--accent); color:var(--accent-ink)}
+
+.cc-gauges{display:flex; flex-direction:column; gap:5px; margin-top:10px; padding:9px 10px; border-radius:13px; background:var(--chip); border:1px solid var(--line)}
+.gauge{display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--muted)}
+.gauge > span{width:26px; flex:none}
+.gauge .bar{flex:1; height:7px; border-radius:999px; background:var(--line); overflow:hidden}
+.gauge .bar i{display:block; height:100%; border-radius:999px; transition:width .35s}
+.gauge b{width:24px; text-align:right; color:var(--ink); font-variant-numeric:tabular-nums}
+.gauge-cnt{display:flex; gap:8px; font-size:11px; font-weight:800; color:var(--muted); margin-top:1px}
+.cc-move{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.cc-move button{border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:11px; padding:7px 2px; font-size:10.5px; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1.15; transition:border-color .2s, background .2s, transform .15s}
+.cc-move button .ic{font-size:15px; line-height:1}
+.cc-move button:hover{border-color:var(--accent)}
+.cc-move button:active{transform:scale(.96)}
+.cc-move button.active{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+.cc-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.cc-acts button{border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:11px; padding:8px 2px; font-size:10.5px; font-weight:800; line-height:1.2; transition:border-color .2s, background .2s, transform .15s}
+.cc-acts button:hover{border-color:var(--accent)}
+.cc-acts button:active{transform:scale(.96)}
+
+.board-card{position:relative; margin:auto; width:min(560px, calc(100vw - 24px)); max-height:88vh; overflow:auto; padding:20px 20px 16px; border-radius:24px; background:var(--glass2); border:1px solid var(--glass-border); box-shadow:var(--shadow); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px)}
+.board-time{margin:0 0 10px; font-size:11px; color:var(--muted); font-weight:700}
+.board-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.board-cell{display:flex; flex-direction:column; align-items:center; padding:8px 4px; border-radius:12px; background:var(--chip); border:1px solid var(--line)}
+.board-cell .ic{font-size:15px; line-height:1.1}
+.board-cell b{font-size:17px; font-weight:800; font-variant-numeric:tabular-nums}
+.board-cell em{font-style:normal; font-size:10px; color:var(--muted); font-weight:700}
+.board-stats{display:flex; flex-wrap:wrap; gap:10px; margin:11px 0; font-size:11.5px; font-weight:700; color:var(--muted)}
+.board-stats b{color:var(--ink)}
+.board-list{list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:5px}
+.board-list li{display:flex; align-items:center; gap:6px; padding:6px 9px; border-radius:10px; background:var(--chip); font-size:11.5px; flex-wrap:wrap}
+.board-list .dot{width:8px; height:8px; border-radius:50%; flex:none}
+.board-list b{font-weight:800}
+.board-list span{color:var(--muted)}
+.board-list em{margin-left:auto; font-style:normal; font-size:10.5px; color:var(--faint); font-weight:700}
+.board-memo-field{margin-top:4px}
+.board-memo-row{display:flex; gap:6px}
+.board-memo-row input{flex:1; min-width:0; padding:9px 11px; border-radius:12px; border:1.5px solid var(--line); background:var(--glass); color:var(--ink); font-size:13px; outline:none; font-weight:500}
+.board-memo-row input:focus{border-color:var(--accent)}
+
+@media (max-width: 820px){
+  .team-bar{top:84px; left:8px; right:8px; transform:none; flex-direction:column; align-items:flex-start; gap:4px}
+  .team-toggle{display:inline-flex}
+  .team-actions{display:none; max-width:100%}
+  .team-bar.is-open .team-actions{display:flex}
+  .team-actions button{padding:6px 9px; font-size:10.5px}
+  .cc-gauges{padding:7px 9px}
+  .cc-move button, .cc-acts button{font-size:9.5px; padding:6px 1px}
+  .board-card{padding:16px 15px 13px; border-radius:20px}
+  .board-grid{grid-template-columns:repeat(4,1fr)}
+  .board-list em{margin-left:0; width:100%}
+}

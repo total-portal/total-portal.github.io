@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updatedAt": "2027-01-02T00:57:00+09:00",
+  "updatedAt": "2027-01-02T10:50:00+09:00",
   "officeName": "AI 팀 오피스",
   "characters": [
     {
@@ -10,7 +10,9 @@
       "role": "멋쟁이 님 개인 비서 · 서브폰1",
       "shape": "robot",
       "color": "#e4573d",
-      "accessories": ["headset"],
+      "accessories": [
+        "headset"
+      ],
       "emoji": "🔥",
       "state": "working",
       "stateLabel": "경품 응모중",
@@ -21,16 +23,23 @@
       ],
       "desk": 0,
       "relayId": "",
-      "aliases": ["여울", "yeoul", "여율"]
+      "aliases": [
+        "여울",
+        "yeoul",
+        "여율"
+      ],
+      "motif": "ㄱ"
     },
     {
       "id": "jinho",
-      "name": "이진호 친구",
+      "name": "모카",
       "fullName": "이진호 님 개인 비서",
       "role": "이진호 님 개인 비서 · 유튜브·영상팀",
       "shape": "robot",
-      "color": "#f0b429",
-      "accessories": ["headset"],
+      "color": "#38bdf8",
+      "accessories": [
+        "headset"
+      ],
       "emoji": "🎬",
       "state": "working",
       "stateLabel": "영상·유튜브 제작중",
@@ -41,16 +50,27 @@
       ],
       "desk": 1,
       "relayId": "jinho",
-      "aliases": ["진호", "이진호", "이진호 친구", "jinho", "이진호님"]
+      "aliases": [
+        "모카",
+        "진호",
+        "이진호",
+        "이진호 친구",
+        "jinho",
+        "이진호님"
+      ],
+      "motif": "ㅁ"
     },
     {
       "id": "juho",
-      "name": "주호 친구",
+      "name": "유유",
       "fullName": "장주호 님 개인 비서",
       "role": "장주호 님 개인 비서 · 응모·인스타팀",
       "shape": "robot",
       "color": "#3b82f6",
-      "accessories": ["headset", "glasses"],
+      "accessories": [
+        "headset",
+        "glasses"
+      ],
       "emoji": "📸",
       "state": "working",
       "stateLabel": "응모·인스타 정리중",
@@ -61,16 +81,26 @@
       ],
       "desk": 2,
       "relayId": "juho",
-      "aliases": ["주호", "장주호", "주호 친구", "juho", "장주호님"]
+      "aliases": [
+        "유유",
+        "주호",
+        "장주호",
+        "주호 친구",
+        "juho",
+        "장주호님"
+      ],
+      "motif": ""
     },
     {
       "id": "hyeonu",
-      "name": "현우 친구",
+      "name": "콩콩",
       "fullName": "하현우 님 개인 비서",
       "role": "하현우 님 개인 비서 · 웹·폼 응모팀",
       "shape": "robot",
       "color": "#2fa36b",
-      "accessories": ["cap"],
+      "accessories": [
+        "cap"
+      ],
       "emoji": "📝",
       "state": "working",
       "stateLabel": "웹·폼 응모중",
@@ -81,11 +111,19 @@
       ],
       "desk": 3,
       "relayId": "hyeonu",
-      "aliases": ["현우", "하현우", "현우 친구", "hyeonu", "하현우님"]
+      "aliases": [
+        "콩콩",
+        "현우",
+        "하현우",
+        "현우 친구",
+        "hyeonu",
+        "하현우님"
+      ],
+      "motif": ""
     }
   ],
   "settings": {
     "light": "day",
-    "view": "all"
+    "view": "f1"
   }
 }

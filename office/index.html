@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <title>AI 팀 오피스 — 피클 친구들과의 하루</title>
-  <meta name="description" content="팔다리가 살아 움직이는 아이소메트릭 3D 미니어처 오피스에서 피클 친구들과 단톡으로 소통하는 AI 팀 가상 오피스.">
+  <title>AI 팀 오피스 v2 — 3층 사옥, 피클 친구들과의 하루</title>
+  <meta name="description" content="1·2·3층 복층 사옥에 스튜디오·라운지·루프탑까지! 팔다리가 살아 움직이는 3층 아이소메트릭 3D AI 팀 오피스에서 피클 친구들과 단톡으로 소통해 보세요.">
   <meta name="theme-color" content="#f3e8d6">
-  <meta property="og:title" content="AI 팀 오피스 — 피클 친구들과의 하루">
-  <meta property="og:description" content="업무 데스크·커피바·플스 소파·꿀잠존이 있는 3D 미니어처 오피스. 캐릭터를 클릭하고 단톡으로 지시해 보세요!">
+  <meta property="og:title" content="AI 팀 오피스 v2 — 3층 사옥, 피클 친구들과의 하루">
+  <meta property="og:description" content="1층 메인 오피스·2층 SNS 스튜디오·3층 힐링 라운지 &amp; 루프탑 테라스. 캐릭터와 오브젝트를 클릭하고 단톡으로 지시해 보세요!">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/style.css">
   <script>
@@ -78,17 +78,16 @@
       </div>
     </div>
     <div class="bar-center">
-      <div class="seg view-seg" id="viewSeg" role="group" aria-label="카메라 시점">
+      <div class="seg view-seg floor-seg" id="viewSeg" role="group" aria-label="층 선택">
         <button type="button" data-view="all" class="active">전체</button>
-        <button type="button" data-view="desk">데스크</button>
-        <button type="button" data-view="coffee">커피</button>
-        <button type="button" data-view="lounge">라운지</button>
-        <button type="button" data-view="sleep">꿀잠</button>
+        <button type="button" data-view="f1">1층</button>
+        <button type="button" data-view="f2">2층</button>
+        <button type="button" data-view="f3">3층</button>
       </div>
-      <div class="seg light-seg" id="lightSeg" role="group" aria-label="조명 모드">
+      <div class="seg light-seg" id="lightSeg" role="group" aria-label="시간대 조명">
         <button type="button" data-light="day" class="active">☀️ 낮</button>
-        <button type="button" data-light="dawn">🌅 새벽</button>
-        <button type="button" data-light="night">🌙 밤</button>
+        <button type="button" data-light="dawn">🌅 노을</button>
+        <button type="button" data-light="night">🌙 야경</button>
       </div>
     </div>
     <div class="bar-right">
@@ -97,7 +96,19 @@
     </div>
   </header>
 
-  <div class="hint-pill" aria-hidden="true">🖱️ 드래그 회전 · 휠 줌 · 캐릭터 클릭</div>
+  <!-- 빠른 팀 액션 바 (접이식) -->
+  <div class="team-bar" id="teamBar">
+    <button type="button" class="team-toggle" id="teamToggle" aria-expanded="false" aria-controls="teamActions">⚡ 팀 액션</button>
+    <div class="team-actions" id="teamActions">
+      <button type="button" data-team="work">💻 전체 출근</button>
+      <button type="button" data-team="meeting">🗣️ 전체 회의</button>
+      <button type="button" data-team="coffee">☕ 전체 커피</button>
+      <button type="button" data-team="rest">💤 전체 휴식</button>
+      <button type="button" data-team="dance">🕺 전원 댄스</button>
+    </div>
+  </div>
+
+  <div class="hint-pill" aria-hidden="true">🖱️ 드래그 회전 · 휠 줌 · 캐릭터/오브젝트 클릭 (화이트보드 · 커피머신 · TV · 링라이트)</div>
   <div class="site-sign" aria-hidden="true">MADE BY JDG</div>
 
   <!-- ───────────────────────────── 캐릭터 클릭 팝업 -->
@@ -114,14 +125,16 @@
     <div class="chat-body" id="chatBody">
       <div class="messages" id="chatMessages" aria-live="polite"></div>
       <div class="quick-chips" id="quickChips">
-        <button type="button" data-cmd="@여울 커피 마셔">@여울 커피</button>
         <button type="button" data-cmd="다들 일해">다들 일해</button>
-        <button type="button" data-cmd="@주호 게임해">@주호 게임해</button>
-        <button type="button" data-cmd="다들 자">다들 자</button>
+        <button type="button" data-cmd="다들 회의하자">다들 회의</button>
+        <button type="button" data-cmd="@모카 편집해">@모카 편집</button>
+        <button type="button" data-cmd="@유유 촬영 준비해">@유유 촬영</button>
         <button type="button" data-cmd="다들 커피 마셔">다들 커피</button>
+        <button type="button" data-cmd="@콩콩 게임해">@콩콩 게임</button>
+        <button type="button" data-cmd="다들 자">다들 자</button>
       </div>
       <form class="chat-form" id="chatForm" autocomplete="off">
-        <input id="chatInput" type="text" maxlength="400" placeholder="@여울 @주호 처럼 부르거나 그냥 말 걸어 보세요" aria-label="단톡 메시지" autocomplete="off">
+        <input id="chatInput" type="text" maxlength="400" placeholder="@여울 @모카 @유유 @콩콩 처럼 부르거나 그냥 말 걸어 보세요" aria-label="단톡 메시지" autocomplete="off">
         <button type="submit" class="send-btn" id="sendBtn">전송</button>
       </form>
       <div class="chat-foot"><span>민감한 개인정보는 적지 마세요</span><span class="made">MADE BY JDG</span></div>
@@ -152,10 +165,13 @@
             </label>
             <label class="field"><span>지금 상태</span>
               <select id="fState">
-                <option value="working">💻 업무 (데스크)</option>
-                <option value="coffee">☕ 커피 (커피바)</option>
-                <option value="gaming">🎮 플스 (소파)</option>
-                <option value="sleeping">💤 꿀잠 (꿀잠존)</option>
+                <option value="working">💻 1층 업무 데스크</option>
+                <option value="meeting">🗣️ 1층 회의실</option>
+                <option value="editing">🎞️ 2층 편집 데스크</option>
+                <option value="filming">🎥 2층 스튜디오</option>
+                <option value="coffee">☕ 3층 커피바</option>
+                <option value="gaming">🎮 3층 게임존</option>
+                <option value="sleeping">💤 3층 수면 캡슐</option>
               </select>
             </label>
           </div>
@@ -202,7 +218,7 @@
           <textarea id="jsonEditor" class="json-editor" spellcheck="false" aria-label="status.json 편집"></textarea>
           <div class="json-apply-row"><span class="muted">JSON을 고친 뒤 적용을 누르면 3D 오피스에 바로 반영됩니다.</span><button type="button" id="applyJson" class="btn-primary small">JSON 적용</button></div>
         </details>
-        <p class="privacy-note">🔒 이름·색·소품·대사만 담깁니다. 전화번호·주소·이메일 같은 개인정보는 적지 마세요. 변경한 캐릭터는 이 기기에만 저장되며, <b>status.json 저장</b>으로 파일로도 내려받을 수 있어요. 실제 피클 친구(진호·주호·현우)에게 단톡이 전달되는 릴레이는 기본 3명에게만 연결돼 있어요.</p>
+        <p class="privacy-note">🔒 이름·색·소품·대사만 담깁니다. 전화번호·주소·이메일 같은 개인정보는 적지 마세요. 변경한 캐릭터는 이 기기에만 저장되며, <b>status.json 저장</b>으로 파일로도 내려받을 수 있어요. 실제 피클 친구(모카·유유·콩콩)에게 단톡이 전달되는 릴레이는 기본 3명에게만 연결돼 있어요.</p>
       </div>
     </aside>
   </div>
@@ -222,6 +238,21 @@
         <button type="button" id="nativeShare" class="btn-soft">📲 공유</button>
         <button type="button" class="btn-soft" data-close="shareModal">닫기</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────── 팀 현황판 (화이트보드 클릭) -->
+  <div class="modal" id="boardModal" hidden>
+    <div class="modal-backdrop" data-close="boardModal"></div>
+    <div class="board-card" role="dialog" aria-modal="true" aria-labelledby="boardTitle">
+      <div class="share-head">
+        <div><p class="eyebrow">TEAM STATUS BOARD</p><h2 id="boardTitle">팀 현황판</h2></div>
+        <button type="button" class="icon-btn" data-close="boardModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="boardBody"></div>
+      <label class="field board-memo-field"><span>한 줄 공지 메모</span>
+        <div class="board-memo-row"><input type="text" id="boardMemo" maxlength="200" placeholder="예: 오늘 17시까지 경품 응모 집중!"><button type="button" id="boardSaveBtn" class="btn-primary small">저장</button></div>
+      </label>
     </div>
   </div>
 
